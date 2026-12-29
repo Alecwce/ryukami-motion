@@ -16,8 +16,8 @@ const { outputText } = ts.transpileModule(catalog, {
 const { CATALOG } = await import(
   "data:text/javascript;base64," + Buffer.from(outputText).toString("base64")
 );
-if (CATALOG.length !== 44 || new Set(CATALOG.map((i) => i.slug)).size !== 44)
-  throw Error("El catálogo debe contener 44 identificadores únicos");
+if (CATALOG.length !== 50 || new Set(CATALOG.map((i) => i.slug)).size !== 50)
+  throw Error("El catálogo debe contener 50 identificadores únicos");
 await mkdir(new URL("public/r/", root), { recursive: true });
 const schema = "https://ui.shadcn.com/schema/";
 const items = [];
@@ -28,7 +28,7 @@ for (const i of CATALOG) {
     content,
   });
   const files = [file(i.slug + ".tsx", i.code)];
-  const three = i.previewType === "three";
+  const three = i.previewType === "three" || i.previewType === "showcase";
   const entry = {
     name: i.slug,
     type: "registry:ui",

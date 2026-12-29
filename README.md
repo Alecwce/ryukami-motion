@@ -1,12 +1,14 @@
 # Ryukami Motion
 
-Archivo interactivo de Ryukami Labs · Alex II Lazo. Incluye 44 piezas en siete categorías y un simulador MCP.
+Archivo interactivo de Ryukami Labs · Alex II Lazo. Incluye 50 piezas en siete categorías y un simulador MCP.
+
+Las seis experiencias insignia de Library son Vitrina, Autódromo 86, Mesa Criolla, Huella, Órbita Sabores y Cúpula 360. Comparte cualquier pieza con `/?item=<slug>`, por ejemplo `/?item=vitrina-cristal`.
 
 Sitio público · [Ryukami Motion](https://ryukami-motion.pages.dev)
 
 ## Demos y edición en vivo
 
-En [Library](https://ryukami-motion.pages.dev/library) cada pieza abre una de las diez demos inmersivas en `/demo/<slug>`, por ejemplo [Nudo de cobre](https://ryukami-motion.pages.dev/demo/torus-knot-kinetic). Las cuatro escenas 3D permiten cambiar de material. Usa ⌘K o Ctrl+K dentro de la demo para buscar otra pieza.
+En [Library](https://ryukami-motion.pages.dev/library) cada pieza abre una de las dieciséis demos inmersivas en `/demo/<slug>`, por ejemplo [Nudo de cobre](https://ryukami-motion.pages.dev/demo/torus-knot-kinetic). Cuatro escenas 3D permiten cambiar de material. Usa ⌘K o Ctrl+K dentro de la demo para buscar otra pieza.
 
 En [Shaders](https://ryukami-motion.pages.dev/shaders), pulsa **Editar GLSL** para recompilar el fragmento en vivo. Si falla, el lienzo conserva el último programa válido y el editor muestra el diagnóstico de la GPU. Puedes restaurar el original o descargar tu versión como `.frag.glsl`.
 
@@ -25,7 +27,7 @@ Las escenas usan WebGL. Con movimiento reducido, Lenis queda desactivado y los l
 
 ## Registro shadcn
 
-La vista shadcn destaca seis componentes. Las 44 piezas tienen una definición en /r/registry.json y archivos individuales. Ejecuta en el proyecto receptor inicializado para shadcn
+La vista shadcn destaca seis componentes. Las 50 piezas tienen una definición en /r/registry.json y archivos individuales. Ejecuta en el proyecto receptor inicializado para shadcn
 
 ```sh
 npx shadcn@latest add https://ryukami-motion.pages.dev/r/magnetic-button.json

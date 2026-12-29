@@ -15,8 +15,12 @@ export function search(q: string) {
     return words.every((w) => text.includes(w));
   });
 }
-export function CommandSearch({ close, inspect }: { close: () => void } & Inspect) {
-  const [q, set] = useState(""),
+export function CommandSearch({
+  close,
+  inspect,
+  initial = "",
+}: { initial?: string; close: () => void } & Inspect) {
+  const [q, set] = useState(initial),
     [n, select] = useState(0),
     ref = useRef<HTMLInputElement>(null);
   const items = search(q),

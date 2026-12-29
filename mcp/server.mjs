@@ -36,7 +36,7 @@ server.registerTool(
     description: "Busca palabras en títulos, etiquetas y descripciones.",
     inputSchema: {
       query: z.string().trim().min(1),
-      limit: z.number().int().positive().max(44).optional(),
+      limit: z.number().int().positive().max(catalog.length).optional(),
     },
   },
   async ({ query, limit = 10 }) => {

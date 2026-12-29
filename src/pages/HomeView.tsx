@@ -15,7 +15,7 @@ import { LazyThreeStage } from "../components/ItemPreview";
 import { path, routes } from "../components/Navbar";
 import { Code, PauseButton, usePause } from "../components/shared";
 import { CATALOG } from "../data/catalog";
-import { Card, type Inspect } from "./Gallery";
+import { type Inspect, Showcase } from "./Gallery";
 export function HomeView({ inspect }: Inspect) {
   const play = usePause();
   return (
@@ -53,16 +53,11 @@ export function HomeView({ inspect }: Inspect) {
           </div>
         </div>
       </section>
+      <Marquee />
       <div className="wrap">
-        <div className="metrics">
-          {["44 ítems", "6 shaders GLSL", "4 escenas 3D", "MCP stdio"].map((s) => (
-            <div key={s}>
-              <b>{s.split(" ")[0]}</b> {s.slice(s.indexOf(" "))}
-            </div>
-          ))}
-        </div>
+        <Showcase home inspect={inspect} />
         <section className="blocky">
-          <small>01 / Directorio</small>
+          <small>02 / Directorio</small>
           <h2>Explora por categoría</h2>
           <div className="bento">
             {routes.slice(1).map((t, i) => {
@@ -96,15 +91,6 @@ export function HomeView({ inspect }: Inspect) {
           </div>
         </section>
         <section className="blocky">
-          <small>02 / Selección del estudio</small>
-          <h2>Destacados</h2>
-          <div className="gallery featured">
-            {CATALOG.filter((i) => i.featured).map((i) => (
-              <Card key={i.slug} item={i} inspect={inspect} />
-            ))}
-          </div>
-        </section>
-        <section className="blocky">
           <small>03 / MCP</small>
           <h2>El archivo en tu editor</h2>
           <p>Ejecuta el servidor desde la raíz del proyecto.</p>
@@ -115,5 +101,22 @@ export function HomeView({ inspect }: Inspect) {
         </section>
       </div>
     </>
+  );
+}
+
+function Marquee() {
+  const play = usePause();
+  const stack =
+    "REACT 19 ✦ VITE 8 ✦ TAILWIND 4 ✦ MOTION ✦ THREE.JS ✦ WEBGL2 ✦ SHADERS ✦ LENIS ✦ SHADCN ✦ MCP ✦";
+  return (
+    <div className="ticker">
+      <div>
+        <div style={{ animationPlayState: play.paused ? "paused" : "running" }}>
+          <span>{stack}</span>
+          <span aria-hidden="true">{stack}</span>
+        </div>
+      </div>
+      <PauseButton {...play} />
+    </div>
   );
 }

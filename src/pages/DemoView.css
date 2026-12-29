@@ -147,3 +147,27 @@
     padding: 0.75rem;
   }
 }
+.rv-story.rv-chapters {
+  margin-top: 0;
+  background: linear-gradient(transparent, #080913dd 28%);
+}
+.rv-chapters section {
+  min-height: 65dvh;
+}
+.rv-chapters section h2 {
+  font-size: clamp(2rem, 5vw, 4rem);
+}
+@media (max-width: 850px) {
+  .rv:has(.rv-chapters) .rv-tools {
+    gap: 4px;
+    padding: 5px;
+    justify-content: center;
+  }
+  .rv:has(.rv-chapters) .rv-tools div {
+    display: none;
+  }
+  .rv:has(.rv-chapters) .rv-tools button {
+    font-size: clamp(10px, 2.75vw, 13px);
+    padding: 9px 5px;
+  }
+}

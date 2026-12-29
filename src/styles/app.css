@@ -767,3 +767,258 @@ summary {
   background: #f43f5e12;
   color: #ff869b;
 }
+.new-label {
+  font-size: 9px;
+  margin-left: 4px;
+  color: #ffc66b;
+  letter-spacing: 0.02em;
+}
+@media (max-width: 1279px) {
+  header .new-label {
+    display: none;
+  }
+}
+.ticker {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 5%;
+  border-block: 1px solid var(--line);
+  color: var(--dim);
+  font: 13px var(--mono);
+}
+.ticker > div {
+  overflow: hidden;
+  flex: 1;
+}
+.ticker > div > div {
+  display: flex;
+  width: max-content;
+  animation: drift 36s linear infinite;
+}
+.ticker span {
+  white-space: pre;
+  word-spacing: 1.3em;
+  padding-right: 2em;
+  min-width: 100vw;
+}
+.ticker button,
+.shelf button,
+.shelf .shortcuts a,
+.panorama > button {
+  padding: 8px 12px;
+  font-size: 13px;
+}
+@keyframes drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.shelf {
+  display: grid;
+  gap: 26px;
+  margin-top: 60px;
+}
+.page .shelf {
+  margin-top: 10px;
+}
+.shelf h2 {
+  margin-top: 10px;
+}
+.shelf small,
+.steps small {
+  color: var(--blue);
+}
+.shortcuts {
+  display: flex;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: auto;
+  padding: 6px;
+  scrollbar-width: thin;
+}
+.shortcuts > * {
+  flex: none;
+}
+.shelf .shortcuts a {
+  color: var(--dim);
+}
+.shelf .shortcuts a:hover {
+  color: var(--blue);
+}
+.worlds,
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.world,
+.studio,
+.steps li,
+.connect {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  overflow: hidden;
+  position: relative;
+}
+.world:hover,
+.studio:hover {
+  border-color: var(--dim);
+}
+.world .stage {
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  overflow: hidden;
+  grid-template-rows: minmax(0, 1fr);
+}
+.world .caption,
+.panorama .caption {
+  display: none;
+}
+.world > .between {
+  padding: 16px;
+}
+.world h3 {
+  font-size: 19px;
+  margin-bottom: 4px;
+}
+.world span,
+.world small {
+  color: var(--dim);
+  font-size: 12px;
+}
+.world small,
+.licenses span {
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 5px 9px;
+  font-size: 11px;
+  letter-spacing: 0;
+}
+.world > .row:last-child {
+  padding-inline: 16px;
+}
+.world button {
+  margin-bottom: 16px;
+}
+.world .inspect-world:empty {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.inspect-world:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.world:focus-within {
+  outline: 2px solid var(--blue);
+}
+.world :where(button) + button {
+  position: relative;
+}
+.worlds .studio {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8%;
+  gap: 24px;
+  background: radial-gradient(ellipse at 110% 0%, #ff7951, #981839 27%, transparent 66%), #240e1a;
+}
+.studio strong {
+  font-size: clamp(24px, 2.4vw, 38px);
+  line-height: 1.07;
+  letter-spacing: -0.045em;
+}
+.studio small {
+  color: inherit;
+}
+.inspector {
+  overflow: auto;
+}
+.inspector > .panel {
+  display: block;
+  padding: 0;
+}
+.inspector .panel-head {
+  position: sticky;
+  top: 14px;
+  height: 0;
+  z-index: 4;
+  justify-content: end;
+  padding-right: 14px;
+}
+.panorama {
+  position: relative;
+}
+.panorama .stage {
+  height: min(52vw, 320px);
+  min-height: 190px;
+  overflow: auto;
+}
+.panorama > button {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+}
+.story {
+  display: grid;
+  gap: 20px;
+  padding: clamp(18px, 4vw, 44px);
+}
+.story h2 {
+  font-size: clamp(36px, 6vw, 76px);
+  overflow-wrap: anywhere;
+}
+.story > p {
+  max-width: 68ch;
+  font-size: 18px;
+}
+.actions .primary {
+  background: var(--ink);
+}
+.actions [aria-pressed="true"] {
+  color: #ff8396;
+}
+.topics button {
+  font: 12px var(--mono);
+  text-transform: uppercase;
+  padding: 6px 10px;
+  color: var(--dim);
+}
+.steps li,
+.connect {
+  padding: 20px;
+  background: #171920;
+}
+.steps small {
+  display: block;
+  margin-bottom: 12px;
+}
+.connect {
+  background: linear-gradient(110deg, #122c32, #151820);
+}
+@media (max-width: 1000px) {
+  .worlds {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .worlds,
+  .steps {
+    grid-template-columns: 1fr;
+  }
+  .shelf button {
+    padding: 8px;
+  }
+  .steps {
+    gap: 8px;
+  }
+  .steps small {
+    display: inline;
+    margin-right: 12px;
+  }
+}

@@ -4,6 +4,126 @@
   "homepage": "https://ryukami-motion.pages.dev",
   "items": [
     {
+      "name": "vitrina-cristal",
+      "type": "registry:ui",
+      "title": "Vitrina",
+      "description": "Una palabra gigante mide la transparencia de tres cristales.\nDesliza el panel sobre las letras y cambia de satín a acanalado u ópalo.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [
+        "three@0.188.0"
+      ],
+      "devDependencies": [
+        "@types/three@0.188.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/vitrina-cristal.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "autodromo-86",
+      "type": "registry:ui",
+      "title": "Autódromo 86",
+      "description": "Un deportivo blanco corta el reflejo de una pared de luz.\nArrastra la carrocería para recorrer su perfil en cuña y enciende los faros.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [
+        "three@0.188.0"
+      ],
+      "devDependencies": [
+        "@types/three@0.188.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/autodromo-86.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "mesa-criolla",
+      "type": "registry:ui",
+      "title": "Mesa Criolla",
+      "description": "La carta se abre como un cuaderno de viaje junto al mar.\nElige uno de cinco platos y mueve el puntero para inclinar la vajilla.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [
+        "three@0.188.0"
+      ],
+      "devDependencies": [
+        "@types/three@0.188.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/mesa-criolla.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "huella-dither",
+      "type": "registry:ui",
+      "title": "Huella",
+      "description": "Un retrato de puntos flota entre dos palabras eléctricas.\nAcerca el puntero al rostro y observa cómo se deshace y vuelve a reunirse.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [
+        "three@0.188.0"
+      ],
+      "devDependencies": [
+        "@types/three@0.188.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/huella-dither.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "orbita-sabores",
+      "type": "registry:ui",
+      "title": "Órbita Sabores",
+      "description": "Seis envases de helado giran sobre una plataforma azul.\nAvanza por la rueda desde la lúcuma hasta el cacao y añade tu elección al pedido.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [
+        "three@0.188.0"
+      ],
+      "devDependencies": [
+        "@types/three@0.188.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/orbita-sabores.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "cupula-360",
+      "type": "registry:ui",
+      "title": "Cúpula 360",
+      "description": "Doce pantallas curvas rodean una figura a escala humana.\nGira la sala al arrastrar o recorre sus reflejos mientras lees.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [
+        "three@0.188.0"
+      ],
+      "devDependencies": [
+        "@types/three@0.188.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/cupula-360.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "torus-knot-kinetic",
       "type": "registry:ui",
       "title": "Nudo de cobre",

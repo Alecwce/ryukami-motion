@@ -64,8 +64,10 @@ export function Panel({
       }}
     >
       <div className="panel">
-        <div className="row between">
-          <h2 id={id}>{title}</h2>
+        <div className="row between panel-head">
+          <h2 className={kind === "inspector" ? "sr-only" : undefined} id={id}>
+            {title}
+          </h2>
           <button type="button" aria-label="Cerrar" onClick={() => ref.current?.close()}>
             <X />
           </button>
@@ -128,7 +130,7 @@ export function Cli({ slug }: { slug: string }) {
     <>
       <Choices options={["Local", "Producción"]} value={source} set={setSource} />
       <Choices options={["pnpm dlx", "npx", "bunx"]} value={runner} set={set} />
-      <CodeViewer lang="bash" code={`${runner} shadcn@latest add ${url}`} />
+      <CodeViewer filename={`${slug}.sh`} lang="bash" code={`${runner} shadcn@latest add ${url}`} />
       <a className="link" href={url} target="_blank" rel="noreferrer">
         Ver JSON ↗
       </a>

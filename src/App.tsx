@@ -5,7 +5,7 @@ import { Footer } from "./components/Footer";
 import { Navbar, path, routes } from "./components/Navbar";
 import { PreviewModal } from "./components/PreviewModal";
 import { useReduced } from "./components/shared";
-import type { CatalogItem } from "./data/catalog";
+import { CATALOG, type CatalogItem } from "./data/catalog";
 import { ComponentsView } from "./pages/ComponentsView";
 import { HomeView } from "./pages/HomeView";
 import { LibraryView } from "./pages/LibraryView";
@@ -18,6 +18,10 @@ import { VideosView } from "./pages/VideosView";
 
 const McpView = lazy(() => import("./pages/McpView").then((m) => ({ default: m.McpView })));
 const DemoView = lazy(() => import("./pages/DemoView").then((m) => ({ default: m.DemoView })));
+function linkedItem() {
+  const slug = new URL(location.href).searchParams.get("item");
+  return CATALOG.find((i) => i.slug === slug);
+}
 function route() {
   const demo = location.pathname.match(/^\/demo\/([^/]+)\/?$/);
   if (demo) return { slug: demo[1], section: "Library" };
@@ -28,8 +32,8 @@ function route() {
 }
 export default function App() {
   const [{ section: current, slug }, setCurrent] = useState(route),
-    [item, setItem] = useState<CatalogItem>(),
-    [search, setSearch] = useState(false),
+    [item, setItem] = useState<CatalogItem | undefined>(linkedItem),
+    [search, setSearch] = useState<string | null>(null),
     reduce = useReduced();
   useEffect(() => {
     if (reduce) return;
@@ -41,8 +45,8 @@ export default function App() {
   }, [reduce]);
   const go = useCallback(() => {
     setCurrent(route());
-    setItem(undefined);
-    setSearch(false);
+    setItem(linkedItem());
+    setSearch(null);
     window.scrollTo(0, 0);
   }, []);
   const navigate = useCallback(
@@ -71,7 +75,7 @@ export default function App() {
       navigate(a.href);
     }
     function open() {
-      setSearch(true);
+      setSearch("");
     }
     function key(e: KeyboardEvent) {
       if (
@@ -105,8 +109,17 @@ export default function App() {
     UiView,
     McpView,
   ][routes.indexOf(current)];
+  function closeItem() {
+    const url = new URL(location.href);
+    if (url.searchParams.has("item")) {
+      url.searchParams.delete("item");
+      history.replaceState(history.state, "", url);
+    }
+    setItem(undefined);
+  }
   function inspect(i: CatalogItem) {
-    setSearch(false);
+    if (item) closeItem();
+    setSearch(null);
     setItem(i);
   }
   return (
@@ -116,7 +129,7 @@ export default function App() {
           <DemoView slug={slug} onBack={() => navigate("/library")} onInspect={inspect} />
         ) : (
           <>
-            <Navbar current={current} open={() => setSearch(true)} />
+            <Navbar current={current} open={() => setSearch("")} />
             <main>
               <View inspect={inspect} onOpenDemo={(id) => navigate(`/demo/${id}`)} />
             </main>
@@ -124,8 +137,21 @@ export default function App() {
           </>
         )}
       </Suspense>
-      {item && <PreviewModal key={item.slug} item={item} close={() => setItem(undefined)} />}
-      {search && <CommandSearch close={() => setSearch(false)} inspect={inspect} />}
+      {item && (
+        <PreviewModal
+          key={item.slug}
+          item={item}
+          close={closeItem}
+          onSearch={(tag) => {
+            closeItem();
+            setSearch(tag);
+          }}
+          onNavigate={navigate}
+        />
+      )}
+      {search !== null && (
+        <CommandSearch initial={search} close={() => setSearch(null)} inspect={inspect} />
+      )}
     </>
   );
 }

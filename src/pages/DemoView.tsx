@@ -1,7 +1,9 @@
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
+import { LazyShowcaseStage, LazyThreeStage } from "../components/ItemPreview";
 import { MotionLoopCanvas } from "../components/webgl/MotionLoopCanvas";
 import { ShaderCanvas } from "../components/webgl/ShaderCanvas";
-import { type ThreeMaterial, ThreeStage } from "../components/webgl/ThreeStage";
+import type { ShowcaseId } from "../components/webgl/ShowcaseStage";
+import type { ThreeMaterial } from "../components/webgl/ThreeStage";
 import {
   CATALOG,
   type CatalogItem,
@@ -72,7 +74,7 @@ function Experience({ item, onBack, onInspect }: Omit<Props, "slug"> & { item: C
     return () => media.removeEventListener("change", update);
   }, []);
   useEffect(() => {
-    if (!three) return;
+    if (!three && previewType !== "showcase") return;
     let frame = 0;
     const measure = () => {
       frame = 0;
@@ -98,12 +100,46 @@ function Experience({ item, onBack, onInspect }: Omit<Props, "slug"> & { item: C
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };
-  }, [three]);
+  }, [three, previewType]);
   const inspect = (
     <button type="button" className="rv-primary" onClick={() => onInspect(item)}>
       Inspeccionar código
     </button>
   );
+  if (previewType === "showcase")
+    return (
+      <main className="rv">
+        <header className="rv-tools">
+          <button type="button" onClick={onBack}>
+            ← Volver a Library
+          </button>
+          <div>{title}</div>
+          <button type="button" onClick={() => setPaused((v) => !v)}>
+            {paused ? "Reanudar" : "Pausar"}
+          </button>
+          {inspect}
+        </header>
+        <div className="rv-stage">
+          <Suspense fallback="Cargando escena…">
+            <LazyShowcaseStage
+              sceneId={slug as ShowcaseId}
+              fullPage
+              paused={paused}
+              scrollProgress={progress}
+              ariaLabel={title}
+            />
+          </Suspense>
+        </div>
+        <div className="rv-story rv-chapters">
+          {summary.split("\n").map((line, i) => (
+            <section key={line}>
+              <h2>{i ? "En movimiento" : title}</h2>
+              <p>{line}</p>
+            </section>
+          ))}
+        </div>
+      </main>
+    );
   const shop = slug === "edicion-cromo";
   const radar = slug === "radar";
   function chapters() {
@@ -306,12 +342,14 @@ function Experience({ item, onBack, onInspect }: Omit<Props, "slug"> & { item: C
       </header>
       <div className="rv-stage" style={{ filter: tone ? `hue-rotate(${tone}deg)` : undefined }}>
         {three ? (
-          <ThreeStage
-            sceneId={previewId as ThreeSceneId}
-            material={material}
-            scrollProgress={progress}
-            paused={paused}
-          />
+          <Suspense fallback="Cargando escena…">
+            <LazyThreeStage
+              sceneId={previewId as ThreeSceneId}
+              material={material}
+              scrollProgress={progress}
+              paused={paused}
+            />
+          </Suspense>
         ) : previewType === "shader" ? (
           <ShaderCanvas
             preset={previewId as ShaderPreset}

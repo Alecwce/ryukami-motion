@@ -1,5 +1,6 @@
 import { Menu, Search } from "lucide-react";
 import { useState } from "react";
+import { CATALOG } from "../data/catalog";
 import { Panel } from "./shared";
 export const routes = [
   "Inicio",
@@ -37,6 +38,7 @@ export function Navbar({ current, open }: { current: string; open: () => void })
           onClick={() => setDrawer(false)}
         >
           {t}
+          {["Videos", "shadcn", "MCP"].includes(t) && <sup className="new-label">NEW</sup>}
         </a>
       ))}
     </nav>
@@ -47,9 +49,9 @@ export function Navbar({ current, open }: { current: string; open: () => void })
         <Brand />
         {nav}
         <div className="row">
-          <button type="button" aria-label="Buscar en 44 piezas" onClick={open}>
+          <button type="button" aria-label={`Buscar en ${CATALOG.length} piezas`} onClick={open}>
             <Search />
-            44 <kbd>⌘ K</kbd>
+            {CATALOG.length} <kbd>⌘ K</kbd>
           </button>
           <button type="button" className="menu" aria-label="Menú" onClick={() => setDrawer(true)}>
             <Menu />

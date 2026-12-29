@@ -2,6 +2,7 @@
 
 import videoSource from "../components/webgl/MotionLoopCanvas.tsx?raw";
 import shaderSource from "../components/webgl/ShaderCanvas.tsx?raw";
+import showcaseSource from "../components/webgl/ShowcaseStage.tsx?raw";
 import threeSource from "../components/webgl/ThreeStage.tsx?raw";
 
 // Ryukami Labs · Alex II Lazo
@@ -35,9 +36,12 @@ export interface CatalogItem {
   glsl?: string;
   prompt: string;
   shadcnDeps: string[];
-  previewType: "three" | "shader" | "video" | "component" | "section" | "ui";
+  previewType: "showcase" | "three" | "shader" | "video" | "component" | "section" | "ui";
   previewId: string;
   featured?: boolean;
+  popularRank?: number;
+  addedOrder?: number;
+  licenseNote?: string;
 }
 export const CATEGORY_META = {
   library: { label: "Biblioteca", description: "Sitios y portadas con profundidad y luz." },
@@ -678,7 +682,90 @@ function modules(category: "components" | "sections" | "ui" | "shadcn", entries:
     ),
   );
 }
+const worlds = [
+  [
+    "vitrina-cristal",
+    "Vitrina",
+    "Una palabra gigante mide la transparencia de tres cristales.\nDesliza el panel sobre las letras y cambia de satín a acanalado u ópalo.",
+    "vidrio refracción estrías satín acanalado óptica tipografía puntero regla opacidad",
+    "Sobre bermellón, esmeralda y cobalto, desplaza franjas verticales de la imagen con una onda sinusoidal. Gradúa el desenfoque y vincula la regla lateral al centro del panel.",
+  ],
+  [
+    "autodromo-86",
+    "Autódromo 86",
+    "Un deportivo blanco corta el reflejo de una pared de luz.\nArrastra la carrocería para recorrer su perfil en cuña y enciende los faros.",
+    "automóvil chasis órbita estudio reflejos extrusión ruedas faros grilla retro",
+    "Extruye dos perfiles para formar el chasis y la cabina. Coloca cuatro ruedas con radios, alerón y faros con luz puntual. Refleja la silueta bajo la cuadrícula y pinta celdas desde magenta hasta turquesa.",
+  ],
+  [
+    "mesa-criolla",
+    "Mesa Criolla",
+    "La carta se abre como un cuaderno de viaje junto al mar.\nElige uno de cinco platos y mueve el puntero para inclinar la vajilla.",
+    "gastronomía carta ilustración perspectiva pestañas textura vajilla receta táctil collage",
+    "Dibuja sobre papel crema una postal costera, una nota amarilla y el precio en kraft. Usa semillas deterministas para las guarniciones y diferencia los cortes de pescado de los fideos, las brasas y los dulces.",
+  ],
+  [
+    "huella-dither",
+    "Huella",
+    "Un retrato de puntos flota entre dos palabras eléctricas.\nAcerca el puntero al rostro y observa cómo se deshace y vuelve a reunirse.",
+    "partículas busto semitono dispersión espectro puntos geometría memoria dither ondas",
+    "Construye un busto por anillos facetados sobre púrpura eléctrico. Conserva las coordenadas iniciales en un arreglo y actualiza las posiciones por distancia al puntero. Sincroniza las barras con la oscilación.",
+  ],
+  [
+    "orbita-sabores",
+    "Órbita Sabores",
+    "Seis envases de helado giran sobre una plataforma azul.\nAvanza por la rueda desde la lúcuma hasta el cacao y añade tu elección al pedido.",
+    "heladería carrusel cilindro etiquetas envases sabores rotación producto contador tienda",
+    "Diseña seis etiquetas con nombre, volumen y motivos de crema. Orienta los cilindros hacia afuera y gira el conjunto en pasos de sesenta grados. Conserva el contador entre cambios de sabor.",
+  ],
+  [
+    "cupula-360",
+    "Cúpula 360",
+    "Doce pantallas curvas rodean una figura a escala humana.\nGira la sala al arrastrar o recorre sus reflejos mientras lees.",
+    "galería cilindro pantallas inmersión scroll panorámica silueta reflejo instalación rotación",
+    "Distribuye doce segmentos cilíndricos abiertos con una pequeña junta oscura. Dibuja anillos excéntricos y numeración en sus mapas. Haz que la lectura vertical complete una vuelta y conserva el giro manual.",
+  ],
+] as const;
+function showcase(
+  [slug, title, summary, tags, direction]: (typeof worlds)[number],
+  index: number,
+): CatalogItem {
+  return {
+    slug,
+    title,
+    summary,
+    category: "library",
+    subcategory: "Website 3D",
+    featured: true,
+    previewType: "showcase",
+    previewId: slug,
+    popularRank: index + 1,
+    addedOrder: 50 - index,
+    licenseNote: "Open Source · MIT",
+    shadcnDeps: [],
+    stack: ["React", "TypeScript", "Three.js", "Canvas 2D"],
+    tags: [...tags.split(" "), "React", "Three.js"],
+    code: showcaseSource.replace(
+      "export default ShowcaseStage;",
+      `export default function Escena() {
+  return <ShowcaseStage sceneId="${slug}" fullPage ariaLabel="${title}" />;
+}`,
+    ),
+    prompt: `Objetivo
+Construye «${title}» como una experiencia original de pantalla completa en español. ${summary}
+
+Dirección visual
+${direction}
+
+Implementación
+Crea un componente de React con TypeScript estricto y separa el dibujo de la interfaz. Genera las formas y texturas en el navegador, sin descargar modelos, fuentes ni fotografías. Adapta la composición al contenedor con ResizeObserver y limita la densidad de píxeles a 1,5. Mantén el texto legible en pantallas pequeñas.
+
+Interacción y entrega
+Permite navegar con ratón, tacto y teclado. Respeta la preferencia de movimiento reducido y detén el bucle fuera del área visible. Al desmontar, cancela los fotogramas, desconecta observadores y libera materiales, geometrías y texturas. Comprueba la pausa, el regreso a la vista y el cambio de orientación.`,
+  };
+}
 export const CATALOG: CatalogItem[] = [
+  ...worlds.map(showcase),
   ...library.map(([slug, title, sub, summary, kind, id, cta]) =>
     item("library", slug, title, sub, summary, kind, visual(kind, id, [title, summary, cta]), id),
   ),

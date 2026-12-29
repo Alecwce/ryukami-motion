@@ -5,13 +5,17 @@ import { renderLiveSection } from "./live/LiveSections";
 import { renderLiveUi } from "./live/LiveUiPrimitives";
 import { MotionLoopCanvas } from "./webgl/MotionLoopCanvas";
 import { ShaderCanvas } from "./webgl/ShaderCanvas";
+import type { ShowcaseId } from "./webgl/ShowcaseStage";
 import type { ThreeMaterial } from "./webgl/ThreeStage";
+export const LazyShowcaseStage = lazy(() => import("./webgl/ShowcaseStage"));
 export const LazyThreeStage = lazy(() =>
   import("./webgl/ThreeStage").then((m) => ({ default: m.ThreeStage })),
 );
 export type Ratio = "16:9" | "9:16";
 export function animated(i: CatalogItem) {
-  return ["shader", "three", "video"].includes(i.previewType) || i.slug === "shader-backdrop";
+  return (
+    ["showcase", "shader", "three", "video"].includes(i.previewType) || i.slug === "shader-backdrop"
+  );
 }
 export function ItemPreview({
   item,
@@ -40,7 +44,16 @@ export function ItemPreview({
 }) {
   const { previewId: id, previewType: type } = item;
   const content =
-    type === "three" ? (
+    type === "showcase" ? (
+      <Suspense fallback="Cargando escena…">
+        <LazyShowcaseStage
+          key={id}
+          sceneId={id as ShowcaseId}
+          paused={paused}
+          ariaLabel={item.title}
+        />
+      </Suspense>
+    ) : type === "three" ? (
       <Suspense fallback="Cargando escena…">
         <LazyThreeStage sceneId={id as ThreeSceneId} paused={paused} material={material} />
       </Suspense>
@@ -73,7 +86,7 @@ export function ItemPreview({
       }
     >
       {content}
-      {(item.category === "library" || id === "shader-backdrop") && (
+      {type !== "showcase" && (item.category === "library" || id === "shader-backdrop") && (
         <div className="caption">
           <small>{item.subcategory}</small>
         </div>

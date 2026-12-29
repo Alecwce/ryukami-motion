@@ -96,7 +96,7 @@ export function McpView() {
             <input
               type="range"
               min="1"
-              max="44"
+              max="50"
               value={limit}
               onChange={(e) => setLimit(+e.target.value)}
             />

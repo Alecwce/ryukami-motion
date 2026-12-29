@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { Fragment, useRef, useState } from "react";
 import { downloadFile } from "../components/CodeViewer";
 import { animated, ItemPreview, type Ratio } from "../components/ItemPreview";
 import { Choices, Cli, PauseButton, usePause } from "../components/shared";
@@ -164,8 +164,7 @@ export function Gallery({
   inspect,
   title,
 }: { category: CatalogCategory; title: string } & Inspect) {
-  const items = CATALOG.filter((i) => i.category === category),
-    [filter, set] = useState("Todo");
+  const items = CATALOG.filter((i) => i.category === category);
   return (
     <div className="wrap page">
       <small>Archivo / {items.length} piezas</small>
@@ -174,20 +173,116 @@ export function Gallery({
         <em>.</em>
       </h1>
       <p>{CATEGORY_META[category].description}</p>
-      {category === "library" && (
-        <Choices
-          value={filter}
-          set={set}
-          options={["Todo", ...new Set(items.map((i) => i.subcategory))]}
-        />
-      )}
-      <div className={`gallery ${category}`}>
-        {items
-          .filter((i) => filter === "Todo" || i.subcategory === filter)
-          .map((i) => (
-            <Card key={i.slug} item={i} inspect={inspect} onOpenDemo={onOpenDemo} />
+      {category === "library" ? (
+        <Showcase inspect={inspect} onOpenDemo={onOpenDemo} />
+      ) : (
+        <div className={`gallery ${category}`}>
+          {items.map((item) => (
+            <Card key={item.slug} item={item} inspect={inspect} />
           ))}
-      </div>
+        </div>
+      )}
     </div>
+  );
+}
+const templates = CATALOG.filter((i) => i.category === "library");
+const filters = ["Landing Page", "Hero Section", "Portfolio", "Ecommerce", "Website 3D"];
+export function Showcase({ home = false, inspect, onOpenDemo }: Inspect & { home?: boolean }) {
+  const [filter, setFilter] = useState("Todo");
+  const [order, setOrder] = useState("Destacados");
+  const featured = order === "Destacados";
+  const selection = home && featured && filter === "Todo";
+  const items = (selection ? CATALOG : templates).filter((i) =>
+    selection ? i.featured : filter === "Todo" || filter === i.subcategory,
+  );
+  items.sort((a, b) => {
+    if (order === "Populares") return (a.popularRank ?? Infinity) - (b.popularRank ?? Infinity);
+    if (order === "Recientes") return (b.addedOrder ?? 0) - (a.addedOrder ?? 0);
+    return Number(!!b.featured) - Number(!!a.featured);
+  });
+  function chip(label: string) {
+    return (
+      <button
+        key={label}
+        type="button"
+        aria-pressed={filter === label}
+        onClick={() => setFilter(label)}
+      >
+        {label}
+      </button>
+    );
+  }
+  return (
+    <section className="shelf">
+      <div className="row between">
+        {home ? (
+          <div>
+            <small>{CATALOG.length} TEMPLATES Y PIEZAS EN LA BIBLIOTECA</small>
+            <h2>La biblioteca, de un vistazo</h2>
+          </div>
+        ) : (
+          <small>{items.length} experiencias</small>
+        )}
+        <Choices options={["Destacados", "Populares", "Recientes"]} value={order} set={setOrder} />
+      </div>
+      <div className="shortcuts">
+        {chip("Todo")}
+        {home &&
+          ["Components", "Sections", "UI", "Shaders", "Videos", "shadcn"].map((t) => (
+            <a key={t} href={`/${t.toLowerCase()}`}>
+              {t} →
+            </a>
+          ))}
+        {(home ? filters : [...filters, "Background"]).map(chip)}
+      </div>
+      <div className="worlds">
+        {items.map((item, index) => (
+          <Fragment key={item.slug}>
+            {selection && index === 6 && (
+              <a className="studio" href="https://ryukamilabs.com/">
+                <small>RYUKAMI STUDIO</small>
+                <strong>¿Quieres un sitio único diseñado para tu negocio?</strong>
+                <span>Cotizar proyecto →</span>
+              </a>
+            )}
+            <WorldCard item={item} inspect={inspect} onOpenDemo={onOpenDemo} />
+          </Fragment>
+        ))}
+      </div>
+    </section>
+  );
+}
+function WorldCard({ item, inspect, onOpenDemo }: Inspect & { item: CatalogItem }) {
+  const play = usePause();
+  return (
+    <article className="world">
+      <div inert>
+        <ItemPreview item={item} {...play} />
+      </div>
+      <div className="row between">
+        <div>
+          <h3>{item.title}</h3>
+          <span>{item.subcategory}</span>
+        </div>
+        <small>
+          {["showcase", "three"].includes(item.previewType) ? "3D WebGL" : "Open Source"}
+        </small>
+      </div>
+      <div className="row">
+        <button
+          type="button"
+          className="inspect-world"
+          aria-label={`Inspeccionar ${item.title}`}
+          onClick={() => inspect(item)}
+        >
+          {onOpenDemo ? "Inspeccionar" : null}
+        </button>
+        {onOpenDemo && (
+          <button type="button" onClick={() => onOpenDemo(item.slug)}>
+            Demo ↗
+          </button>
+        )}
+      </div>
+    </article>
   );
 }
