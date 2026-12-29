@@ -171,3 +171,7 @@
     padding: 9px 5px;
   }
 }
+
+.rv-chapters section:has(> small)::before {
+  display: none;
+}

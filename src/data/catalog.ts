@@ -4,6 +4,7 @@ import videoSource from "../components/webgl/MotionLoopCanvas.tsx?raw";
 import shaderSource from "../components/webgl/ShaderCanvas.tsx?raw";
 import showcaseSource from "../components/webgl/ShowcaseStage.tsx?raw";
 import threeSource from "../components/webgl/ThreeStage.tsx?raw";
+import lightSource from "../components/webgl/useCanvasLight.tsx?raw";
 
 // Ryukami Labs · Alex II Lazo
 export type CatalogCategory =
@@ -24,7 +25,29 @@ export type MotionLoopId =
   | "matrix-grid"
   | "orbital-nodes"
   | "waveform-ribbon";
+export type PieceType = "Button" | "3D" | "Navigation" | "Card" | "Input" | "Loader" | "Background";
+const pieceTypes: Record<string, PieceType> = {
+  "magnetic-button": "Button",
+  "glow-button": "Button",
+  "tilt-glass": "3D",
+  "spotlight-bento": "3D",
+  "elastic-dock": "Navigation",
+  "animated-tabs": "Navigation",
+  "command-trigger": "Navigation",
+  "kinetic-card": "Card",
+  "bento-grid": "Card",
+  "stat-ticker": "Card",
+  "toast-stack": "Card",
+  "command-modal": "Input",
+  "code-copy-bar": "Input",
+  "accessible-dialog": "Input",
+  "metric-counter": "Loader",
+  "scramble-text": "Loader",
+  "shader-backdrop": "Background",
+  "kinetic-marquee": "Background",
+};
 export interface CatalogItem {
+  pieceType?: PieceType;
   slug: string;
   title: string;
   category: CatalogCategory;
@@ -113,6 +136,7 @@ function item(
           : "CSS";
   return {
     category,
+    pieceType: pieceTypes[slug],
     slug,
     title,
     subcategory,
@@ -725,9 +749,57 @@ const worlds = [
     "galería cilindro pantallas inmersión scroll panorámica silueta reflejo instalación rotación",
     "Distribuye doce segmentos cilíndricos abiertos con una pequeña junta oscura. Dibuja anillos excéntricos y numeración en sus mapas. Haz que la lectura vertical complete una vuelta y conserva el giro manual.",
   ],
+  [
+    "cronografo-andes",
+    "Cronógrafo Andes",
+    "El acero recoge una línea de luz al pie de los Andes.\nAlterna entre Nocturno, Titanio y Cobre y sigue el segundero sobre las subesferas.",
+    "relojería acero lujo cian bisel precisión esfera metal mecánica luminiscencia",
+    "Graba sesenta índices en un bisel de acero obsidiana. Cruza dos agujas esmeralda y cian sobre los contadores y sincroniza el barrido de luz con el avance del segundero.",
+    "Landing Page",
+  ],
+  [
+    "atelier-cacao",
+    "Atelier Cacao",
+    "Una tableta en relieve emerge del verde bosque entre motas de oro.\nViaja de Piura a Cusco y Amazonas para comparar los matices del tostado.",
+    "chocolate origen tableta cacao relieve partículas oro bosque producto artesanal",
+    "Talla cada porción con planos biselados y una semilla en el centro. Ilumina los bordes desde arriba y deja que el polvo dorado ascienda por detrás de la tableta.",
+    "Ecommerce",
+  ],
+  [
+    "casa-mirador",
+    "Casa Mirador",
+    "La villa se asoma al borde del acantilado sobre una bahía de agua quieta.\nPasa del ocaso a la noche y al alba. La luz de los ventanales se deshace en las ondas.",
+    "arquitectura bahía villa neblina costa paisaje reflejos montaña crepúsculo agua",
+    "Superpón cordilleras de contraste decreciente hacia el horizonte. Proyecta dos losas sobre la roca y fragmenta el reflejo ámbar de la fachada en trazos horizontales.",
+    "Hero Section",
+  ],
+  [
+    "vinilo-noche",
+    "Vinilo Noche",
+    "Los surcos de un disco atrapan la última luz del estudio.\nCambia de cara para descubrir otra etiqueta y otro ritmo en los medidores de nivel.",
+    "vinilo tocadiscos ámbar disco surcos aguja estudio analógico rotación ritmo",
+    "Dibuja un plato negro con surcos finísimos y un reflejo en abanico. Articula el brazo de acero desde la derecha. Anima los niveles de forma visual y silenciosa.",
+    "Portfolio",
+  ],
+  [
+    "tostador-sur",
+    "Tostador Sur",
+    "Una media luna de hojaldre aún humea sobre el papel de la panadería.\nElige mantequilla, cardamomo o cacao y observa cómo cambia el dorado de cada pliegue.",
+    "panadería croissant mantequilla crema desayuno hojaldre vapor cacao horno masa",
+    "Modela la curva del croissant con pliegues superpuestos que se estrechan hacia las puntas. Proyecta una sombra difusa y dibuja hebras translúcidas de vapor sobre la corteza.",
+    "Landing Page",
+  ],
+  [
+    "vuelo-pacifico",
+    "Vuelo Pacífico",
+    "El primer sol del Pacífico dibuja una línea de cobre en el ala.\nAvanza del alba al mediodía y al crepúsculo mientras las nubes se separan en planos.",
+    "aviación viaje cielo nubes amanecer ala reflejo altura horizonte océano",
+    "Traza el ala en perspectiva con paneles metálicos y una punta elevada. Desplaza los bancos de nubes a distintas velocidades y reserva una franja de luz para el borde de ataque.",
+    "Hero Section",
+  ],
 ] as const;
 function showcase(
-  [slug, title, summary, tags, direction]: (typeof worlds)[number],
+  [slug, title, summary, tags, direction, section]: (typeof worlds)[number],
   index: number,
 ): CatalogItem {
   return {
@@ -735,30 +807,34 @@ function showcase(
     title,
     summary,
     category: "library",
-    subcategory: "Website 3D",
+    subcategory: section ?? "Website 3D",
     featured: true,
     previewType: "showcase",
     previewId: slug,
     popularRank: index + 1,
-    addedOrder: 50 - index,
+    addedOrder: section ? 62 - index : 50 - index,
     licenseNote: "Open Source · MIT",
     shadcnDeps: [],
-    stack: ["React", "TypeScript", "Three.js", "Canvas 2D"],
-    tags: [...tags.split(" "), "React", "Three.js"],
-    code: showcaseSource.replace(
-      "export default ShowcaseStage;",
-      `export default function Escena() {
+    stack: ["React", "TypeScript", section ? "HTML" : "Three.js", "Canvas 2D"],
+    tags: [...tags.split(" "), "React", section ? "Canvas 2D" : "Three.js"],
+    code: showcaseSource
+      .replace('import { useCanvasLight } from "./useCanvasLight";', () =>
+        lightSource.replace('"use client";', ""),
+      )
+      .replace(
+        "export default ShowcaseStage;",
+        `export default function Escena() {
   return <ShowcaseStage sceneId="${slug}" fullPage ariaLabel="${title}" />;
 }`,
-    ),
+      ),
     prompt: `Objetivo
 Construye «${title}» como una experiencia original de pantalla completa en español. ${summary}
 
 Dirección visual
-${direction}
+${direction}${section ? " Usa exclusivamente Canvas 2D para la escena y HTML para los títulos y controles. Presenta el primer fotograma incluso en pausa." : ""}
 
 Implementación
-Crea un componente de React con TypeScript estricto y separa el dibujo de la interfaz. Genera las formas y texturas en el navegador, sin descargar modelos, fuentes ni fotografías. Adapta la composición al contenedor con ResizeObserver y limita la densidad de píxeles a 1,5. Mantén el texto legible en pantallas pequeñas.
+Crea un componente de React con TypeScript estricto y separa el dibujo de la interfaz. Genera las formas y texturas en el navegador, sin descargar modelos, fuentes ni fotografías. Adapta la composición al contenedor con ResizeObserver y limita la densidad de píxeles a ${section ? "2" : "1,5"}. Mantén el texto legible en pantallas pequeñas.
 
 Interacción y entrega
 Permite navegar con ratón, tacto y teclado. Respeta la preferencia de movimiento reducido y detén el bucle fuera del área visible. Al desmontar, cancela los fotogramas, desconecta observadores y libera materiales, geometrías y texturas. Comprueba la pausa, el regreso a la vista y el cambio de orientación.`,

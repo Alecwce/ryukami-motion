@@ -16,8 +16,8 @@ const { outputText } = ts.transpileModule(catalog, {
 const { CATALOG } = await import(
   "data:text/javascript;base64," + Buffer.from(outputText).toString("base64")
 );
-if (CATALOG.length !== 50 || new Set(CATALOG.map((i) => i.slug)).size !== 50)
-  throw Error("El catálogo debe contener 50 identificadores únicos");
+if (CATALOG.length !== 56 || new Set(CATALOG.map((i) => i.slug)).size !== 56)
+  throw Error("El catálogo debe contener 56 identificadores únicos");
 await mkdir(new URL("public/r/", root), { recursive: true });
 const schema = "https://ui.shadcn.com/schema/";
 const items = [];

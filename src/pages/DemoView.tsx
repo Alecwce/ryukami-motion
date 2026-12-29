@@ -31,6 +31,14 @@ const labels: Record<string, string> = {
   Ecommerce: "Tienda",
   Background: "Fondo ambiental",
 };
+const editions: Record<string, [string, string, string]> = {
+  "cronografo-andes": ["#06090F", "#2EE8B6", "El pulso del calibre"],
+  "atelier-cacao": ["#0C2E24", "#E4C178", "Tres tierras de cacao"],
+  "casa-mirador": ["#0B1622", "#FFB35C", "Las horas de la bahía"],
+  "vinilo-noche": ["#14100D", "#E07A3A", "La otra cara"],
+  "tostador-sur": ["#23170F", "#EDD7A3", "Tres hornadas"],
+  "vuelo-pacifico": ["#071122", "#E59B78", "La luz en altura"],
+};
 const forms: Record<string, string> = {
   "torus-knot-kinetic":
     "Un tubo se enrolla tres veces alrededor del eje y cinco alrededor de la sección del toro. Sigue el reflejo desde el borde hasta el centro.",
@@ -106,9 +114,10 @@ function Experience({ item, onBack, onInspect }: Omit<Props, "slug"> & { item: C
       Inspeccionar código
     </button>
   );
+  const edition = editions[slug];
   if (previewType === "showcase")
     return (
-      <main className="rv">
+      <main className="rv" style={{ background: edition?.[0] }}>
         <header className="rv-tools">
           <button type="button" onClick={onBack}>
             ← Volver a Library
@@ -133,7 +142,12 @@ function Experience({ item, onBack, onInspect }: Omit<Props, "slug"> & { item: C
         <div className="rv-story rv-chapters">
           {summary.split("\n").map((line, i) => (
             <section key={line}>
-              <h2>{i ? "En movimiento" : title}</h2>
+              {edition && (
+                <small style={{ color: edition[1] }}>
+                  0{i + 1} / {labels[subcategory]} · {title}
+                </small>
+              )}
+              <h2>{i ? (edition?.[2] ?? "En movimiento") : title}</h2>
               <p>{line}</p>
             </section>
           ))}

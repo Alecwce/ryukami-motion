@@ -30,7 +30,7 @@ export function Navbar({ current, open }: { current: string; open: () => void })
   const [drawer, setDrawer] = useState(false);
   const nav = (
     <nav>
-      {routes.map((t) => (
+      {routes.slice(1).map((t) => (
         <a
           key={t}
           aria-current={t === current ? "page" : undefined}
@@ -38,21 +38,26 @@ export function Navbar({ current, open }: { current: string; open: () => void })
           onClick={() => setDrawer(false)}
         >
           {t}
-          {["Videos", "shadcn", "MCP"].includes(t) && <sup className="new-label">NEW</sup>}
         </a>
       ))}
     </nav>
   );
   return (
     <header>
+      <a className="ribbon" href="/mcp">
+        ✦ v4.0 · 12 mundos interactivos + {CATALOG.length} piezas MIT · Explora el registro MCP →
+      </a>
       <div className="wrap row between">
         <Brand />
         {nav}
         <div className="row">
           <button type="button" aria-label={`Buscar en ${CATALOG.length} piezas`} onClick={open}>
             <Search />
-            {CATALOG.length} <kbd>⌘ K</kbd>
+            {CATALOG.length}
           </button>
+          <a href="/mcp" className="btn pearl">
+            Conectar MCP
+          </a>
           <button type="button" className="menu" aria-label="Menú" onClick={() => setDrawer(true)}>
             <Menu />
           </button>

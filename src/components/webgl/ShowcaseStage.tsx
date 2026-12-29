@@ -2,7 +2,9 @@
 import { useEffect, useRef, useState } from "react";
 import * as T from "three";
 
+import { useCanvasLight } from "./useCanvasLight";
 export type ShowcaseId =
+  | Edition
   | "vitrina-cristal"
   | "autodromo-86"
   | "mesa-criolla"
@@ -610,7 +612,467 @@ function world(canvas: HTMLCanvasElement, id: ShowcaseId) {
   };
 }
 
+const editions = {
+  "cronografo-andes": [
+    "CALIBRE 04 · ANDES",
+    "TIEMPO. REDEFINIDO.",
+    ["Nocturno", "Titanio", "Cobre"],
+  ],
+  "atelier-cacao": ["ATELIER · CACAO", "ORIGEN PURO.", ["Piura", "Cusco", "Amazonas"]],
+  "casa-mirador": [
+    "CASA MIRADOR · COSTA",
+    "Una villa frente al mar, un scroll de distancia.",
+    ["Ocaso", "Noche", "Alba"],
+  ],
+  "vinilo-noche": ["ESTUDIO · ANALÓGICO", "NOCHE 02 · 33 RPM", ["Lado A", "Lado B"]],
+  "tostador-sur": ["TOSTADOR · SUR", "Horneado al alba", ["Mantequilla", "Cardamomo", "Cacao"]],
+  "vuelo-pacifico": [
+    "VUELO · PACÍFICO",
+    "Elige el cielo en el que viajas.",
+    ["Alba", "Mediodía", "Crepúsculo"],
+  ],
+} as const;
+type Edition = keyof typeof editions;
+function illustrate(c: Ink, id: Edition, n: number, t: number, p: number) {
+  const watch = id === "cronografo-andes",
+    record = id === "vinilo-noche",
+    bread = id === "tostador-sur",
+    villa = id === "casa-mirador",
+    flight = id === "vuelo-pacifico";
+  function stops(g: CanvasGradient, colors: string[]) {
+    colors.forEach((color, i) => {
+      g.addColorStop(i / (colors.length - 1), color);
+    });
+    return g;
+  }
+  const linear = (y: number, b: number, ...colors: string[]) =>
+    stops(c.createLinearGradient(0, y, 0, b), colors);
+  function rect(x: number, y: number, w: number, h: number, color: string | CanvasGradient) {
+    c.fillStyle = color;
+    c.fillRect(x, y, w, h);
+  }
+  function shape(path: string, color: string | CanvasGradient, width = 0) {
+    const d = new Path2D(path);
+    if (width) {
+      c.strokeStyle = color;
+      c.lineWidth = width;
+      c.stroke(d);
+    } else {
+      c.fillStyle = color;
+      c.fill(d);
+    }
+  }
+  function disk(r: number, color: string | CanvasGradient) {
+    c.beginPath();
+    c.arc(0, 0, r, 0, tau);
+    c.fillStyle = color;
+    c.fill();
+  }
+  function glow(x: number, y: number, r: number, color: string) {
+    rect(
+      x - r,
+      y - r,
+      2 * r,
+      2 * r,
+      stops(c.createRadialGradient(x, y, 0, x, y, r), [color, `${color.slice(0, 7)}00`]),
+    );
+  }
+  // Coordenadas locales alrededor del producto, con margen para pantallas panorámicas.
+  const base = watch ? "#06090F" : record ? "#14100D" : bread ? "#F5E9C9" : "#0C2E24";
+  rect(-4000, -4000, 8000, 8000, bread ? linear(-300, 300, base, "#EDD7A3") : base);
+  if (villa || flight) {
+    const top = flight
+      ? ["#2F5A96", "#166ba5", "#251e50"][n]
+      : ["#0B1622", "#040b22", "#354b70"][n];
+    const horizon = flight
+      ? ["#E59B78", "#bcefff", "#fa795e"][n]
+      : ["#d78c65", "#344970", "#f9c89a"][n];
+    rect(-4000, -4000, 8000, 8000, linear(-340, 125, top, flight ? top : "#1E3548", horizon));
+    const sun = -125 - n * 25;
+    glow(-165, sun, 205, "#ffb461aa");
+    oval(c, -165, sun, 29, 29, n === 1 ? "#ddf7ff" : "#fff3c5");
+    if (flight) {
+      for (let j = 0; j < 4; j++) {
+        c.save();
+        c.globalAlpha = 0.38 + j * 0.12;
+        for (let i = 0; i < 50; i++) {
+          const x = 1150 - ((i * 153.37 + t * (3 + j * 3) + p * 110 * j) % 2550);
+          const y = 45 + j * 92 + Math.sin(i * 31 + j) * 50;
+          c.fillStyle = linear(y - 60, y + 50, "#fff5e5", "#fff0df00");
+          c.beginPath();
+          c.ellipse(x, y, 125, 35 + 24 * Math.sin(i), 0, 0, tau);
+          c.fill();
+        }
+        c.restore();
+      }
+      shape("M-850 -55L25 -130L-310 -86Z", "#fff5e566");
+      shape(
+        "M-390 475L92 -94L126 -207L146 -215L135 -73L520 475Z",
+        linear(-215, 360, "#fbdebf", "#536780", "#e8eff2", "#64758e", "#263751"),
+      );
+      shape("M-390 475L92 -94L126 -207L106 -88Z", "#ffdaa7");
+      shape(
+        "M-245 475L112 -82L146 -215M-42 105L267 116M-161 245L367 258M115 -70L305 430",
+        "#25375299",
+        2,
+      );
+      glow(96, -92, 80, "#ffdb96dc");
+    } else {
+      for (let j = 0; j < 4; j++) {
+        c.beginPath();
+        c.moveTo(-1400, 120);
+        for (let i = -140; i <= 140; i++)
+          c.lineTo(
+            i * 10,
+            10 +
+              j * 29 -
+              85 * Math.abs(Math.sin(i * 0.039 + j)) +
+              7 * Math.sin(i * 0.25 + j) +
+              3 * Math.cos(i * 2) +
+              p * j * 4,
+          );
+        c.lineTo(1400, 120);
+        c.fillStyle = ["#79809466", "#51647899", "#273d50", "#162b39"][j];
+        c.fill();
+      }
+      rect(-4000, 110, 8000, 3900, linear(110, 340, "#567080", "#102534", "#07111b"));
+      for (let i = 0; i < 300; i++) {
+        const y = i * 0.85;
+        rect(
+          110 + ((i * 137) % 310) - 155 + Math.sin(t * 2 + i) * 16,
+          113 + y,
+          12 + (i % 44),
+          1.6,
+          i % 3 ? "#ffb35c66" : "#fff4ce33",
+        );
+      }
+      shape("M-95 38L213 10L390 116L247 142L27 125L-26 94Z", "#09151e");
+      for (let j = 0; j < 2; j++) {
+        c.save();
+        c.translate(j * 40, -j * 85);
+        rect(-93, -35, 275, 73, linear(-35, 38, "#985034", "#FFB35C", "#ffe0a5"));
+        for (let i = 0; i < 10; i++) {
+          rect(i * 28 - 93, -35, 5, 75, "#271f20");
+          rect(i * 28 - 88, -35, 10, 75, "#29160455");
+        }
+        shape("M182 -35L258 -7V58L182 38Z", "#17222a");
+        shape("M-135 -49H194L275 -15V-4L185 -33H-135Z", "#090f17");
+        rect(-135, -49, 329, 5, "#bda99a");
+        rect(-130, 38, 330, 12, "#151c24");
+        glow(46, 0, 158, "#ffae4233");
+        c.restore();
+      }
+    }
+    return;
+  }
+  c.save();
+  c.scale(1 + p * 0.09, 1 + p * 0.09);
+  if (watch || record) {
+    const accent = record ? (n ? "#72b9af" : "#E07A3A") : ["#2EE8B6", "#cedfed", "#f29964"][n];
+    glow(0, 0, 390, record ? "#E07A3A99" : `${accent}55`);
+    const metal = stops(c.createConicGradient(0.2 + t * 0.09, 0, 0), [
+      "#354151",
+      "#fff",
+      "#455263",
+      accent,
+      "#10151c",
+      "#ddd",
+      "#354151",
+    ]);
+    if (watch) {
+      rect(-89, -430, 178, 860, "#101720");
+      for (let i = -8; i < 8; i++)
+        rect(-84, i * 48, 168, 44, linear(i * 48, i * 48 + 44, "#434f5b", "#171e27", "#090c10"));
+      rect(224, -23, 28, 46, linear(-23, 23, "#aaa", "#222", "#999"));
+    }
+    disk(235, metal);
+    disk(226, "#080b10");
+    if (watch) {
+      disk(214, metal);
+      disk(203, linear(-200, 200, "#0b1018", "#263442", "#06090F"));
+      for (let i = 0; i < 60; i++) {
+        rect(-1, -199, 2, 7, "#ddd");
+        if (i % 5 === 0) rect(-4, -185, 8, 21, accent);
+        c.rotate(tau / 60);
+      }
+      for (const [x, y] of [
+        [-92, 0],
+        [92, 0],
+        [0, 95],
+      ]) {
+        c.save();
+        c.translate(x, y);
+        disk(47, metal);
+        disk(44, "#070e16");
+        for (let i = 0; i < 30; i++) {
+          rect(0, -41, 1, 5, "#abc");
+          c.rotate(tau / 30);
+        }
+        c.rotate(t * 0.39 + x);
+        rect(-1, -32, 2, 40, accent);
+        c.restore();
+      }
+      label(c, "ANDES", 0, -98, 16, "#eee");
+      for (const [a, length, width] of [
+        [-1 + (t * tau) / 43200, 112, 11],
+        [1 + (t * tau) / 3600, 154, 8],
+        [3 + (t * tau) / 60, 186, 2],
+      ]) {
+        c.save();
+        c.rotate(a);
+        rect(-width / 2, -length, width, length + 29, width === 2 ? "#38BDF8" : accent);
+        c.restore();
+      }
+      disk(11, metal);
+      disk(
+        226,
+        stops(c.createConicGradient(t * 0.52, 0, 0), [
+          "#ffffff00",
+          "#ffffff40",
+          "#ffffff00",
+          ...Array(14).fill("#ffffff00"),
+        ]),
+      );
+    } else {
+      for (let i = 86; i < 225; i += 3) {
+        c.beginPath();
+        c.arc(0, 0, i, 0, tau);
+        c.strokeStyle = i % 2 ? "#303034" : "#1d1d21";
+        c.lineWidth = 1;
+        c.stroke();
+      }
+      disk(
+        224,
+        stops(
+          c.createConicGradient(t * 3.456, 0, 0),
+          Array.from({ length: 17 }, (_, i) => (i % 8 === 2 ? "#ffffff63" : "#ffffff00")),
+        ),
+      );
+      c.save();
+      c.rotate(t * 3.456);
+      disk(76, accent);
+      disk(68, "#15100d");
+      disk(66, accent);
+      label(c, n ? "B" : "A", 0, -23, 28, "#201510");
+      disk(8, "#ddd");
+      c.restore();
+      shape("M215 -174L182 52L125 116", "#000", 19);
+      shape("M215 -174L182 52L125 116", "#dbd2c8", 10);
+      oval(c, 215, -174, 31, 31, "#888");
+      oval(c, 215, -174, 24, 24, "#292828");
+      shape("M146 91L115 129", "#ddd", 24);
+      for (let i = 0; i < 24; i++)
+        rect(
+          -221 + i * 7,
+          243,
+          4,
+          -10 - 30 * Math.abs(Math.sin(i * 0.42 + t * (3 + n))),
+          "#ffad56",
+        );
+    }
+  } else if (bread) {
+    c.scale(0.94, 0.94);
+    for (let i = 0; i < 3; i++) {
+      const x = i * 60 - 60;
+      shape(`M${x} -105q${35 * Math.sin(t + i)} -40 0 -75t0 -80`, "#ffffffaa", 4);
+    }
+    for (let i = 0; i < 30; i++) oval(c, 0, 152, 290 - i * 4, 57 - i, "#67320d06");
+    for (let i = 10; i >= 0; i--) {
+      for (const side of i ? [1, -1] : [1]) {
+        c.save();
+        const a = i * 0.145;
+        c.translate(side * Math.sin(a) * 222, 130 - 175 * Math.cos(a));
+        c.rotate(side * (a - 0.14));
+        const r = 118 - i * 9;
+        c.scale(r / 115, r / 115);
+        const pastry = "M-58 -85Q-37 -138 47 -108Q84 -94 66 13Q48 126 -7 115Q-52 107 -64 36Z";
+        shape(
+          pastry,
+          linear(
+            -120,
+            120,
+            "#ae4e12",
+            "#ffcf69",
+            ["#d8650d", "#bd7525", "#6b2f13"][n],
+            "#ffb536",
+            "#76300c",
+          ),
+        );
+        shape(
+          pastry,
+          stops(c.createLinearGradient(-66, 0, 68, 0), [
+            "#512007bb",
+            "#ffd77322",
+            "#45110000",
+            "#652308aa",
+          ]),
+        );
+        for (let k = 0; k < 9; k++)
+          shape(
+            `M${-52 + k * 4} -84Q${-75 + k * 4} 17 ${-20 + k * 3} 106`,
+            k % 2 ? "#70250540" : "#ffedb577",
+            2,
+          );
+        c.restore();
+      }
+    }
+  } else {
+    glow(0, -65, 370, "#9fba6366");
+    for (let i = 0; i < 100; i++)
+      oval(
+        c,
+        340 * Math.sin(i * 51),
+        320 - ((i * 127 + t * 12) % 650),
+        1 + (i % 3),
+        1 + (i % 3),
+        "#E4C178aa",
+      );
+    c.rotate(-0.32 + 0.06 * Math.sin(t * 0.5));
+    c.transform(1, 0.06, -0.06, 1, 0, 0);
+    rect(-150, -207, 311, 449, "#220c09");
+    for (let i = 0; i < 12; i++) {
+      c.save();
+      c.translate((i % 3) * 101 - 150, Math.floor(i / 3) * 109 - 217);
+      rect(
+        0,
+        0,
+        100,
+        108,
+        linear(0, 108, "#c78452", ["#653121", "#44201a", "#873f21"][n], "#1c0806"),
+      );
+      shape("M0 0L13 13V93L0 108Z", "#eda97755");
+      shape("M100 0L86 13V93L100 108Z", "#15050299");
+      rect(13, 13, 73, 80, linear(13, 93, "#38100b99", "#fbab6122"));
+      shape("M32 75Q14 39 68 30Q85 68 32 75ZM32 75Q44 51 68 30", "#e8aa6e88", 2);
+      c.restore();
+    }
+  }
+  c.restore();
+}
+function EditorialStage({
+  sceneId,
+  paused,
+  interactive = true,
+  fullPage,
+  ariaLabel,
+  className,
+  scrollProgress = 0,
+}: Props & { sceneId: Edition }) {
+  const [n, choose] = useState(0);
+  const [kicker, title, options] = editions[sceneId];
+  const light = sceneId === "tostador-sur";
+  const serif = light || sceneId === "casa-mirador" || sceneId === "atelier-cacao";
+  const ref = useCanvasLight(
+    (c, w, h, t, x, y) => {
+      const portrait = w < h;
+      const scale = Math.min(w / (portrait ? 675 : 1050), h / (portrait ? 1320 : 675));
+      c.save();
+      c.translate(
+        w * (portrait ? 0.5 : 0.73) + x * scale * 7,
+        h * (portrait ? 0.61 : 0.5) + y * scale * 7,
+      );
+      c.scale(scale, scale);
+      illustrate(c, sceneId, n, t, scrollProgress);
+      c.restore();
+      if (!light) {
+        const shade = c.createLinearGradient(0, 0, portrait ? 0 : w, portrait ? h : 0);
+        shade.addColorStop(0, "#02070cc9");
+        shade.addColorStop(portrait ? 0.44 : 0.55, "#02070c00");
+        c.fillStyle = shade;
+        c.fillRect(0, 0, w, h);
+      }
+    },
+    paused,
+    interactive && fullPage,
+  );
+  return (
+    <section
+      className={className}
+      aria-label={ariaLabel || title}
+      style={{
+        position: "relative",
+        width: "100%",
+        height: fullPage ? "100dvh" : "100%",
+        overflow: "hidden",
+        containerType: "size",
+        color: light ? "#23170F" : "#fffaf1",
+      }}
+    >
+      <canvas ref={ref} style={{ width: "100%", height: "100%", display: "block" }} />
+      <div
+        style={{
+          position: "absolute",
+          left: "6%",
+          top: "clamp(23cqh, 150cqw - 110cqh, 50cqh)",
+          transform: "translateY(-50%)",
+          width: "clamp(40cqw, 600cqh - 540cqw, 88cqw)",
+          textShadow: light ? "none" : "0 2px 16px #0009",
+        }}
+      >
+        <div
+          style={{
+            font: "600 min(2cqw, 3.4cqh) monospace",
+            letterSpacing: ".09em",
+            marginBottom: "2cqw",
+          }}
+        >
+          {kicker}
+        </div>
+        <div
+          style={{
+            fontFamily: serif ? "Georgia,serif" : "system-ui,sans-serif",
+            fontWeight: serif ? 500 : 800,
+            fontSize: sceneId === "casa-mirador" ? "min(4.55cqw,7cqh)" : "min(5.55cqw,9cqh)",
+            letterSpacing: "-.055em",
+            lineHeight: 1.03,
+            textWrap: "balance",
+          }}
+        >
+          {title}
+        </div>
+      </div>
+      {interactive && fullPage && (
+        <div
+          style={{
+            position: "absolute",
+            bottom: "5%",
+            left: "50%",
+            transform: "translateX(-50%)",
+            display: "flex",
+            borderRadius: 40,
+            padding: 5,
+            background: "#090a0eec",
+            border: "1px solid #ffffff50",
+          }}
+        >
+          {options.map((option, i) => (
+            <button
+              key={option}
+              type="button"
+              aria-pressed={i === n}
+              onClick={() => choose(i)}
+              style={{
+                borderRadius: 32,
+                padding: "12px min(2.5cqw,24px)",
+                whiteSpace: "nowrap",
+                fontSize: "min(3.3cqw,15px)",
+                color: i === n ? "#101116" : "#fff",
+                background: i === n ? "#fff2da" : "transparent",
+                cursor: "pointer",
+              }}
+            >
+              {option}
+            </button>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
 export function ShowcaseStage(props: Props) {
+  if (props.sceneId in editions)
+    return <EditorialStage key={props.sceneId} {...props} sceneId={props.sceneId as Edition} />;
   return <Stage key={props.sceneId} {...props} />;
 }
 function Stage({

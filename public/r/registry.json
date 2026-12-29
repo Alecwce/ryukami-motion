@@ -124,6 +124,126 @@
       ]
     },
     {
+      "name": "cronografo-andes",
+      "type": "registry:ui",
+      "title": "Cronógrafo Andes",
+      "description": "El acero recoge una línea de luz al pie de los Andes.\nAlterna entre Nocturno, Titanio y Cobre y sigue el segundero sobre las subesferas.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [
+        "three@0.188.0"
+      ],
+      "devDependencies": [
+        "@types/three@0.188.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/cronografo-andes.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "atelier-cacao",
+      "type": "registry:ui",
+      "title": "Atelier Cacao",
+      "description": "Una tableta en relieve emerge del verde bosque entre motas de oro.\nViaja de Piura a Cusco y Amazonas para comparar los matices del tostado.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [
+        "three@0.188.0"
+      ],
+      "devDependencies": [
+        "@types/three@0.188.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/atelier-cacao.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "casa-mirador",
+      "type": "registry:ui",
+      "title": "Casa Mirador",
+      "description": "La villa se asoma al borde del acantilado sobre una bahía de agua quieta.\nPasa del ocaso a la noche y al alba. La luz de los ventanales se deshace en las ondas.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [
+        "three@0.188.0"
+      ],
+      "devDependencies": [
+        "@types/three@0.188.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/casa-mirador.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "vinilo-noche",
+      "type": "registry:ui",
+      "title": "Vinilo Noche",
+      "description": "Los surcos de un disco atrapan la última luz del estudio.\nCambia de cara para descubrir otra etiqueta y otro ritmo en los medidores de nivel.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [
+        "three@0.188.0"
+      ],
+      "devDependencies": [
+        "@types/three@0.188.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/vinilo-noche.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tostador-sur",
+      "type": "registry:ui",
+      "title": "Tostador Sur",
+      "description": "Una media luna de hojaldre aún humea sobre el papel de la panadería.\nElige mantequilla, cardamomo o cacao y observa cómo cambia el dorado de cada pliegue.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [
+        "three@0.188.0"
+      ],
+      "devDependencies": [
+        "@types/three@0.188.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/tostador-sur.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "vuelo-pacifico",
+      "type": "registry:ui",
+      "title": "Vuelo Pacífico",
+      "description": "El primer sol del Pacífico dibuja una línea de cobre en el ala.\nAvanza del alba al mediodía y al crepúsculo mientras las nubes se separan en planos.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [
+        "three@0.188.0"
+      ],
+      "devDependencies": [
+        "@types/three@0.188.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/vuelo-pacifico.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "torus-knot-kinetic",
       "type": "registry:ui",
       "title": "Nudo de cobre",

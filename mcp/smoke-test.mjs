@@ -28,9 +28,9 @@ try {
     (await client.listTools()).tools.map((t) => t.name).sort(),
     names.slice().sort(),
   );
-  assert.equal((await call(names[0])).length, 50);
+  assert.equal((await call(names[0])).length, 56);
   for (const [category, count] of Object.entries({
-    library: 16,
+    library: 22,
     components: 7,
     shadcn: 6,
     shaders: 6,
@@ -42,7 +42,7 @@ try {
     assert.equal(rows.length, count);
     assert.ok(rows.every((i) => i.category === category));
   }
-  for (const slug of ["vitrina-cristal", "autodromo-86"]) {
+  for (const slug of ["vitrina-cristal", "autodromo-86", "cronografo-andes", "casa-mirador"]) {
     assert.equal((await call(names[1], { query: slug }))[0].slug, slug);
     assert.match((await call(names[2], { slug })).code, /export default function Escena/);
     assert.ok((await call(names[3], { slug })).prompt.length >= 750);

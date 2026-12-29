@@ -78,17 +78,7 @@ export function Card({ item, inspect, onOpenDemo }: { item: CatalogItem } & Insp
           <Choices options={["Desktop", "Mobile"]} value={device} set={setDevice} />
         )}
         {item.category === "shadcn" && <Cli slug={item.slug} />}
-        {item.previewType === "three" && (
-          <label className="row">
-            Material
-            <select value={material} onChange={(e) => setMaterial(e.target.value as ThreeMaterial)}>
-              <option value="obsidian">Obsidiana</option>
-              <option value="glass">Vidrio</option>
-              <option value="chrome">Cromo</option>
-              <option value="wireframe">Wireframe</option>
-            </select>
-          </label>
-        )}
+        {item.previewType === "three" && <Material value={material} set={setMaterial} />}
         {item.glsl && (
           <>
             <button type="button" aria-expanded={editing} onClick={() => setEditing(!editing)}>
@@ -186,14 +176,21 @@ export function Gallery({
   );
 }
 const templates = CATALOG.filter((i) => i.category === "library");
-const filters = ["Landing Page", "Hero Section", "Portfolio", "Ecommerce", "Website 3D"];
+const filters = [
+  "Landing Page",
+  "Hero Section",
+  "Portfolio",
+  "Ecommerce",
+  "Website 3D",
+  "Background",
+];
 export function Showcase({ home = false, inspect, onOpenDemo }: Inspect & { home?: boolean }) {
   const [filter, setFilter] = useState("Todo");
   const [order, setOrder] = useState("Destacados");
   const featured = order === "Destacados";
   const selection = home && featured && filter === "Todo";
-  const items = (selection ? CATALOG : templates).filter((i) =>
-    selection ? i.featured : filter === "Todo" || filter === i.subcategory,
+  const items = templates.filter((i) =>
+    selection ? i.previewType === "showcase" : filter === "Todo" || filter === i.subcategory,
   );
   items.sort((a, b) => {
     if (order === "Populares") return (a.popularRank ?? Infinity) - (b.popularRank ?? Infinity);
@@ -217,7 +214,9 @@ export function Showcase({ home = false, inspect, onOpenDemo }: Inspect & { home
       <div className="row between">
         {home ? (
           <div>
-            <small>{CATALOG.length} TEMPLATES Y PIEZAS EN LA BIBLIOTECA</small>
+            <small>
+              {templates.length} TEMPLATES · {CATALOG.length} PIEZAS EN LA BIBLIOTECA
+            </small>
             <h2>La biblioteca, de un vistazo</h2>
           </div>
         ) : (
@@ -227,62 +226,91 @@ export function Showcase({ home = false, inspect, onOpenDemo }: Inspect & { home
       </div>
       <div className="shortcuts">
         {chip("Todo")}
-        {home &&
-          ["Components", "Sections", "UI", "Shaders", "Videos", "shadcn"].map((t) => (
-            <a key={t} href={`/${t.toLowerCase()}`}>
-              {t} →
-            </a>
-          ))}
-        {(home ? filters : [...filters, "Background"]).map(chip)}
+        {filters.map(chip)}
       </div>
       <div className="worlds">
         {items.map((item, index) => (
           <Fragment key={item.slug}>
             {selection && index === 6 && (
               <a className="studio" href="https://ryukamilabs.com/">
-                <small>RYUKAMI STUDIO</small>
-                <strong>¿Quieres un sitio único diseñado para tu negocio?</strong>
-                <span>Cotizar proyecto →</span>
+                <div>
+                  <small>RYUKAMI STUDIO</small>
+                  <strong>¿Necesitas una web única hecha a medida?</strong>
+                  <p>
+                    Diseño, desarrollo 3D y sistemas de IA por el equipo detrás de Ryukami Motion.
+                  </p>
+                </div>
+                <span className="btn pearl">Iniciar proyecto →</span>
               </a>
             )}
             <WorldCard item={item} inspect={inspect} onOpenDemo={onOpenDemo} />
           </Fragment>
         ))}
       </div>
+      {home && (
+        <div className="row calls">
+          <a href="/library" className="btn">
+            Ver las {templates.length} templates →
+          </a>
+          <a className="btn pearl" href="/mcp">
+            Conectar MCP →
+          </a>
+        </div>
+      )}
     </section>
   );
 }
 function WorldCard({ item, inspect, onOpenDemo }: Inspect & { item: CatalogItem }) {
   const play = usePause();
+  const [material, setMaterial] = useState<ThreeMaterial>("obsidian");
   return (
     <article className="world">
-      <div inert>
-        <ItemPreview item={item} {...play} />
-      </div>
-      <div className="row between">
-        <div>
-          <h3>{item.title}</h3>
-          <span>{item.subcategory}</span>
+      <div className="frame">
+        <div inert>
+          <ItemPreview item={item} material={material} {...play} />
         </div>
-        <small>
-          {["showcase", "three"].includes(item.previewType) ? "3D WebGL" : "Open Source"}
-        </small>
-      </div>
-      <div className="row">
         <button
           type="button"
           className="inspect-world"
           aria-label={`Inspeccionar ${item.title}`}
           onClick={() => inspect(item)}
         >
-          {onOpenDemo ? "Inspeccionar" : null}
+          <span>Preview →</span>
         </button>
+      </div>
+      <div className="row between legend">
+        <div>
+          <h3>{item.title}</h3>
+          <span>{item.subcategory}</span>
+        </div>
+        <small>
+          {item.previewType === "video" ||
+          (item.previewType === "showcase" && !item.stack.includes("Three.js"))
+            ? "Canvas2D"
+            : item.previewType === "shader"
+              ? "GLSL"
+              : "3D WebGL"}
+        </small>
         {onOpenDemo && (
           <button type="button" onClick={() => onOpenDemo(item.slug)}>
             Demo ↗
           </button>
         )}
       </div>
+      {item.previewType === "three" && <Material value={material} set={setMaterial} />}
     </article>
+  );
+}
+function Material({ value, set }: { value: ThreeMaterial; set: (value: ThreeMaterial) => void }) {
+  return (
+    <label className="row">
+      Material
+      <select value={value} onChange={(e) => set(e.target.value as ThreeMaterial)}>
+        <option value="obsidian">Obsidiana</option>
+        <option value="glass">Vidrio</option>
+        <option value="chrome">Cromo</option>
+        <option value="wireframe">Wireframe</option>
+      </select>
+    </label>
   );
 }

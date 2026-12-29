@@ -9,12 +9,14 @@ function reset(e: PointerEvent<HTMLElement>) {
   e.currentTarget.style.transform = "";
 }
 export function MagneticButton() {
+  const reduced = useReduced();
   const [n, set] = useState(0);
   return (
     <button
       type="button"
       className="primary kinetic"
       onPointerMove={(e) => {
+        if (reduced) return reset(e);
         const [x, y] = xy(e);
         e.currentTarget.style.transform = `translate(${x * 38}px,${y * 28}px)`;
       }}
@@ -81,18 +83,14 @@ export function ScrambleText() {
 }
 function MetricCounter() {
   const reduced = useReduced();
-  const [value, set] = useState(44);
+  const [value, set] = useState(56);
   useEffect(() => {
-    if (value >= 44) return;
+    if (value >= 56) return;
     const timer = setTimeout(() => set(value + 1), 20);
     return () => clearTimeout(timer);
   }, [value]);
   return (
-    <button
-      type="button"
-      className="scramble"
-      onClick={() => set(reduced ? (value === 44 ? 88 : 44) : 0)}
-    >
+    <button type="button" className="scramble" onClick={() => set(reduced ? 56 : 0)}>
       {value} ítems ↻
     </button>
   );
@@ -106,12 +104,14 @@ function GlowButton() {
   );
 }
 export function TiltGlassCard() {
+  const reduced = useReduced();
   return (
     <a
       className="sample kinetic glass"
       href="/library"
       onPointerLeave={reset}
       onPointerMove={(e) => {
+        if (reduced) return reset(e);
         const [x, y] = xy(e);
         e.currentTarget.style.transform = `perspective(400px) rotateX(${-y * 35}deg) rotateY(${x * 35}deg)`;
       }}
