@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stat-ticker",
+  "type": "registry:ui",
+  "title": "Indicador de tendencia",
+  "description": "Compara un valor con su referencia y trata el caso de base cero.",
+  "author": "Alex II Lazo · Ryukami Labs",
+  "dependencies": [],
+  "devDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ryukami/stat-ticker.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nexport function StatTicker({label,value,base}:{label:string;value:number;base:number}){\n const delta=base===0?null:(value-base)/Math.abs(base)\n return <dl><dt>{label}</dt><dd style={{fontVariantNumeric:\"tabular-nums\"}}>{value.toLocaleString(\"es-PE\")} <small>{delta===null?\"Sin referencia\":delta.toLocaleString(\"es-PE\",{style:\"percent\",signDisplay:\"always\",maximumFractionDigits:1})}</small></dd></dl>\n}"
+    }
+  ]
+}

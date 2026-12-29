@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bento-grid",
+  "type": "registry:ui",
+  "title": "Mosaico modular",
+  "description": "Distribuye tarjetas y reserva dos columnas para la primera.",
+  "author": "Alex II Lazo · Ryukami Labs",
+  "dependencies": [],
+  "devDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ryukami/bento-grid.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport {Children} from \"react\"\nexport function BentoGrid({children}:{children:React.ReactNode}){\n return <div className=\"grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3\">{Children.map(children,child=><div className=\"rounded-2xl border bg-card p-5 sm:first:col-span-2\">{child}</div>)}</div>\n}"
+    }
+  ]
+}

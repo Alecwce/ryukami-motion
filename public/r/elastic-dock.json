@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "elastic-dock",
+  "type": "registry:ui",
+  "title": "Muelle elástico",
+  "description": "Amplía los enlaces próximos al elemento activo.",
+  "author": "Alex II Lazo · Ryukami Labs",
+  "dependencies": [],
+  "devDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ryukami/elastic-dock.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport {useState} from \"react\"\nexport function ElasticDock({links}:{links:Record<string,string>}){\n const [active,set]=useState(-5)\n return <nav onPointerLeave={()=>set(-5)} onBlur={()=>set(-5)} style={{display:\"flex\",gap:24,padding:24}}>{Object.entries(links).map(([label,url],i)=><a key={label} href={url} onFocus={()=>set(i)} onPointerEnter={()=>set(i)} style={{transition:\"transform .3s cubic-bezier(.2,1.6,.4,1)\",transform:\"scale(\"+(1+Math.max(0,2-Math.abs(active-i))*.11)+\")\"}}>{label}</a>)}</nav>\n}"
+    }
+  ]
+}

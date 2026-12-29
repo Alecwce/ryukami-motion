@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pricing-matrix",
+  "type": "registry:ui",
+  "title": "Planes de estudio",
+  "description": "Compara cuotas mensuales y anuales con descuento.",
+  "author": "Alex II Lazo · Ryukami Labs",
+  "dependencies": [],
+  "devDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ryukami/pricing-matrix.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport {useState} from \"react\"\nexport function PricingMatrix({choose}:{choose:(plan:string,annual:boolean)=>void}){\n const [annual,set]=useState(false)\n return <section><h2>Elige tu plan</h2><label><input type=\"checkbox\" checked={annual} onChange={e=>set(e.target.checked)}/>Pago anual con dos meses gratis</label>\n <div style={{display:\"flex\",flexWrap:\"wrap\",gap:20}}>{[\"Individual\",\"Estudio\",\"Equipo\"].map((plan,i)=><article key={plan} style={{border:\"1px solid\",padding:24,borderRadius:16}}><h3>{plan}</h3><p>S/ {(i+1)*30*(annual?10:1)} por {annual?\"año\":\"mes\"}</p><button type=\"button\" onClick={()=>choose(plan,annual)}>Elegir {plan}</button></article>)}</div></section>\n}"
+    }
+  ]
+}

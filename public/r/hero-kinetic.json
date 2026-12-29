@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hero-kinetic",
+  "type": "registry:ui",
+  "title": "Portada en órbita",
+  "description": "Introduce un producto con un titular fluido y una llamada a la acción.",
+  "author": "Alex II Lazo · Ryukami Labs",
+  "dependencies": [],
+  "devDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ryukami/hero-kinetic.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nexport function HeroKinetic({href}:{href:string}){\n return <header style={{background:\"radial-gradient(circle at 80% 40%,#183454,#080916 55%)\",color:\"white\",padding:\"12vh 8vw\"}}>\n <style>{'@keyframes ryRise{from{opacity:0;transform:translateY(24px)}}@media(prefers-reduced-motion:no-preference){.ryRise{animation:ryRise .65s ease-out}}'}</style>\n <h1 className=\"ryRise\" style={{fontSize:\"clamp(3rem,9vw,9rem)\",lineHeight:1}}>Forma en<br/>movimiento.</h1><a style={{color:\"#73ffff\"}} href={href}>Explorar la colección →</a></header>\n}"
+    }
+  ]
+}

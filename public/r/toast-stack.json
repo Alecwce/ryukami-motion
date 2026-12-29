@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast-stack",
+  "type": "registry:ui",
+  "title": "Avisos apilados",
+  "description": "Anuncia mensajes y permite descartarlos de forma independiente.",
+  "author": "Alex II Lazo · Ryukami Labs",
+  "dependencies": [],
+  "devDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ryukami/toast-stack.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nexport function ToastStack({messages,dismiss}:{messages:Record<string,string>;dismiss:(id:string)=>void}){\n return <aside aria-live=\"polite\" style={{position:\"fixed\",right:16,bottom:16,display:\"grid\",gap:8}}>{Object.entries(messages).map(([id,text])=><div key={id} style={{padding:16,background:\"#151628\",color:\"white\",borderRadius:12}}>{text} <button type=\"button\" aria-label={\"Descartar \"+text} onClick={()=>dismiss(id)}>×</button></div>)}</aside>\n}"
+    }
+  ]
+}

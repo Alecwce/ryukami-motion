@@ -1,0 +1,1064 @@
+[
+  {
+    "category": "library",
+    "slug": "torus-knot-kinetic",
+    "title": "Nudo de cobre",
+    "subcategory": "Website 3D",
+    "summary": "Presenta un estudio de diseño con una escultura entrelazada.",
+    "previewType": "three",
+    "previewId": "torus-knot-kinetic",
+    "code": "\"use client\"\nimport { ThreeStage } from \"./ThreeStage\"\nexport default function Vista({ href }: { href: string }){\n return <header style={{position:\"relative\",isolation:\"isolate\",overflow:\"hidden\",background:\"#080913\",color:\"white\",padding:\"16vh 7vw\"}}>\n <div aria-hidden=\"true\" style={{position:\"absolute\",inset:0,zIndex:-1,opacity:.68}}><ThreeStage sceneId=\"torus-knot-kinetic\" /></div>\n <h1 style={{fontSize:\"clamp(2rem,7vw,6rem)\",lineHeight:1,maxWidth:\"12ch\"}}>Nudo de cobre</h1>\n <p style={{maxWidth:\"36ch\"}}>Presenta un estudio de diseño con una escultura entrelazada.</p>\n <a style={{display:\"inline-block\",background:\"#9ff\",color:\"#101221\",padding:\"1rem\",borderRadius:32}} href={href}>Ver proyectos</a>\n </header>\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "Three.js"
+    ],
+    "tags": [
+      "Website 3D",
+      "Three.js",
+      "torus",
+      "knot",
+      "kinetic"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Nudo de cobre» en la vista de Website 3D. Presenta un estudio de diseño con una escultura entrelazada.\nImplementación: usa el módulo torus-knot-kinetic con React 19, TypeScript estricto y Three.js. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la pausa fuera de pantalla, el movimiento reducido y el desmontaje a 360 y 1440 píxeles."
+  },
+  {
+    "category": "library",
+    "slug": "obsidian-crystal",
+    "title": "Cámara de obsidiana",
+    "subcategory": "Website 3D",
+    "summary": "Explora las caras de una gema iluminada desde tres ángulos.",
+    "previewType": "three",
+    "previewId": "obsidian-crystal",
+    "code": "\"use client\"\nimport { ThreeStage } from \"./ThreeStage\"\nexport default function Vista({ href }: { href: string }){\n return <header style={{position:\"relative\",isolation:\"isolate\",overflow:\"hidden\",background:\"#080913\",color:\"white\",padding:\"16vh 7vw\"}}>\n <div aria-hidden=\"true\" style={{position:\"absolute\",inset:0,zIndex:-1,opacity:.68}}><ThreeStage sceneId=\"obsidian-crystal\" /></div>\n <h1 style={{fontSize:\"clamp(2rem,7vw,6rem)\",lineHeight:1,maxWidth:\"12ch\"}}>Cámara de obsidiana</h1>\n <p style={{maxWidth:\"36ch\"}}>Explora las caras de una gema iluminada desde tres ángulos.</p>\n <a style={{display:\"inline-block\",background:\"#9ff\",color:\"#101221\",padding:\"1rem\",borderRadius:32}} href={href}>Visitar la sala</a>\n </header>\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "Three.js"
+    ],
+    "tags": [
+      "Website 3D",
+      "Three.js",
+      "obsidian",
+      "crystal"
+    ],
+    "shadcnDeps": [],
+    "featured": true,
+    "prompt": "Objetivo: integra «Cámara de obsidiana» en la vista de Website 3D. Explora las caras de una gema iluminada desde tres ángulos.\nImplementación: usa el módulo obsidian-crystal con React 19, TypeScript estricto y Three.js. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la pausa fuera de pantalla, el movimiento reducido y el desmontaje a 360 y 1440 píxeles."
+  },
+  {
+    "category": "library",
+    "slug": "starfield-warp",
+    "title": "Tránsito sideral",
+    "subcategory": "Website 3D",
+    "summary": "Abre una bitácora de vuelo con un viaje entre estrellas.",
+    "previewType": "three",
+    "previewId": "starfield-warp",
+    "code": "\"use client\"\nimport { ThreeStage } from \"./ThreeStage\"\nexport default function Vista({ href }: { href: string }){\n return <header style={{position:\"relative\",isolation:\"isolate\",overflow:\"hidden\",background:\"#080913\",color:\"white\",padding:\"16vh 7vw\"}}>\n <div aria-hidden=\"true\" style={{position:\"absolute\",inset:0,zIndex:-1,opacity:.68}}><ThreeStage sceneId=\"starfield-warp\" /></div>\n <h1 style={{fontSize:\"clamp(2rem,7vw,6rem)\",lineHeight:1,maxWidth:\"12ch\"}}>Tránsito sideral</h1>\n <p style={{maxWidth:\"36ch\"}}>Abre una bitácora de vuelo con un viaje entre estrellas.</p>\n <a style={{display:\"inline-block\",background:\"#9ff\",color:\"#101221\",padding:\"1rem\",borderRadius:32}} href={href}>Leer bitácora</a>\n </header>\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "Three.js"
+    ],
+    "tags": [
+      "Website 3D",
+      "Three.js",
+      "starfield",
+      "warp"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Tránsito sideral» en la vista de Website 3D. Abre una bitácora de vuelo con un viaje entre estrellas.\nImplementación: usa el módulo starfield-warp con React 19, TypeScript estricto y Three.js. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la pausa fuera de pantalla, el movimiento reducido y el desmontaje a 360 y 1440 píxeles."
+  },
+  {
+    "category": "library",
+    "slug": "terrain-wave",
+    "title": "Cordillera digital",
+    "subcategory": "Website 3D",
+    "summary": "Descubre un atlas de relieves que cambian con el tiempo.",
+    "previewType": "three",
+    "previewId": "terrain-wave",
+    "code": "\"use client\"\nimport { ThreeStage } from \"./ThreeStage\"\nexport default function Vista({ href }: { href: string }){\n return <header style={{position:\"relative\",isolation:\"isolate\",overflow:\"hidden\",background:\"#080913\",color:\"white\",padding:\"16vh 7vw\"}}>\n <div aria-hidden=\"true\" style={{position:\"absolute\",inset:0,zIndex:-1,opacity:.68}}><ThreeStage sceneId=\"terrain-wave\" /></div>\n <h1 style={{fontSize:\"clamp(2rem,7vw,6rem)\",lineHeight:1,maxWidth:\"12ch\"}}>Cordillera digital</h1>\n <p style={{maxWidth:\"36ch\"}}>Descubre un atlas de relieves que cambian con el tiempo.</p>\n <a style={{display:\"inline-block\",background:\"#9ff\",color:\"#101221\",padding:\"1rem\",borderRadius:32}} href={href}>Abrir atlas</a>\n </header>\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "Three.js"
+    ],
+    "tags": [
+      "Website 3D",
+      "Three.js",
+      "terrain",
+      "wave"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Cordillera digital» en la vista de Website 3D. Descubre un atlas de relieves que cambian con el tiempo.\nImplementación: usa el módulo terrain-wave con React 19, TypeScript estricto y Three.js. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la pausa fuera de pantalla, el movimiento reducido y el desmontaje a 360 y 1440 píxeles."
+  },
+  {
+    "category": "library",
+    "slug": "luz-boreal",
+    "title": "Taller de luz",
+    "subcategory": "Landing Page",
+    "summary": "Reserva una plaza en el laboratorio de color y movimiento.",
+    "previewType": "shader",
+    "previewId": "aurora-ribbon",
+    "code": "\"use client\"\nimport { ShaderCanvas } from \"./ShaderCanvas\"\nexport default function Vista({ href }: { href: string }){\n return <header style={{position:\"relative\",isolation:\"isolate\",overflow:\"hidden\",background:\"#080913\",color:\"white\",padding:\"16vh 7vw\"}}>\n <div aria-hidden=\"true\" style={{position:\"absolute\",inset:0,zIndex:-1,opacity:.68}}><ShaderCanvas preset=\"aurora-ribbon\" /></div>\n <h1 style={{fontSize:\"clamp(2rem,7vw,6rem)\",lineHeight:1,maxWidth:\"12ch\"}}>Taller de luz</h1>\n <p style={{maxWidth:\"36ch\"}}>Reserva una plaza en el laboratorio de color y movimiento.</p>\n <a style={{display:\"inline-block\",background:\"#9ff\",color:\"#101221\",padding:\"1rem\",borderRadius:32}} href={href}>Reservar plaza</a>\n </header>\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "GLSL"
+    ],
+    "tags": [
+      "Landing Page",
+      "GLSL",
+      "luz",
+      "boreal"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Taller de luz» en la vista de Landing Page. Reserva una plaza en el laboratorio de color y movimiento.\nImplementación: usa el módulo luz-boreal con React 19, TypeScript estricto y GLSL. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la pausa fuera de pantalla, el movimiento reducido y el desmontaje a 360 y 1440 píxeles."
+  },
+  {
+    "category": "library",
+    "slug": "umbral",
+    "title": "Umbral solar",
+    "subcategory": "Hero Section",
+    "summary": "Anuncia el estreno de una exposición de arte generativo.",
+    "previewType": "shader",
+    "previewId": "solar-flare",
+    "code": "\"use client\"\nimport { ShaderCanvas } from \"./ShaderCanvas\"\nexport default function Vista({ href }: { href: string }){\n return <header style={{position:\"relative\",isolation:\"isolate\",overflow:\"hidden\",background:\"#080913\",color:\"white\",padding:\"16vh 7vw\"}}>\n <div aria-hidden=\"true\" style={{position:\"absolute\",inset:0,zIndex:-1,opacity:.68}}><ShaderCanvas preset=\"solar-flare\" /></div>\n <h1 style={{fontSize:\"clamp(2rem,7vw,6rem)\",lineHeight:1,maxWidth:\"12ch\"}}>Umbral solar</h1>\n <p style={{maxWidth:\"36ch\"}}>Anuncia el estreno de una exposición de arte generativo.</p>\n <a style={{display:\"inline-block\",background:\"#9ff\",color:\"#101221\",padding:\"1rem\",borderRadius:32}} href={href}>Ver fechas</a>\n </header>\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "GLSL"
+    ],
+    "tags": [
+      "Hero Section",
+      "GLSL",
+      "umbral"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Umbral solar» en la vista de Hero Section. Anuncia el estreno de una exposición de arte generativo.\nImplementación: usa el módulo umbral con React 19, TypeScript estricto y GLSL. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la pausa fuera de pantalla, el movimiento reducido y el desmontaje a 360 y 1440 píxeles."
+  },
+  {
+    "category": "library",
+    "slug": "archivo-tinta",
+    "title": "Archivo líquido",
+    "subcategory": "Portfolio",
+    "summary": "Recorre una selección de impresiones experimentales.",
+    "previewType": "shader",
+    "previewId": "ink-flow",
+    "code": "\"use client\"\nimport { ShaderCanvas } from \"./ShaderCanvas\"\nexport default function Vista({ href }: { href: string }){\n return <header style={{position:\"relative\",isolation:\"isolate\",overflow:\"hidden\",background:\"#080913\",color:\"white\",padding:\"16vh 7vw\"}}>\n <div aria-hidden=\"true\" style={{position:\"absolute\",inset:0,zIndex:-1,opacity:.68}}><ShaderCanvas preset=\"ink-flow\" /></div>\n <h1 style={{fontSize:\"clamp(2rem,7vw,6rem)\",lineHeight:1,maxWidth:\"12ch\"}}>Archivo líquido</h1>\n <p style={{maxWidth:\"36ch\"}}>Recorre una selección de impresiones experimentales.</p>\n <a style={{display:\"inline-block\",background:\"#9ff\",color:\"#101221\",padding:\"1rem\",borderRadius:32}} href={href}>Explorar obra</a>\n </header>\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "GLSL"
+    ],
+    "tags": [
+      "Portfolio",
+      "GLSL",
+      "archivo",
+      "tinta"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Archivo líquido» en la vista de Portfolio. Recorre una selección de impresiones experimentales.\nImplementación: usa el módulo archivo-tinta con React 19, TypeScript estricto y GLSL. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la pausa fuera de pantalla, el movimiento reducido y el desmontaje a 360 y 1440 píxeles."
+  },
+  {
+    "category": "library",
+    "slug": "edicion-cromo",
+    "title": "Serie cromo",
+    "subcategory": "Ecommerce",
+    "summary": "Elige una lámina numerada de la colección espectral.",
+    "previewType": "shader",
+    "previewId": "chroma-plasma",
+    "code": "\"use client\"\nimport { ShaderCanvas } from \"./ShaderCanvas\"\nexport default function Vista({ href }: { href: string }){\n return <header style={{position:\"relative\",isolation:\"isolate\",overflow:\"hidden\",background:\"#080913\",color:\"white\",padding:\"16vh 7vw\"}}>\n <div aria-hidden=\"true\" style={{position:\"absolute\",inset:0,zIndex:-1,opacity:.68}}><ShaderCanvas preset=\"chroma-plasma\" /></div>\n <h1 style={{fontSize:\"clamp(2rem,7vw,6rem)\",lineHeight:1,maxWidth:\"12ch\"}}>Serie cromo</h1>\n <p style={{maxWidth:\"36ch\"}}>Elige una lámina numerada de la colección espectral.</p>\n <a style={{display:\"inline-block\",background:\"#9ff\",color:\"#101221\",padding:\"1rem\",borderRadius:32}} href={href}>Comprar lámina</a>\n </header>\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "GLSL"
+    ],
+    "tags": [
+      "Ecommerce",
+      "GLSL",
+      "edicion",
+      "cromo"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Serie cromo» en la vista de Ecommerce. Elige una lámina numerada de la colección espectral.\nImplementación: usa el módulo edicion-cromo con React 19, TypeScript estricto y GLSL. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la pausa fuera de pantalla, el movimiento reducido y el desmontaje a 360 y 1440 píxeles."
+  },
+  {
+    "category": "library",
+    "slug": "eco-sonoro",
+    "title": "Eco sonoro",
+    "subcategory": "Background",
+    "summary": "Acompaña una sesión de escucha con cintas ondulantes.",
+    "previewType": "video",
+    "previewId": "waveform-ribbon",
+    "code": "\"use client\"\nimport { MotionLoopCanvas } from \"./MotionLoopCanvas\"\nexport default function Vista({ href }: { href: string }){\n return <header style={{position:\"relative\",isolation:\"isolate\",overflow:\"hidden\",background:\"#080913\",color:\"white\",padding:\"16vh 7vw\"}}>\n <div aria-hidden=\"true\" style={{position:\"absolute\",inset:0,zIndex:-1,opacity:.68}}><MotionLoopCanvas loopId=\"waveform-ribbon\" /></div>\n <h1 style={{fontSize:\"clamp(2rem,7vw,6rem)\",lineHeight:1,maxWidth:\"12ch\"}}>Eco sonoro</h1>\n <p style={{maxWidth:\"36ch\"}}>Acompaña una sesión de escucha con cintas ondulantes.</p>\n <a style={{display:\"inline-block\",background:\"#9ff\",color:\"#101221\",padding:\"1rem\",borderRadius:32}} href={href}>Ver sesiones</a>\n </header>\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "Canvas 2D"
+    ],
+    "tags": [
+      "Background",
+      "Canvas 2D",
+      "eco",
+      "sonoro"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Eco sonoro» en la vista de Background. Acompaña una sesión de escucha con cintas ondulantes.\nImplementación: usa el módulo eco-sonoro con React 19, TypeScript estricto y Canvas 2D. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la pausa fuera de pantalla, el movimiento reducido y el desmontaje a 360 y 1440 píxeles."
+  },
+  {
+    "category": "library",
+    "slug": "radar",
+    "title": "Radar nocturno",
+    "subcategory": "Background",
+    "summary": "Enmarca la programación de un festival con pulsos concéntricos.",
+    "previewType": "video",
+    "previewId": "pulse-rings",
+    "code": "\"use client\"\nimport { MotionLoopCanvas } from \"./MotionLoopCanvas\"\nexport default function Vista({ href }: { href: string }){\n return <header style={{position:\"relative\",isolation:\"isolate\",overflow:\"hidden\",background:\"#080913\",color:\"white\",padding:\"16vh 7vw\"}}>\n <div aria-hidden=\"true\" style={{position:\"absolute\",inset:0,zIndex:-1,opacity:.68}}><MotionLoopCanvas loopId=\"pulse-rings\" /></div>\n <h1 style={{fontSize:\"clamp(2rem,7vw,6rem)\",lineHeight:1,maxWidth:\"12ch\"}}>Radar nocturno</h1>\n <p style={{maxWidth:\"36ch\"}}>Enmarca la programación de un festival con pulsos concéntricos.</p>\n <a style={{display:\"inline-block\",background:\"#9ff\",color:\"#101221\",padding:\"1rem\",borderRadius:32}} href={href}>Consultar horarios</a>\n </header>\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "Canvas 2D"
+    ],
+    "tags": [
+      "Background",
+      "Canvas 2D",
+      "radar"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Radar nocturno» en la vista de Background. Enmarca la programación de un festival con pulsos concéntricos.\nImplementación: usa el módulo radar con React 19, TypeScript estricto y Canvas 2D. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la pausa fuera de pantalla, el movimiento reducido y el desmontaje a 360 y 1440 píxeles."
+  },
+  {
+    "category": "components",
+    "slug": "magnetic-button",
+    "title": "Botón magnético",
+    "subcategory": "Componentes",
+    "summary": "Atrae el botón hacia el puntero y recupera su centro al salir.",
+    "previewType": "component",
+    "previewId": "magnetic-button",
+    "code": "\"use client\"\n\nexport function MagneticButton({onClick}:{onClick:()=>void}){\n return <button type=\"button\" onClick={onClick} style={{padding:\"1rem 2rem\",transition:\"transform .18s\"}} onPointerMove={e=>{\n if(matchMedia(\"(prefers-reduced-motion: reduce)\").matches)return\n const r=e.currentTarget.getBoundingClientRect()\n e.currentTarget.style.transform=\"translate(\"+((e.clientX-r.left-r.width/2)*.24)+\"px,\"+((e.clientY-r.top-r.height/2)*.24)+\"px)\"\n }} onPointerLeave={e=>{e.currentTarget.style.transform=\"\"}}>Explorar</button>\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "CSS"
+    ],
+    "tags": [
+      "Componentes",
+      "CSS",
+      "magnetic",
+      "button"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Botón magnético» en la vista de Componentes. Atrae el botón hacia el puntero y recupera su centro al salir.\nImplementación: usa el módulo magnetic-button con React 19, TypeScript estricto y CSS. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la navegación por teclado, el foco visible y el contraste a 360 y 1440 píxeles."
+  },
+  {
+    "category": "components",
+    "slug": "spotlight-bento",
+    "title": "Panel de luz",
+    "subcategory": "Componentes",
+    "summary": "Ilumina el contenido bajo el cursor con un foco radial.",
+    "previewType": "component",
+    "previewId": "spotlight-bento",
+    "code": "\"use client\"\n\nexport function SpotlightBento({children}:{children:React.ReactNode}){\n return <article style={{padding:32,borderRadius:24,color:\"white\",backgroundColor:\"#10101a\"}} onPointerMove={e=>{\n const r=e.currentTarget.getBoundingClientRect()\n e.currentTarget.style.backgroundImage=\"radial-gradient(180px at \"+(e.clientX-r.left)+\"px \"+(e.clientY-r.top)+\"px,#195568,transparent)\"\n }} onPointerLeave={e=>{e.currentTarget.style.backgroundImage=\"\"}}>{children}</article>\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "CSS"
+    ],
+    "tags": [
+      "Componentes",
+      "CSS",
+      "spotlight",
+      "bento"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Panel de luz» en la vista de Componentes. Ilumina el contenido bajo el cursor con un foco radial.\nImplementación: usa el módulo spotlight-bento con React 19, TypeScript estricto y CSS. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la navegación por teclado, el foco visible y el contraste a 360 y 1440 píxeles."
+  },
+  {
+    "category": "components",
+    "slug": "kinetic-marquee",
+    "title": "Cinta continua",
+    "subcategory": "Componentes",
+    "summary": "Desliza una frase en bucle y detén el avance al pasar el cursor.",
+    "previewType": "component",
+    "previewId": "kinetic-marquee",
+    "code": "\"use client\"\n\nexport function KineticMarquee({text}:{text:string}){\n return <div style={{overflow:\"hidden\"}}><style>{'@keyframes rySlide{to{transform:translateX(-50%)}}@media(prefers-reduced-motion:no-preference){.rySlide{animation:rySlide 16s linear infinite}.rySlide:hover{animation-play-state:paused}}'}</style>\n <div className=\"rySlide\" style={{display:\"flex\",width:\"max-content\"}}><span style={{minWidth:\"100vw\"}}>{text}</span><span aria-hidden=\"true\" style={{minWidth:\"100vw\"}}>{text}</span></div></div>\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "CSS"
+    ],
+    "tags": [
+      "Componentes",
+      "CSS",
+      "kinetic",
+      "marquee"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Cinta continua» en la vista de Componentes. Desliza una frase en bucle y detén el avance al pasar el cursor.\nImplementación: usa el módulo kinetic-marquee con React 19, TypeScript estricto y CSS. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la navegación por teclado, el foco visible y el contraste a 360 y 1440 píxeles."
+  },
+  {
+    "category": "components",
+    "slug": "scramble-text",
+    "title": "Glifos en fuga",
+    "subcategory": "Componentes",
+    "summary": "Revela una frase letra por letra entre símbolos cambiantes.",
+    "previewType": "component",
+    "previewId": "scramble-text",
+    "code": "\"use client\"\n\nimport {useEffect,useState} from \"react\"\nexport function ScrambleText({text}:{text:string}){\n const [value,set]=useState(text)\n useEffect(()=>{\n if(matchMedia(\"(prefers-reduced-motion: reduce)\").matches){set(text);return}\n let n=0\n const id=setInterval(()=>{n++;set(text.slice(0,n)+text.slice(n).replace(/\\S/g,()=>\"◇○△\" [Math.floor(Math.random()*3)]));if(n>=text.length)clearInterval(id)},45)\n return ()=>clearInterval(id)\n },[text])\n return <span role=\"img\" aria-label={text}>{value}</span>\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "CSS"
+    ],
+    "tags": [
+      "Componentes",
+      "CSS",
+      "scramble",
+      "text"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Glifos en fuga» en la vista de Componentes. Revela una frase letra por letra entre símbolos cambiantes.\nImplementación: usa el módulo scramble-text con React 19, TypeScript estricto y CSS. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la navegación por teclado, el foco visible y el contraste a 360 y 1440 píxeles."
+  },
+  {
+    "category": "components",
+    "slug": "tilt-glass",
+    "title": "Vidrio inclinado",
+    "subcategory": "Componentes",
+    "summary": "Inclina una tarjeta translúcida con perspectiva local.",
+    "previewType": "component",
+    "previewId": "tilt-glass",
+    "code": "\"use client\"\n\nexport function TiltGlass({children}:{children:React.ReactNode}){\n return <div style={{padding:32,background:\"#ffffff18\",backdropFilter:\"blur(14px)\",transition:\"transform .2s\"}} onPointerMove={e=>{\n if(matchMedia(\"(prefers-reduced-motion: reduce)\").matches)return\n const r=e.currentTarget.getBoundingClientRect()\n e.currentTarget.style.transform=\"perspective(650px) rotateY(\"+((e.clientX-r.left)/r.width*16-8)+\"deg) rotateX(\"+(8-(e.clientY-r.top)/r.height*16)+\"deg)\"\n }} onPointerLeave={e=>{e.currentTarget.style.transform=\"\"}}>{children}</div>\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "CSS"
+    ],
+    "tags": [
+      "Componentes",
+      "CSS",
+      "tilt",
+      "glass"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Vidrio inclinado» en la vista de Componentes. Inclina una tarjeta translúcida con perspectiva local.\nImplementación: usa el módulo tilt-glass con React 19, TypeScript estricto y CSS. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la navegación por teclado, el foco visible y el contraste a 360 y 1440 píxeles."
+  },
+  {
+    "category": "components",
+    "slug": "elastic-dock",
+    "title": "Muelle elástico",
+    "subcategory": "Componentes",
+    "summary": "Amplía los enlaces próximos al elemento activo.",
+    "previewType": "component",
+    "previewId": "elastic-dock",
+    "code": "\"use client\"\n\nimport {useState} from \"react\"\nexport function ElasticDock({links}:{links:Record<string,string>}){\n const [active,set]=useState(-5)\n return <nav onPointerLeave={()=>set(-5)} onBlur={()=>set(-5)} style={{display:\"flex\",gap:24,padding:24}}>{Object.entries(links).map(([label,url],i)=><a key={label} href={url} onFocus={()=>set(i)} onPointerEnter={()=>set(i)} style={{transition:\"transform .3s cubic-bezier(.2,1.6,.4,1)\",transform:\"scale(\"+(1+Math.max(0,2-Math.abs(active-i))*.11)+\")\"}}>{label}</a>)}</nav>\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "CSS"
+    ],
+    "tags": [
+      "Componentes",
+      "CSS",
+      "elastic",
+      "dock"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Muelle elástico» en la vista de Componentes. Amplía los enlaces próximos al elemento activo.\nImplementación: usa el módulo elastic-dock con React 19, TypeScript estricto y CSS. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la navegación por teclado, el foco visible y el contraste a 360 y 1440 píxeles."
+  },
+  {
+    "category": "components",
+    "slug": "command-trigger",
+    "title": "Acceso rápido",
+    "subcategory": "Componentes",
+    "summary": "Abre el buscador con un botón o con el atajo de teclado.",
+    "previewType": "component",
+    "previewId": "command-trigger",
+    "code": "\"use client\"\n\nimport {useEffect} from \"react\"\nexport function CommandTrigger({open}:{open:()=>void}){\n useEffect(()=>{\n function key(e:KeyboardEvent){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()===\"k\"){e.preventDefault();open()}}\n window.addEventListener(\"keydown\",key);return ()=>window.removeEventListener(\"keydown\",key)\n },[open])\n return <button type=\"button\" aria-keyshortcuts=\"Control+k Meta+k\" onClick={open}>Buscar <kbd>Ctrl + K</kbd></button>\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "CSS"
+    ],
+    "tags": [
+      "Componentes",
+      "CSS",
+      "command",
+      "trigger"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Acceso rápido» en la vista de Componentes. Abre el buscador con un botón o con el atajo de teclado.\nImplementación: usa el módulo command-trigger con React 19, TypeScript estricto y CSS. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la navegación por teclado, el foco visible y el contraste a 360 y 1440 píxeles."
+  },
+  {
+    "category": "shadcn",
+    "slug": "kinetic-card",
+    "title": "Tarjeta cinética",
+    "subcategory": "Registro",
+    "summary": "Eleva una tarjeta enlazada al recibir foco o puntero.",
+    "previewType": "component",
+    "previewId": "kinetic-card",
+    "code": "\"use client\"\n\nexport function KineticCard({href,title,detail}:{href:string;title:string;detail:string}){\n return <a href={href} className=\"block rounded-3xl border bg-card p-6 text-card-foreground shadow-sm motion-safe:transition-transform motion-safe:hover:-translate-y-2 motion-safe:focus-visible:-translate-y-2\"><strong className=\"text-xl\">{title}</strong><p className=\"mt-3 text-muted-foreground\">{detail}</p></a>\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "CSS"
+    ],
+    "tags": [
+      "Registro",
+      "CSS",
+      "kinetic",
+      "card"
+    ],
+    "shadcnDeps": [],
+    "featured": true,
+    "prompt": "Objetivo: integra «Tarjeta cinética» en la vista de Registro. Eleva una tarjeta enlazada al recibir foco o puntero.\nImplementación: usa el módulo kinetic-card con React 19, TypeScript estricto y CSS. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la navegación por teclado, el foco visible y el contraste a 360 y 1440 píxeles."
+  },
+  {
+    "category": "shadcn",
+    "slug": "glow-button",
+    "title": "Botón incandescente",
+    "subcategory": "Registro",
+    "summary": "Destaca una acción con un halo y admite los atributos nativos.",
+    "previewType": "component",
+    "previewId": "glow-button",
+    "code": "\"use client\"\n\nexport function GlowButton({className=\"\",...props}:React.ComponentProps<\"button\">){\n return <button type=\"button\" className={\"rounded-full bg-primary px-6 py-3 text-primary-foreground transition-shadow hover:shadow-[0_0_32px_#18ceda80] focus-visible:ring-2 disabled:opacity-50 \"+className} {...props}/>\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "CSS"
+    ],
+    "tags": [
+      "Registro",
+      "CSS",
+      "glow",
+      "button"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Botón incandescente» en la vista de Registro. Destaca una acción con un halo y admite los atributos nativos.\nImplementación: usa el módulo glow-button con React 19, TypeScript estricto y CSS. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la navegación por teclado, el foco visible y el contraste a 360 y 1440 píxeles."
+  },
+  {
+    "category": "shadcn",
+    "slug": "bento-grid",
+    "title": "Mosaico modular",
+    "subcategory": "Registro",
+    "summary": "Distribuye tarjetas y reserva dos columnas para la primera.",
+    "previewType": "component",
+    "previewId": "bento-grid",
+    "code": "\"use client\"\n\nimport {Children} from \"react\"\nexport function BentoGrid({children}:{children:React.ReactNode}){\n return <div className=\"grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3\">{Children.map(children,child=><div className=\"rounded-2xl border bg-card p-5 sm:first:col-span-2\">{child}</div>)}</div>\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "CSS"
+    ],
+    "tags": [
+      "Registro",
+      "CSS",
+      "bento",
+      "grid"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Mosaico modular» en la vista de Registro. Distribuye tarjetas y reserva dos columnas para la primera.\nImplementación: usa el módulo bento-grid con React 19, TypeScript estricto y CSS. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la navegación por teclado, el foco visible y el contraste a 360 y 1440 píxeles."
+  },
+  {
+    "category": "shadcn",
+    "slug": "metric-counter",
+    "title": "Contador gradual",
+    "subcategory": "Registro",
+    "summary": "Anima una métrica entera con desaceleración cúbica.",
+    "previewType": "component",
+    "previewId": "metric-counter",
+    "code": "\"use client\"\n\nimport {useEffect,useState} from \"react\"\nexport function MetricCounter({value}:{value:number}){\n const [n,set]=useState(value)\n useEffect(()=>{\n if(matchMedia(\"(prefers-reduced-motion: reduce)\").matches){set(value);return}\n const start=performance.now();let id=0\n function tick(now:number){const p=Math.min(1,(now-start)/900);set(Math.round(value*(1-(1-p)**3)));if(p<1)id=requestAnimationFrame(tick)}\n id=requestAnimationFrame(tick);return ()=>cancelAnimationFrame(id)\n },[value])\n return <span className=\"text-4xl font-bold tabular-nums\">{n.toLocaleString(\"es-PE\")}</span>\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "CSS"
+    ],
+    "tags": [
+      "Registro",
+      "CSS",
+      "metric",
+      "counter"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Contador gradual» en la vista de Registro. Anima una métrica entera con desaceleración cúbica.\nImplementación: usa el módulo metric-counter con React 19, TypeScript estricto y CSS. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la navegación por teclado, el foco visible y el contraste a 360 y 1440 píxeles."
+  },
+  {
+    "category": "shadcn",
+    "slug": "shader-backdrop",
+    "title": "Velo de luz",
+    "subcategory": "Registro",
+    "summary": "Coloca ondas de obsidiana detrás de contenido legible.",
+    "previewType": "component",
+    "previewId": "shader-backdrop",
+    "code": "\"use client\"\n\nimport {ShaderCanvas} from \"./ShaderCanvas\"\nexport function ShaderBackdrop({children}:{children:React.ReactNode}){\n return <div className=\"relative isolate overflow-hidden rounded-3xl bg-black p-8 text-white\"><div aria-hidden=\"true\" className=\"absolute inset-0 -z-10 opacity-60\"><ShaderCanvas preset=\"obsidian-waves\"/></div>{children}</div>\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "CSS"
+    ],
+    "tags": [
+      "Registro",
+      "CSS",
+      "shader",
+      "backdrop"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Velo de luz» en la vista de Registro. Coloca ondas de obsidiana detrás de contenido legible.\nImplementación: usa el módulo shader-backdrop con React 19, TypeScript estricto y CSS. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la navegación por teclado, el foco visible y el contraste a 360 y 1440 píxeles."
+  },
+  {
+    "category": "shadcn",
+    "slug": "command-modal",
+    "title": "Paleta de acciones",
+    "subcategory": "Registro",
+    "summary": "Filtra acciones por nombre y ejecuta la seleccionada.",
+    "previewType": "component",
+    "previewId": "command-modal",
+    "code": "\"use client\"\n\nimport {useRef,useState} from \"react\"\nexport function CommandModal({actions}:{actions:Record<string,()=>void>}){\n const ref=useRef<HTMLDialogElement>(null),[q,set]=useState(\"\")\n const names=Object.keys(actions).filter(k=>k.toLowerCase().includes(q.toLowerCase()))\n return <><button type=\"button\" onClick={()=>ref.current?.showModal()}>Acciones</button>\n <dialog ref={ref} aria-label=\"Acciones\" onClose={()=>set(\"\")} className=\"m-auto rounded-xl bg-card p-5 text-card-foreground backdrop:bg-black/60\">\n <input className=\"mb-2 border-b p-2\" aria-label=\"Buscar acción\" value={q} onChange={e=>set(e.target.value)}/>\n {names.length===0&&<p>Sin resultados</p>}\n {names.map(k=><button type=\"button\" className=\"block w-full p-2 hover:bg-accent\" key={k} onClick={()=>{ref.current?.close();actions[k]()}}>{k}</button>)}\n <form method=\"dialog\"><button type=\"submit\">Cerrar</button></form></dialog></>\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "CSS"
+    ],
+    "tags": [
+      "Registro",
+      "CSS",
+      "command",
+      "modal"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Paleta de acciones» en la vista de Registro. Filtra acciones por nombre y ejecuta la seleccionada.\nImplementación: usa el módulo command-modal con React 19, TypeScript estricto y CSS. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la navegación por teclado, el foco visible y el contraste a 360 y 1440 píxeles."
+  },
+  {
+    "category": "shaders",
+    "slug": "obsidian-waves",
+    "title": "Vetas de obsidiana",
+    "subcategory": "Luz procedural",
+    "summary": "Superpone cinco crestas de luz sobre piedra oscura.",
+    "previewType": "shader",
+    "previewId": "obsidian-waves",
+    "code": "\"use client\"\nimport { ShaderCanvas } from \"./ShaderCanvas\"\nexport default function Vista(){\n return <ShaderCanvas preset=\"obsidian-waves\" />\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "GLSL"
+    ],
+    "tags": [
+      "Luz procedural",
+      "GLSL",
+      "obsidian",
+      "waves"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Vetas de obsidiana» en la vista de Luz procedural. Superpone cinco crestas de luz sobre piedra oscura.\nImplementación: usa el módulo obsidian-waves con React 19, TypeScript estricto y GLSL. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la pausa fuera de pantalla, el movimiento reducido y el desmontaje a 360 y 1440 píxeles.",
+    "glsl": "precision mediump float;\nuniform vec2 u_resolution,u_mouse;\nuniform float u_time,u_speed,u_scale,u_hue;\nvoid main(){\n vec2 p=(gl_FragCoord.xy-.5*u_resolution)/max(1.,u_resolution.y);\n p=p*max(.01,u_scale)-.35*(u_mouse-.5);\n float t=u_time*u_speed;\n float f=0.;\n for(int i=0;i<5;i++){\n float k=float(i);\n float d=abs(p.y-.17*sin(5.*p.x+t+k*.32)-.055*cos(9.*p.x-t+k));\n f+=.004/(.016+d);\n}\n vec3 tint=.52+.48*cos(vec3(.1,2.3,4.2)+u_hue+f*2.+p.y);\n gl_FragColor=vec4(vec3(.025,.028,.065)+tint*f,1.);\n}"
+  },
+  {
+    "category": "shaders",
+    "slug": "aurora-ribbon",
+    "title": "Aurora plegada",
+    "subcategory": "Luz procedural",
+    "summary": "Modula el brillo de una cortina con filamentos verticales.",
+    "previewType": "shader",
+    "previewId": "aurora-ribbon",
+    "code": "\"use client\"\nimport { ShaderCanvas } from \"./ShaderCanvas\"\nexport default function Vista(){\n return <ShaderCanvas preset=\"aurora-ribbon\" />\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "GLSL"
+    ],
+    "tags": [
+      "Luz procedural",
+      "GLSL",
+      "aurora",
+      "ribbon"
+    ],
+    "shadcnDeps": [],
+    "featured": true,
+    "prompt": "Objetivo: integra «Aurora plegada» en la vista de Luz procedural. Modula el brillo de una cortina con filamentos verticales.\nImplementación: usa el módulo aurora-ribbon con React 19, TypeScript estricto y GLSL. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la pausa fuera de pantalla, el movimiento reducido y el desmontaje a 360 y 1440 píxeles.",
+    "glsl": "precision mediump float;\nuniform vec2 u_resolution,u_mouse;\nuniform float u_time,u_speed,u_scale,u_hue;\nvoid main(){\n vec2 p=(gl_FragCoord.xy-.5*u_resolution)/max(1.,u_resolution.y);\n p=p*max(.01,u_scale)-.35*(u_mouse-.5);\n float t=u_time*u_speed;\n float f=0.;\n float y=p.y+.21*cos(p.x*4.+t*.6)+.08*sin(10.*p.x-t);\n f=exp(-abs(y)*6.)*(.8+.25*sin(78.*p.x+sin(19.*p.x+t)*4.+y*3.));\n vec3 tint=.52+.48*cos(vec3(.1,2.3,4.2)+u_hue+f*2.+p.y);\n gl_FragColor=vec4(vec3(.025,.028,.065)+tint*f,1.);\n}"
+  },
+  {
+    "category": "shaders",
+    "slug": "kinetic-grid",
+    "title": "Malla sísmica",
+    "subcategory": "Luz procedural",
+    "summary": "Desplaza una cuadrícula con ondas de intensidad radial.",
+    "previewType": "shader",
+    "previewId": "kinetic-grid",
+    "code": "\"use client\"\nimport { ShaderCanvas } from \"./ShaderCanvas\"\nexport default function Vista(){\n return <ShaderCanvas preset=\"kinetic-grid\" />\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "GLSL"
+    ],
+    "tags": [
+      "Luz procedural",
+      "GLSL",
+      "kinetic",
+      "grid"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Malla sísmica» en la vista de Luz procedural. Desplaza una cuadrícula con ondas de intensidad radial.\nImplementación: usa el módulo kinetic-grid con React 19, TypeScript estricto y GLSL. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la pausa fuera de pantalla, el movimiento reducido y el desmontaje a 360 y 1440 píxeles.",
+    "glsl": "precision mediump float;\nuniform vec2 u_resolution,u_mouse;\nuniform float u_time,u_speed,u_scale,u_hue;\nvoid main(){\n vec2 p=(gl_FragCoord.xy-.5*u_resolution)/max(1.,u_resolution.y);\n p=p*max(.01,u_scale)-.35*(u_mouse-.5);\n float t=u_time*u_speed;\n float f=0.;\n p.y+=.08*sin(p.x*6.+t);\n vec2 d=abs(fract(p*9.+vec2(0.,t*.35))-.5);\n f=(1.-smoothstep(.01,.06,min(d.x,d.y)))*(.6+.4*cos(length(p)*9.-t));\n vec3 tint=.52+.48*cos(vec3(.1,2.3,4.2)+u_hue+f*2.+p.y);\n gl_FragColor=vec4(vec3(.025,.028,.065)+tint*f,1.);\n}"
+  },
+  {
+    "category": "shaders",
+    "slug": "solar-flare",
+    "title": "Corona solar",
+    "subcategory": "Luz procedural",
+    "summary": "Traza un halo irregular alrededor de un disco oscuro.",
+    "previewType": "shader",
+    "previewId": "solar-flare",
+    "code": "\"use client\"\nimport { ShaderCanvas } from \"./ShaderCanvas\"\nexport default function Vista(){\n return <ShaderCanvas preset=\"solar-flare\" />\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "GLSL"
+    ],
+    "tags": [
+      "Luz procedural",
+      "GLSL",
+      "solar",
+      "flare"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Corona solar» en la vista de Luz procedural. Traza un halo irregular alrededor de un disco oscuro.\nImplementación: usa el módulo solar-flare con React 19, TypeScript estricto y GLSL. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la pausa fuera de pantalla, el movimiento reducido y el desmontaje a 360 y 1440 píxeles.",
+    "glsl": "precision mediump float;\nuniform vec2 u_resolution,u_mouse;\nuniform float u_time,u_speed,u_scale,u_hue;\nvoid main(){\n vec2 p=(gl_FragCoord.xy-.5*u_resolution)/max(1.,u_resolution.y);\n p=p*max(.01,u_scale)-.35*(u_mouse-.5);\n float t=u_time*u_speed;\n float f=0.;\n float r=length(p);\n vec2 q=p/max(.001,r);\n float flare=.018*sin(17.*q.x+t)*cos(21.*q.y-t);\n f=.016/(.014+abs(r-.26-flare))+.4*exp(-4.*r);\n vec3 tint=.52+.48*cos(vec3(.1,2.3,4.2)+u_hue+f*2.+p.y);\n gl_FragColor=vec4(vec3(.025,.028,.065)+tint*f,1.);\n}"
+  },
+  {
+    "category": "shaders",
+    "slug": "chroma-plasma",
+    "title": "Plasma cromático",
+    "subcategory": "Luz procedural",
+    "summary": "Combina interferencias circulares y bandas de color.",
+    "previewType": "shader",
+    "previewId": "chroma-plasma",
+    "code": "\"use client\"\nimport { ShaderCanvas } from \"./ShaderCanvas\"\nexport default function Vista(){\n return <ShaderCanvas preset=\"chroma-plasma\" />\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "GLSL"
+    ],
+    "tags": [
+      "Luz procedural",
+      "GLSL",
+      "chroma",
+      "plasma"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Plasma cromático» en la vista de Luz procedural. Combina interferencias circulares y bandas de color.\nImplementación: usa el módulo chroma-plasma con React 19, TypeScript estricto y GLSL. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la pausa fuera de pantalla, el movimiento reducido y el desmontaje a 360 y 1440 píxeles.",
+    "glsl": "precision mediump float;\nuniform vec2 u_resolution,u_mouse;\nuniform float u_time,u_speed,u_scale,u_hue;\nvoid main(){\n vec2 p=(gl_FragCoord.xy-.5*u_resolution)/max(1.,u_resolution.y);\n p=p*max(.01,u_scale)-.35*(u_mouse-.5);\n float t=u_time*u_speed;\n float f=0.;\n float a=sin(9.*p.x+t)+cos(7.*p.y-t);\n f=.55+.5*sin(a+11.*length(p+vec2(.2*cos(t),.15*sin(t))));\n vec3 tint=.52+.48*cos(vec3(.1,2.3,4.2)+u_hue+f*2.+p.y);\n gl_FragColor=vec4(vec3(.025,.028,.065)+tint*f,1.);\n}"
+  },
+  {
+    "category": "shaders",
+    "slug": "ink-flow",
+    "title": "Tinta al agua",
+    "subcategory": "Luz procedural",
+    "summary": "Deforma líneas de tinta con cuatro capas de turbulencia.",
+    "previewType": "shader",
+    "previewId": "ink-flow",
+    "code": "\"use client\"\nimport { ShaderCanvas } from \"./ShaderCanvas\"\nexport default function Vista(){\n return <ShaderCanvas preset=\"ink-flow\" />\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "GLSL"
+    ],
+    "tags": [
+      "Luz procedural",
+      "GLSL",
+      "ink",
+      "flow"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Tinta al agua» en la vista de Luz procedural. Deforma líneas de tinta con cuatro capas de turbulencia.\nImplementación: usa el módulo ink-flow con React 19, TypeScript estricto y GLSL. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la pausa fuera de pantalla, el movimiento reducido y el desmontaje a 360 y 1440 píxeles.",
+    "glsl": "precision mediump float;\nuniform vec2 u_resolution,u_mouse;\nuniform float u_time,u_speed,u_scale,u_hue;\nvoid main(){\n vec2 p=(gl_FragCoord.xy-.5*u_resolution)/max(1.,u_resolution.y);\n p=p*max(.01,u_scale)-.35*(u_mouse-.5);\n float t=u_time*u_speed;\n float f=0.;\n for(int i=1;i<=4;i++){\n float k=float(i);\n p+=.13*sin(k*3.*p.yx+vec2(t,-t)*.4)/k;\n }\n f=pow(.5+.5*cos(27.*p.y+8.*p.x),3.);\n vec3 tint=.52+.48*cos(vec3(.1,2.3,4.2)+u_hue+f*2.+p.y);\n gl_FragColor=vec4(vec3(.025,.028,.065)+tint*f,1.);\n}"
+  },
+  {
+    "category": "videos",
+    "slug": "pulse-rings",
+    "title": "Anillos de eco",
+    "subcategory": "Bucle de seis segundos",
+    "summary": "Expande doce pulsos con atenuación gradual.",
+    "previewType": "video",
+    "previewId": "pulse-rings",
+    "code": "\"use client\"\nimport { MotionLoopCanvas } from \"./MotionLoopCanvas\"\nexport default function Vista(){\n return <MotionLoopCanvas loopId=\"pulse-rings\" />\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "Canvas 2D"
+    ],
+    "tags": [
+      "Bucle de seis segundos",
+      "Canvas 2D",
+      "pulse",
+      "rings"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Anillos de eco» en la vista de Bucle de seis segundos. Expande doce pulsos con atenuación gradual.\nImplementación: usa el módulo pulse-rings con React 19, TypeScript estricto y Canvas 2D. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la pausa fuera de pantalla, el movimiento reducido y el desmontaje a 360 y 1440 píxeles."
+  },
+  {
+    "category": "videos",
+    "slug": "particle-stream",
+    "title": "Corriente de chispas",
+    "subcategory": "Bucle de seis segundos",
+    "summary": "Guía partículas de tres tonos por una corriente sinuosa.",
+    "previewType": "video",
+    "previewId": "particle-stream",
+    "code": "\"use client\"\nimport { MotionLoopCanvas } from \"./MotionLoopCanvas\"\nexport default function Vista(){\n return <MotionLoopCanvas loopId=\"particle-stream\" />\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "Canvas 2D"
+    ],
+    "tags": [
+      "Bucle de seis segundos",
+      "Canvas 2D",
+      "particle",
+      "stream"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Corriente de chispas» en la vista de Bucle de seis segundos. Guía partículas de tres tonos por una corriente sinuosa.\nImplementación: usa el módulo particle-stream con React 19, TypeScript estricto y Canvas 2D. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la pausa fuera de pantalla, el movimiento reducido y el desmontaje a 360 y 1440 píxeles."
+  },
+  {
+    "category": "videos",
+    "slug": "warp-lines",
+    "title": "Fuga radial",
+    "subcategory": "Bucle de seis segundos",
+    "summary": "Acelera trazos desde un punto de fuga central.",
+    "previewType": "video",
+    "previewId": "warp-lines",
+    "code": "\"use client\"\nimport { MotionLoopCanvas } from \"./MotionLoopCanvas\"\nexport default function Vista(){\n return <MotionLoopCanvas loopId=\"warp-lines\" />\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "Canvas 2D"
+    ],
+    "tags": [
+      "Bucle de seis segundos",
+      "Canvas 2D",
+      "warp",
+      "lines"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Fuga radial» en la vista de Bucle de seis segundos. Acelera trazos desde un punto de fuga central.\nImplementación: usa el módulo warp-lines con React 19, TypeScript estricto y Canvas 2D. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la pausa fuera de pantalla, el movimiento reducido y el desmontaje a 360 y 1440 píxeles."
+  },
+  {
+    "category": "videos",
+    "slug": "matrix-grid",
+    "title": "Matriz respirante",
+    "subcategory": "Bucle de seis segundos",
+    "summary": "Propaga un pulso de tamaño por una matriz de cuadrados.",
+    "previewType": "video",
+    "previewId": "matrix-grid",
+    "code": "\"use client\"\nimport { MotionLoopCanvas } from \"./MotionLoopCanvas\"\nexport default function Vista(){\n return <MotionLoopCanvas loopId=\"matrix-grid\" />\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "Canvas 2D"
+    ],
+    "tags": [
+      "Bucle de seis segundos",
+      "Canvas 2D",
+      "matrix",
+      "grid"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Matriz respirante» en la vista de Bucle de seis segundos. Propaga un pulso de tamaño por una matriz de cuadrados.\nImplementación: usa el módulo matrix-grid con React 19, TypeScript estricto y Canvas 2D. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la pausa fuera de pantalla, el movimiento reducido y el desmontaje a 360 y 1440 píxeles."
+  },
+  {
+    "category": "videos",
+    "slug": "orbital-nodes",
+    "title": "Órbitas enlazadas",
+    "subcategory": "Bucle de seis segundos",
+    "summary": "Conecta veinticuatro satélites con un centro común.",
+    "previewType": "video",
+    "previewId": "orbital-nodes",
+    "code": "\"use client\"\nimport { MotionLoopCanvas } from \"./MotionLoopCanvas\"\nexport default function Vista(){\n return <MotionLoopCanvas loopId=\"orbital-nodes\" />\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "Canvas 2D"
+    ],
+    "tags": [
+      "Bucle de seis segundos",
+      "Canvas 2D",
+      "orbital",
+      "nodes"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Órbitas enlazadas» en la vista de Bucle de seis segundos. Conecta veinticuatro satélites con un centro común.\nImplementación: usa el módulo orbital-nodes con React 19, TypeScript estricto y Canvas 2D. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la pausa fuera de pantalla, el movimiento reducido y el desmontaje a 360 y 1440 píxeles."
+  },
+  {
+    "category": "sections",
+    "slug": "hero-kinetic",
+    "title": "Portada en órbita",
+    "subcategory": "Secciones",
+    "summary": "Introduce un producto con un titular fluido y una llamada a la acción.",
+    "previewType": "section",
+    "previewId": "hero-kinetic",
+    "code": "\"use client\"\n\nexport function HeroKinetic({href}:{href:string}){\n return <header style={{background:\"radial-gradient(circle at 80% 40%,#183454,#080916 55%)\",color:\"white\",padding:\"12vh 8vw\"}}>\n <style>{'@keyframes ryRise{from{opacity:0;transform:translateY(24px)}}@media(prefers-reduced-motion:no-preference){.ryRise{animation:ryRise .65s ease-out}}'}</style>\n <h1 className=\"ryRise\" style={{fontSize:\"clamp(3rem,9vw,9rem)\",lineHeight:1}}>Forma en<br/>movimiento.</h1><a style={{color:\"#73ffff\"}} href={href}>Explorar la colección →</a></header>\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "CSS"
+    ],
+    "tags": [
+      "Secciones",
+      "CSS",
+      "hero",
+      "kinetic"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Portada en órbita» en la vista de Secciones. Introduce un producto con un titular fluido y una llamada a la acción.\nImplementación: usa el módulo hero-kinetic con React 19, TypeScript estricto y CSS. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la navegación por teclado, el foco visible y el contraste a 360 y 1440 píxeles."
+  },
+  {
+    "category": "sections",
+    "slug": "bento-features",
+    "title": "Mapa de funciones",
+    "subcategory": "Secciones",
+    "summary": "Agrupa las capacidades del producto en tarjetas adaptables.",
+    "previewType": "section",
+    "previewId": "bento-features",
+    "code": "\"use client\"\n\nexport function BentoFeatures({features}:{features:Record<string,string>}){\n return <section><h2>Herramientas de creación</h2><div style={{display:\"grid\",gridTemplateColumns:\"repeat(auto-fit,minmax(min(100%,16rem),1fr))\",gap:16}}>{Object.entries(features).map(([name,text],i)=><article key={name} style={{padding:24,borderRadius:22,background:i%2?\"#151727\":\"#153039\",color:\"white\"}}><small>0{i+1}</small><h3>{name}</h3><p>{text}</p></article>)}</div></section>\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "CSS"
+    ],
+    "tags": [
+      "Secciones",
+      "CSS",
+      "bento",
+      "features"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Mapa de funciones» en la vista de Secciones. Agrupa las capacidades del producto en tarjetas adaptables.\nImplementación: usa el módulo bento-features con React 19, TypeScript estricto y CSS. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la navegación por teclado, el foco visible y el contraste a 360 y 1440 píxeles."
+  },
+  {
+    "category": "sections",
+    "slug": "pricing-matrix",
+    "title": "Planes de estudio",
+    "subcategory": "Secciones",
+    "summary": "Compara cuotas mensuales y anuales con descuento.",
+    "previewType": "section",
+    "previewId": "pricing-matrix",
+    "code": "\"use client\"\n\nimport {useState} from \"react\"\nexport function PricingMatrix({choose}:{choose:(plan:string,annual:boolean)=>void}){\n const [annual,set]=useState(false)\n return <section><h2>Elige tu plan</h2><label><input type=\"checkbox\" checked={annual} onChange={e=>set(e.target.checked)}/>Pago anual con dos meses gratis</label>\n <div style={{display:\"flex\",flexWrap:\"wrap\",gap:20}}>{[\"Individual\",\"Estudio\",\"Equipo\"].map((plan,i)=><article key={plan} style={{border:\"1px solid\",padding:24,borderRadius:16}}><h3>{plan}</h3><p>S/ {(i+1)*30*(annual?10:1)} por {annual?\"año\":\"mes\"}</p><button type=\"button\" onClick={()=>choose(plan,annual)}>Elegir {plan}</button></article>)}</div></section>\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "CSS"
+    ],
+    "tags": [
+      "Secciones",
+      "CSS",
+      "pricing",
+      "matrix"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Planes de estudio» en la vista de Secciones. Compara cuotas mensuales y anuales con descuento.\nImplementación: usa el módulo pricing-matrix con React 19, TypeScript estricto y CSS. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la navegación por teclado, el foco visible y el contraste a 360 y 1440 píxeles."
+  },
+  {
+    "category": "sections",
+    "slug": "testimonials-rail",
+    "title": "Voces del taller",
+    "subcategory": "Secciones",
+    "summary": "Desplaza testimonios con ajuste horizontal por tarjeta.",
+    "previewType": "section",
+    "previewId": "testimonials-rail",
+    "code": "\"use client\"\n\nexport function TestimonialsRail({quotes}:{quotes:Record<string,string>}){\n return <section><h2>Voces del taller</h2><div style={{display:\"flex\",overflowX:\"auto\",scrollSnapType:\"x mandatory\"}}>{Object.entries(quotes).map(([author,text])=><figure key={author} style={{flex:\"0 0 min(80%,28rem)\",scrollSnapAlign:\"start\",padding:24,borderInlineStart:\"3px solid #ff315f\"}}><blockquote>{text}</blockquote><figcaption>{author}</figcaption></figure>)}</div></section>\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "CSS"
+    ],
+    "tags": [
+      "Secciones",
+      "CSS",
+      "testimonials",
+      "rail"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Voces del taller» en la vista de Secciones. Desplaza testimonios con ajuste horizontal por tarjeta.\nImplementación: usa el módulo testimonials-rail con React 19, TypeScript estricto y CSS. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la navegación por teclado, el foco visible y el contraste a 360 y 1440 píxeles."
+  },
+  {
+    "category": "sections",
+    "slug": "changelog-timeline",
+    "title": "Bitácora de versiones",
+    "subcategory": "Secciones",
+    "summary": "Organiza novedades por fecha con detalles desplegables.",
+    "previewType": "section",
+    "previewId": "changelog-timeline",
+    "code": "\"use client\"\n\nexport function ChangelogTimeline({entries}:{entries:{version:string;date:string;notes:string}[]}){\n return <section><h2>Historial de cambios</h2>{entries.map(({version,date,notes})=><details key={version} style={{borderLeft:\"2px solid #16bacc\",padding:16}}><summary>{version} · <time dateTime={date}>{date}</time></summary><p>{notes}</p></details>)}</section>\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "CSS"
+    ],
+    "tags": [
+      "Secciones",
+      "CSS",
+      "changelog",
+      "timeline"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Bitácora de versiones» en la vista de Secciones. Organiza novedades por fecha con detalles desplegables.\nImplementación: usa el módulo changelog-timeline con React 19, TypeScript estricto y CSS. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la navegación por teclado, el foco visible y el contraste a 360 y 1440 píxeles."
+  },
+  {
+    "category": "ui",
+    "slug": "accessible-dialog",
+    "title": "Diálogo nativo",
+    "subcategory": "Interfaz",
+    "summary": "Abre un diálogo con título asociado, cierre y gestión nativa del foco.",
+    "previewType": "ui",
+    "previewId": "accessible-dialog",
+    "code": "\"use client\"\n\nimport {useId,useRef} from \"react\"\nexport function AccessibleDialog({title,children}:{title:string;children:React.ReactNode}){\n const ref=useRef<HTMLDialogElement>(null),id=useId()\n return <><button type=\"button\" onClick={()=>ref.current?.showModal()}>{title}</button><dialog ref={ref} aria-labelledby={id}><h2 id={id}>{title}</h2>{children}<form method=\"dialog\"><button type=\"submit\">Cerrar</button></form></dialog></>\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "CSS"
+    ],
+    "tags": [
+      "Interfaz",
+      "CSS",
+      "accessible",
+      "dialog"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Diálogo nativo» en la vista de Interfaz. Abre un diálogo con título asociado, cierre y gestión nativa del foco.\nImplementación: usa el módulo accessible-dialog con React 19, TypeScript estricto y CSS. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la navegación por teclado, el foco visible y el contraste a 360 y 1440 píxeles."
+  },
+  {
+    "category": "ui",
+    "slug": "animated-tabs",
+    "title": "Pestañas deslizantes",
+    "subcategory": "Interfaz",
+    "summary": "Alterna paneles con flechas, inicio y fin.",
+    "previewType": "ui",
+    "previewId": "animated-tabs",
+    "code": "\"use client\"\n\nimport {useState,useId} from \"react\"\nexport function AnimatedTabs({tabs}:{tabs:Record<string,React.ReactNode>}){\n const [index,set]=useState(0),id=useId(),keys=Object.keys(tabs),n=keys.length,a=Math.min(index,n-1)\n return <><style>{'@keyframes ryTab{from{transform:translateX(8px);opacity:0}}@media(prefers-reduced-motion:no-preference){.ryTab{animation:ryTab .2s}}'}</style>\n <div role=\"tablist\" aria-label=\"Vistas\">{keys.map((key,i)=><button type=\"button\" key={key} role=\"tab\" id={id+\"t\"+i} aria-controls={id+\"p\"+i} aria-selected={a===i} tabIndex={a===i?0:-1} onClick={()=>set(i)} onKeyDown={e=>{\n const next:Record<string,number>={ArrowLeft:(i+n-1)%n,ArrowRight:(i+1)%n,Home:0,End:n-1}\n if(Object.hasOwn(next,e.key)){e.preventDefault();set(next[e.key]);document.getElementById(id+\"t\"+next[e.key])?.focus()}\n }}>{key}</button>)}</div>\n {keys.map((key,i)=><div key={key} className=\"ryTab\" role=\"tabpanel\" tabIndex={0} hidden={i!==a} id={id+\"p\"+i} aria-labelledby={id+\"t\"+i}>{tabs[key]}</div>)}</>\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "CSS"
+    ],
+    "tags": [
+      "Interfaz",
+      "CSS",
+      "animated",
+      "tabs"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Pestañas deslizantes» en la vista de Interfaz. Alterna paneles con flechas, inicio y fin.\nImplementación: usa el módulo animated-tabs con React 19, TypeScript estricto y CSS. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la navegación por teclado, el foco visible y el contraste a 360 y 1440 píxeles."
+  },
+  {
+    "category": "ui",
+    "slug": "toast-stack",
+    "title": "Avisos apilados",
+    "subcategory": "Interfaz",
+    "summary": "Anuncia mensajes y permite descartarlos de forma independiente.",
+    "previewType": "ui",
+    "previewId": "toast-stack",
+    "code": "\"use client\"\n\nexport function ToastStack({messages,dismiss}:{messages:Record<string,string>;dismiss:(id:string)=>void}){\n return <aside aria-live=\"polite\" style={{position:\"fixed\",right:16,bottom:16,display:\"grid\",gap:8}}>{Object.entries(messages).map(([id,text])=><div key={id} style={{padding:16,background:\"#151628\",color:\"white\",borderRadius:12}}>{text} <button type=\"button\" aria-label={\"Descartar \"+text} onClick={()=>dismiss(id)}>×</button></div>)}</aside>\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "CSS"
+    ],
+    "tags": [
+      "Interfaz",
+      "CSS",
+      "toast",
+      "stack"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Avisos apilados» en la vista de Interfaz. Anuncia mensajes y permite descartarlos de forma independiente.\nImplementación: usa el módulo toast-stack con React 19, TypeScript estricto y CSS. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la navegación por teclado, el foco visible y el contraste a 360 y 1440 píxeles."
+  },
+  {
+    "category": "ui",
+    "slug": "stat-ticker",
+    "title": "Indicador de tendencia",
+    "subcategory": "Interfaz",
+    "summary": "Compara un valor con su referencia y trata el caso de base cero.",
+    "previewType": "ui",
+    "previewId": "stat-ticker",
+    "code": "\"use client\"\n\nexport function StatTicker({label,value,base}:{label:string;value:number;base:number}){\n const delta=base===0?null:(value-base)/Math.abs(base)\n return <dl><dt>{label}</dt><dd style={{fontVariantNumeric:\"tabular-nums\"}}>{value.toLocaleString(\"es-PE\")} <small>{delta===null?\"Sin referencia\":delta.toLocaleString(\"es-PE\",{style:\"percent\",signDisplay:\"always\",maximumFractionDigits:1})}</small></dd></dl>\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "CSS"
+    ],
+    "tags": [
+      "Interfaz",
+      "CSS",
+      "stat",
+      "ticker"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Indicador de tendencia» en la vista de Interfaz. Compara un valor con su referencia y trata el caso de base cero.\nImplementación: usa el módulo stat-ticker con React 19, TypeScript estricto y CSS. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la navegación por teclado, el foco visible y el contraste a 360 y 1440 píxeles."
+  },
+  {
+    "category": "ui",
+    "slug": "code-copy-bar",
+    "title": "Barra de copia",
+    "subcategory": "Interfaz",
+    "summary": "Copia código y comunica el resultado al lector de pantalla.",
+    "previewType": "ui",
+    "previewId": "code-copy-bar",
+    "code": "\"use client\"\n\nimport {useState} from \"react\"\nexport function CodeCopyBar({code}:{code:string}){\n const [status,set]=useState(\"\")\n return <div><button type=\"button\" onClick={async()=>{try{await navigator.clipboard.writeText(code);set(\"Código copiado\")}catch{set(\"Selecciona el texto y cópialo manualmente\")}}}>Copiar</button><span role=\"status\">{status}</span><pre style={{overflow:\"auto\"}}><code>{code}</code></pre></div>\n}",
+    "stack": [
+      "TypeScript",
+      "React",
+      "CSS"
+    ],
+    "tags": [
+      "Interfaz",
+      "CSS",
+      "code",
+      "copy",
+      "bar"
+    ],
+    "shadcnDeps": [],
+    "featured": false,
+    "prompt": "Objetivo: integra «Barra de copia» en la vista de Interfaz. Copia código y comunica el resultado al lector de pantalla.\nImplementación: usa el módulo code-copy-bar con React 19, TypeScript estricto y CSS. Mantén los textos en español y adapta la composición al ancho disponible.\nVerificación: comprueba la navegación por teclado, el foco visible y el contraste a 360 y 1440 píxeles."
+  }
+]

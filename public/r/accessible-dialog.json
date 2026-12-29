@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accessible-dialog",
+  "type": "registry:ui",
+  "title": "Diálogo nativo",
+  "description": "Abre un diálogo con título asociado, cierre y gestión nativa del foco.",
+  "author": "Alex II Lazo · Ryukami Labs",
+  "dependencies": [],
+  "devDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ryukami/accessible-dialog.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport {useId,useRef} from \"react\"\nexport function AccessibleDialog({title,children}:{title:string;children:React.ReactNode}){\n const ref=useRef<HTMLDialogElement>(null),id=useId()\n return <><button type=\"button\" onClick={()=>ref.current?.showModal()}>{title}</button><dialog ref={ref} aria-labelledby={id}><h2 id={id}>{title}</h2>{children}<form method=\"dialog\"><button type=\"submit\">Cerrar</button></form></dialog></>\n}"
+    }
+  ]
+}

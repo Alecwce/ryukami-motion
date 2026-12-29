@@ -1,0 +1,569 @@
+// Ryukami Labs · Alex II Lazo
+export type CatalogCategory =
+  "library" | "components" | "shadcn" | "shaders" | "videos" | "sections" | "ui";
+export type ShaderPreset =
+  | "obsidian-waves"
+  | "aurora-ribbon"
+  | "kinetic-grid"
+  | "solar-flare"
+  | "chroma-plasma"
+  | "ink-flow";
+export type ThreeSceneId =
+  "torus-knot-kinetic" | "obsidian-crystal" | "starfield-warp" | "terrain-wave";
+export type MotionLoopId =
+  | "pulse-rings"
+  | "particle-stream"
+  | "warp-lines"
+  | "matrix-grid"
+  | "orbital-nodes"
+  | "waveform-ribbon";
+export interface CatalogItem {
+  slug: string;
+  title: string;
+  category: CatalogCategory;
+  subcategory: string;
+  summary: string;
+  stack: string[];
+  tags: string[];
+  code: string;
+  glsl?: string;
+  prompt: string;
+  shadcnDeps: string[];
+  previewType: "three" | "shader" | "video" | "component" | "section" | "ui";
+  previewId: string;
+  featured?: boolean;
+}
+export const CATEGORY_META = {
+  library: { label: "Biblioteca", description: "Sitios y portadas con profundidad y luz." },
+  components: {
+    label: "Componentes",
+    description: "Interacciones de puntero, texto y navegación.",
+  },
+  shadcn: { label: "Registro", description: "Piezas instalables para interfaces modulares." },
+  shaders: { label: "Sombreadores", description: "Seis campos de luz calculados por píxel." },
+  videos: { label: "Vídeos", description: "Bucles generativos exportables en WebM." },
+  sections: { label: "Secciones", description: "Bloques de contenido para páginas de producto." },
+  ui: { label: "Interfaz", description: "Controles para tareas cotidianas." },
+};
+function fragment(body: string) {
+  return `precision mediump float;
+uniform vec2 u_resolution,u_mouse;
+uniform float u_time,u_speed,u_scale,u_hue;
+void main(){
+ vec2 p=(gl_FragCoord.xy-.5*u_resolution)/max(1.,u_resolution.y);
+ p=p*max(.01,u_scale)-.35*(u_mouse-.5);
+ float t=u_time*u_speed;
+ float f=0.;
+ ${body}
+ vec3 tint=.52+.48*cos(vec3(.1,2.3,4.2)+u_hue+f*2.+p.y);
+ gl_FragColor=vec4(vec3(.025,.028,.065)+tint*f,1.);
+}`;
+}
+export const SHADER_SOURCES: Record<ShaderPreset, string> = {
+  "obsidian-waves": fragment(`for(int i=0;i<5;i++){
+ float k=float(i);
+ float d=abs(p.y-.17*sin(5.*p.x+t+k*.32)-.055*cos(9.*p.x-t+k));
+ f+=.004/(.016+d);
+}`),
+  "aurora-ribbon": fragment(`float y=p.y+.21*cos(p.x*4.+t*.6)+.08*sin(10.*p.x-t);
+ f=exp(-abs(y)*6.)*(.8+.25*sin(78.*p.x+sin(19.*p.x+t)*4.+y*3.));`),
+  "kinetic-grid": fragment(`p.y+=.08*sin(p.x*6.+t);
+ vec2 d=abs(fract(p*9.+vec2(0.,t*.35))-.5);
+ f=(1.-smoothstep(.01,.06,min(d.x,d.y)))*(.6+.4*cos(length(p)*9.-t));`),
+  "solar-flare": fragment(`float r=length(p);
+ vec2 q=p/max(.001,r);
+ float flare=.018*sin(17.*q.x+t)*cos(21.*q.y-t);
+ f=.016/(.014+abs(r-.26-flare))+.4*exp(-4.*r);`),
+  "chroma-plasma": fragment(`float a=sin(9.*p.x+t)+cos(7.*p.y-t);
+ f=.55+.5*sin(a+11.*length(p+vec2(.2*cos(t),.15*sin(t))));`),
+  "ink-flow": fragment(`for(int i=1;i<=4;i++){
+ float k=float(i);
+ p+=.13*sin(k*3.*p.yx+vec2(t,-t)*.4)/k;
+ }
+ f=pow(.5+.5*cos(27.*p.y+8.*p.x),3.);`),
+};
+type Kind = CatalogItem["previewType"];
+function item(
+  category: CatalogCategory,
+  slug: string,
+  title: string,
+  subcategory: string,
+  summary: string,
+  previewType: Kind,
+  code: string,
+  previewId = slug,
+): CatalogItem {
+  const tech =
+    previewType === "three"
+      ? "Three.js"
+      : previewType === "shader"
+        ? "GLSL"
+        : previewType === "video"
+          ? "Canvas 2D"
+          : "CSS";
+  return {
+    category,
+    slug,
+    title,
+    subcategory,
+    summary,
+    previewType,
+    previewId,
+    code,
+    stack: ["TypeScript", "React", tech],
+    tags: [subcategory, tech, ...slug.split("-")],
+    shadcnDeps: [],
+    featured: ["obsidian-crystal", "aurora-ribbon", "kinetic-card"].includes(slug),
+    prompt: `Objetivo: integra «${title}» en la vista de ${subcategory}. ${summary}
+Implementación: usa el módulo ${slug} con React 19, TypeScript estricto y ${tech}. Mantén los textos en español y adapta la composición al ancho disponible.
+Verificación: comprueba ${previewType === "three" || previewType === "video" || previewType === "shader" ? "la pausa fuera de pantalla, el movimiento reducido y el desmontaje" : "la navegación por teclado, el foco visible y el contraste"} a 360 y 1440 píxeles.`,
+  };
+}
+const library: [
+  string,
+  string,
+  string,
+  string,
+  "three" | "shader" | "video",
+  ThreeSceneId | ShaderPreset | MotionLoopId,
+  string,
+][] = [
+  [
+    "torus-knot-kinetic",
+    "Nudo de cobre",
+    "Website 3D",
+    "Presenta un estudio de diseño con una escultura entrelazada.",
+    "three",
+    "torus-knot-kinetic",
+    "Ver proyectos",
+  ],
+  [
+    "obsidian-crystal",
+    "Cámara de obsidiana",
+    "Website 3D",
+    "Explora las caras de una gema iluminada desde tres ángulos.",
+    "three",
+    "obsidian-crystal",
+    "Visitar la sala",
+  ],
+  [
+    "starfield-warp",
+    "Tránsito sideral",
+    "Website 3D",
+    "Abre una bitácora de vuelo con un viaje entre estrellas.",
+    "three",
+    "starfield-warp",
+    "Leer bitácora",
+  ],
+  [
+    "terrain-wave",
+    "Cordillera digital",
+    "Website 3D",
+    "Descubre un atlas de relieves que cambian con el tiempo.",
+    "three",
+    "terrain-wave",
+    "Abrir atlas",
+  ],
+  [
+    "luz-boreal",
+    "Taller de luz",
+    "Landing Page",
+    "Reserva una plaza en el laboratorio de color y movimiento.",
+    "shader",
+    "aurora-ribbon",
+    "Reservar plaza",
+  ],
+  [
+    "umbral",
+    "Umbral solar",
+    "Hero Section",
+    "Anuncia el estreno de una exposición de arte generativo.",
+    "shader",
+    "solar-flare",
+    "Ver fechas",
+  ],
+  [
+    "archivo-tinta",
+    "Archivo líquido",
+    "Portfolio",
+    "Recorre una selección de impresiones experimentales.",
+    "shader",
+    "ink-flow",
+    "Explorar obra",
+  ],
+  [
+    "edicion-cromo",
+    "Serie cromo",
+    "Ecommerce",
+    "Elige una lámina numerada de la colección espectral.",
+    "shader",
+    "chroma-plasma",
+    "Comprar lámina",
+  ],
+  [
+    "eco-sonoro",
+    "Eco sonoro",
+    "Background",
+    "Acompaña una sesión de escucha con cintas ondulantes.",
+    "video",
+    "waveform-ribbon",
+    "Ver sesiones",
+  ],
+  [
+    "radar",
+    "Radar nocturno",
+    "Background",
+    "Enmarca la programación de un festival con pulsos concéntricos.",
+    "video",
+    "pulse-rings",
+    "Consultar horarios",
+  ],
+];
+function visual(kind: "three" | "shader" | "video", id: string, copy?: [string, string, string]) {
+  const [name, prop] = {
+    three: ["ThreeStage", "sceneId"],
+    shader: ["ShaderCanvas", "preset"],
+    video: ["MotionLoopCanvas", "loopId"],
+  }[kind];
+  const scene = `<${name} ${prop}="${id}" />`;
+  return `"use client"
+import { ${name} } from "./${name}"
+export default function Vista(${copy ? "{ href }: { href: string }" : ""}){
+ return ${
+   copy
+     ? `<header style={{position:"relative",isolation:"isolate",overflow:"hidden",background:"#080913",color:"white",padding:"16vh 7vw"}}>
+ <div aria-hidden="true" style={{position:"absolute",inset:0,zIndex:-1,opacity:.68}}>${scene}</div>
+ <h1 style={{fontSize:"clamp(2rem,7vw,6rem)",lineHeight:1,maxWidth:"12ch"}}>${copy[0]}</h1>
+ <p style={{maxWidth:"36ch"}}>${copy[1]}</p>
+ <a style={{display:"inline-block",background:"#9ff",color:"#101221",padding:"1rem",borderRadius:32}} href={href}>${copy[2]}</a>
+ </header>`
+     : scene
+ }
+}`;
+}
+const shaders: [ShaderPreset, string, string][] = [
+  ["obsidian-waves", "Vetas de obsidiana", "Superpone cinco crestas de luz sobre piedra oscura."],
+  ["aurora-ribbon", "Aurora plegada", "Modula el brillo de una cortina con filamentos verticales."],
+  ["kinetic-grid", "Malla sísmica", "Desplaza una cuadrícula con ondas de intensidad radial."],
+  ["solar-flare", "Corona solar", "Traza un halo irregular alrededor de un disco oscuro."],
+  ["chroma-plasma", "Plasma cromático", "Combina interferencias circulares y bandas de color."],
+  ["ink-flow", "Tinta al agua", "Deforma líneas de tinta con cuatro capas de turbulencia."],
+];
+const videos: [MotionLoopId, string, string][] = [
+  ["pulse-rings", "Anillos de eco", "Expande doce pulsos con atenuación gradual."],
+  [
+    "particle-stream",
+    "Corriente de chispas",
+    "Guía partículas de tres tonos por una corriente sinuosa.",
+  ],
+  ["warp-lines", "Fuga radial", "Acelera trazos desde un punto de fuga central."],
+  ["matrix-grid", "Matriz respirante", "Propaga un pulso de tamaño por una matriz de cuadrados."],
+  ["orbital-nodes", "Órbitas enlazadas", "Conecta veinticuatro satélites con un centro común."],
+];
+type Entry = [string, string, string, string];
+const components: Entry[] = [
+  [
+    "magnetic-button",
+    "Botón magnético",
+    "Atrae el botón hacia el puntero y recupera su centro al salir.",
+    `
+export function MagneticButton({onClick}:{onClick:()=>void}){
+ return <button type="button" onClick={onClick} style={{padding:"1rem 2rem",transition:"transform .18s"}} onPointerMove={e=>{
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return
+ const r=e.currentTarget.getBoundingClientRect()
+ e.currentTarget.style.transform="translate("+((e.clientX-r.left-r.width/2)*.24)+"px,"+((e.clientY-r.top-r.height/2)*.24)+"px)"
+ }} onPointerLeave={e=>{e.currentTarget.style.transform=""}}>Explorar</button>
+}`,
+  ],
+  [
+    "spotlight-bento",
+    "Panel de luz",
+    "Ilumina el contenido bajo el cursor con un foco radial.",
+    `
+export function SpotlightBento({children}:{children:React.ReactNode}){
+ return <article style={{padding:32,borderRadius:24,color:"white",backgroundColor:"#10101a"}} onPointerMove={e=>{
+ const r=e.currentTarget.getBoundingClientRect()
+ e.currentTarget.style.backgroundImage="radial-gradient(180px at "+(e.clientX-r.left)+"px "+(e.clientY-r.top)+"px,#195568,transparent)"
+ }} onPointerLeave={e=>{e.currentTarget.style.backgroundImage=""}}>{children}</article>
+}`,
+  ],
+  [
+    "kinetic-marquee",
+    "Cinta continua",
+    "Desliza una frase en bucle y detén el avance al pasar el cursor.",
+    `
+export function KineticMarquee({text}:{text:string}){
+ return <div style={{overflow:"hidden"}}><style>{'@keyframes rySlide{to{transform:translateX(-50%)}}@media(prefers-reduced-motion:no-preference){.rySlide{animation:rySlide 16s linear infinite}.rySlide:hover{animation-play-state:paused}}'}</style>
+ <div className="rySlide" style={{display:"flex",width:"max-content"}}><span style={{minWidth:"100vw"}}>{text}</span><span aria-hidden="true" style={{minWidth:"100vw"}}>{text}</span></div></div>
+}`,
+  ],
+  [
+    "scramble-text",
+    "Glifos en fuga",
+    "Revela una frase letra por letra entre símbolos cambiantes.",
+    `
+import {useEffect,useState} from "react"
+export function ScrambleText({text}:{text:string}){
+ const [value,set]=useState(text)
+ useEffect(()=>{
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches){set(text);return}
+ let n=0
+ const id=setInterval(()=>{n++;set(text.slice(0,n)+text.slice(n).replace(/\\S/g,()=>"◇○△" [Math.floor(Math.random()*3)]));if(n>=text.length)clearInterval(id)},45)
+ return ()=>clearInterval(id)
+ },[text])
+ return <span role="img" aria-label={text}>{value}</span>
+}`,
+  ],
+  [
+    "tilt-glass",
+    "Vidrio inclinado",
+    "Inclina una tarjeta translúcida con perspectiva local.",
+    `
+export function TiltGlass({children}:{children:React.ReactNode}){
+ return <div style={{padding:32,background:"#ffffff18",backdropFilter:"blur(14px)",transition:"transform .2s"}} onPointerMove={e=>{
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return
+ const r=e.currentTarget.getBoundingClientRect()
+ e.currentTarget.style.transform="perspective(650px) rotateY("+((e.clientX-r.left)/r.width*16-8)+"deg) rotateX("+(8-(e.clientY-r.top)/r.height*16)+"deg)"
+ }} onPointerLeave={e=>{e.currentTarget.style.transform=""}}>{children}</div>
+}`,
+  ],
+  [
+    "elastic-dock",
+    "Muelle elástico",
+    "Amplía los enlaces próximos al elemento activo.",
+    `
+import {useState} from "react"
+export function ElasticDock({links}:{links:Record<string,string>}){
+ const [active,set]=useState(-5)
+ return <nav onPointerLeave={()=>set(-5)} onBlur={()=>set(-5)} style={{display:"flex",gap:24,padding:24}}>{Object.entries(links).map(([label,url],i)=><a key={label} href={url} onFocus={()=>set(i)} onPointerEnter={()=>set(i)} style={{transition:"transform .3s cubic-bezier(.2,1.6,.4,1)",transform:"scale("+(1+Math.max(0,2-Math.abs(active-i))*.11)+")"}}>{label}</a>)}</nav>
+}`,
+  ],
+  [
+    "command-trigger",
+    "Acceso rápido",
+    "Abre el buscador con un botón o con el atajo de teclado.",
+    `
+import {useEffect} from "react"
+export function CommandTrigger({open}:{open:()=>void}){
+ useEffect(()=>{
+ function key(e:KeyboardEvent){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();open()}}
+ window.addEventListener("keydown",key);return ()=>window.removeEventListener("keydown",key)
+ },[open])
+ return <button type="button" aria-keyshortcuts="Control+k Meta+k" onClick={open}>Buscar <kbd>Ctrl + K</kbd></button>
+}`,
+  ],
+];
+const registry: Entry[] = [
+  [
+    "kinetic-card",
+    "Tarjeta cinética",
+    "Eleva una tarjeta enlazada al recibir foco o puntero.",
+    `
+export function KineticCard({href,title,detail}:{href:string;title:string;detail:string}){
+ return <a href={href} className="block rounded-3xl border bg-card p-6 text-card-foreground shadow-sm motion-safe:transition-transform motion-safe:hover:-translate-y-2 motion-safe:focus-visible:-translate-y-2"><strong className="text-xl">{title}</strong><p className="mt-3 text-muted-foreground">{detail}</p></a>
+}`,
+  ],
+  [
+    "glow-button",
+    "Botón incandescente",
+    "Destaca una acción con un halo y admite los atributos nativos.",
+    `
+export function GlowButton({className="",...props}:React.ComponentProps<"button">){
+ return <button type="button" className={"rounded-full bg-primary px-6 py-3 text-primary-foreground transition-shadow hover:shadow-[0_0_32px_#18ceda80] focus-visible:ring-2 disabled:opacity-50 "+className} {...props}/>
+}`,
+  ],
+  [
+    "bento-grid",
+    "Mosaico modular",
+    "Distribuye tarjetas y reserva dos columnas para la primera.",
+    `
+import {Children} from "react"
+export function BentoGrid({children}:{children:React.ReactNode}){
+ return <div className="grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">{Children.map(children,child=><div className="rounded-2xl border bg-card p-5 sm:first:col-span-2">{child}</div>)}</div>
+}`,
+  ],
+  [
+    "metric-counter",
+    "Contador gradual",
+    "Anima una métrica entera con desaceleración cúbica.",
+    `
+import {useEffect,useState} from "react"
+export function MetricCounter({value}:{value:number}){
+ const [n,set]=useState(value)
+ useEffect(()=>{
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches){set(value);return}
+ const start=performance.now();let id=0
+ function tick(now:number){const p=Math.min(1,(now-start)/900);set(Math.round(value*(1-(1-p)**3)));if(p<1)id=requestAnimationFrame(tick)}
+ id=requestAnimationFrame(tick);return ()=>cancelAnimationFrame(id)
+ },[value])
+ return <span className="text-4xl font-bold tabular-nums">{n.toLocaleString("es-PE")}</span>
+}`,
+  ],
+  [
+    "shader-backdrop",
+    "Velo de luz",
+    "Coloca ondas de obsidiana detrás de contenido legible.",
+    `
+import {ShaderCanvas} from "./ShaderCanvas"
+export function ShaderBackdrop({children}:{children:React.ReactNode}){
+ return <div className="relative isolate overflow-hidden rounded-3xl bg-black p-8 text-white"><div aria-hidden="true" className="absolute inset-0 -z-10 opacity-60"><ShaderCanvas preset="obsidian-waves"/></div>{children}</div>
+}`,
+  ],
+  [
+    "command-modal",
+    "Paleta de acciones",
+    "Filtra acciones por nombre y ejecuta la seleccionada.",
+    `
+import {useRef,useState} from "react"
+export function CommandModal({actions}:{actions:Record<string,()=>void>}){
+ const ref=useRef<HTMLDialogElement>(null),[q,set]=useState("")
+ const names=Object.keys(actions).filter(k=>k.toLowerCase().includes(q.toLowerCase()))
+ return <><button type="button" onClick={()=>ref.current?.showModal()}>Acciones</button>
+ <dialog ref={ref} aria-label="Acciones" onClose={()=>set("")} className="m-auto rounded-xl bg-card p-5 text-card-foreground backdrop:bg-black/60">
+ <input className="mb-2 border-b p-2" aria-label="Buscar acción" value={q} onChange={e=>set(e.target.value)}/>
+ {names.length===0&&<p>Sin resultados</p>}
+ {names.map(k=><button type="button" className="block w-full p-2 hover:bg-accent" key={k} onClick={()=>{ref.current?.close();actions[k]()}}>{k}</button>)}
+ <form method="dialog"><button type="submit">Cerrar</button></form></dialog></>
+}`,
+  ],
+];
+const sections: Entry[] = [
+  [
+    "hero-kinetic",
+    "Portada en órbita",
+    "Introduce un producto con un titular fluido y una llamada a la acción.",
+    `
+export function HeroKinetic({href}:{href:string}){
+ return <header style={{background:"radial-gradient(circle at 80% 40%,#183454,#080916 55%)",color:"white",padding:"12vh 8vw"}}>
+ <style>{'@keyframes ryRise{from{opacity:0;transform:translateY(24px)}}@media(prefers-reduced-motion:no-preference){.ryRise{animation:ryRise .65s ease-out}}'}</style>
+ <h1 className="ryRise" style={{fontSize:"clamp(3rem,9vw,9rem)",lineHeight:1}}>Forma en<br/>movimiento.</h1><a style={{color:"#73ffff"}} href={href}>Explorar la colección →</a></header>
+}`,
+  ],
+  [
+    "bento-features",
+    "Mapa de funciones",
+    "Agrupa las capacidades del producto en tarjetas adaptables.",
+    `
+export function BentoFeatures({features}:{features:Record<string,string>}){
+ return <section><h2>Herramientas de creación</h2><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,16rem),1fr))",gap:16}}>{Object.entries(features).map(([name,text],i)=><article key={name} style={{padding:24,borderRadius:22,background:i%2?"#151727":"#153039",color:"white"}}><small>0{i+1}</small><h3>{name}</h3><p>{text}</p></article>)}</div></section>
+}`,
+  ],
+  [
+    "pricing-matrix",
+    "Planes de estudio",
+    "Compara cuotas mensuales y anuales con descuento.",
+    `
+import {useState} from "react"
+export function PricingMatrix({choose}:{choose:(plan:string,annual:boolean)=>void}){
+ const [annual,set]=useState(false)
+ return <section><h2>Elige tu plan</h2><label><input type="checkbox" checked={annual} onChange={e=>set(e.target.checked)}/>Pago anual con dos meses gratis</label>
+ <div style={{display:"flex",flexWrap:"wrap",gap:20}}>{["Individual","Estudio","Equipo"].map((plan,i)=><article key={plan} style={{border:"1px solid",padding:24,borderRadius:16}}><h3>{plan}</h3><p>S/ {(i+1)*30*(annual?10:1)} por {annual?"año":"mes"}</p><button type="button" onClick={()=>choose(plan,annual)}>Elegir {plan}</button></article>)}</div></section>
+}`,
+  ],
+  [
+    "testimonials-rail",
+    "Voces del taller",
+    "Desplaza testimonios con ajuste horizontal por tarjeta.",
+    `
+export function TestimonialsRail({quotes}:{quotes:Record<string,string>}){
+ return <section><h2>Voces del taller</h2><div style={{display:"flex",overflowX:"auto",scrollSnapType:"x mandatory"}}>{Object.entries(quotes).map(([author,text])=><figure key={author} style={{flex:"0 0 min(80%,28rem)",scrollSnapAlign:"start",padding:24,borderInlineStart:"3px solid #ff315f"}}><blockquote>{text}</blockquote><figcaption>{author}</figcaption></figure>)}</div></section>
+}`,
+  ],
+  [
+    "changelog-timeline",
+    "Bitácora de versiones",
+    "Organiza novedades por fecha con detalles desplegables.",
+    `
+export function ChangelogTimeline({entries}:{entries:{version:string;date:string;notes:string}[]}){
+ return <section><h2>Historial de cambios</h2>{entries.map(({version,date,notes})=><details key={version} style={{borderLeft:"2px solid #16bacc",padding:16}}><summary>{version} · <time dateTime={date}>{date}</time></summary><p>{notes}</p></details>)}</section>
+}`,
+  ],
+];
+const ui: Entry[] = [
+  [
+    "accessible-dialog",
+    "Diálogo nativo",
+    "Abre un diálogo con título asociado, cierre y gestión nativa del foco.",
+    `
+import {useId,useRef} from "react"
+export function AccessibleDialog({title,children}:{title:string;children:React.ReactNode}){
+ const ref=useRef<HTMLDialogElement>(null),id=useId()
+ return <><button type="button" onClick={()=>ref.current?.showModal()}>{title}</button><dialog ref={ref} aria-labelledby={id}><h2 id={id}>{title}</h2>{children}<form method="dialog"><button type="submit">Cerrar</button></form></dialog></>
+}`,
+  ],
+  [
+    "animated-tabs",
+    "Pestañas deslizantes",
+    "Alterna paneles con flechas, inicio y fin.",
+    `
+import {useState,useId} from "react"
+export function AnimatedTabs({tabs}:{tabs:Record<string,React.ReactNode>}){
+ const [index,set]=useState(0),id=useId(),keys=Object.keys(tabs),n=keys.length,a=Math.min(index,n-1)
+ return <><style>{'@keyframes ryTab{from{transform:translateX(8px);opacity:0}}@media(prefers-reduced-motion:no-preference){.ryTab{animation:ryTab .2s}}'}</style>
+ <div role="tablist" aria-label="Vistas">{keys.map((key,i)=><button type="button" key={key} role="tab" id={id+"t"+i} aria-controls={id+"p"+i} aria-selected={a===i} tabIndex={a===i?0:-1} onClick={()=>set(i)} onKeyDown={e=>{
+ const next:Record<string,number>={ArrowLeft:(i+n-1)%n,ArrowRight:(i+1)%n,Home:0,End:n-1}
+ if(Object.hasOwn(next,e.key)){e.preventDefault();set(next[e.key]);document.getElementById(id+"t"+next[e.key])?.focus()}
+ }}>{key}</button>)}</div>
+ {keys.map((key,i)=><div key={key} className="ryTab" role="tabpanel" tabIndex={0} hidden={i!==a} id={id+"p"+i} aria-labelledby={id+"t"+i}>{tabs[key]}</div>)}</>
+}`,
+  ],
+  [
+    "toast-stack",
+    "Avisos apilados",
+    "Anuncia mensajes y permite descartarlos de forma independiente.",
+    `
+export function ToastStack({messages,dismiss}:{messages:Record<string,string>;dismiss:(id:string)=>void}){
+ return <aside aria-live="polite" style={{position:"fixed",right:16,bottom:16,display:"grid",gap:8}}>{Object.entries(messages).map(([id,text])=><div key={id} style={{padding:16,background:"#151628",color:"white",borderRadius:12}}>{text} <button type="button" aria-label={"Descartar "+text} onClick={()=>dismiss(id)}>×</button></div>)}</aside>
+}`,
+  ],
+  [
+    "stat-ticker",
+    "Indicador de tendencia",
+    "Compara un valor con su referencia y trata el caso de base cero.",
+    `
+export function StatTicker({label,value,base}:{label:string;value:number;base:number}){
+ const delta=base===0?null:(value-base)/Math.abs(base)
+ return <dl><dt>{label}</dt><dd style={{fontVariantNumeric:"tabular-nums"}}>{value.toLocaleString("es-PE")} <small>{delta===null?"Sin referencia":delta.toLocaleString("es-PE",{style:"percent",signDisplay:"always",maximumFractionDigits:1})}</small></dd></dl>
+}`,
+  ],
+  [
+    "code-copy-bar",
+    "Barra de copia",
+    "Copia código y comunica el resultado al lector de pantalla.",
+    `
+import {useState} from "react"
+export function CodeCopyBar({code}:{code:string}){
+ const [status,set]=useState("")
+ return <div><button type="button" onClick={async()=>{try{await navigator.clipboard.writeText(code);set("Código copiado")}catch{set("Selecciona el texto y cópialo manualmente")}}}>Copiar</button><span role="status">{status}</span><pre style={{overflow:"auto"}}><code>{code}</code></pre></div>
+}`,
+  ],
+];
+function modules(category: "components" | "sections" | "ui" | "shadcn", entries: Entry[]) {
+  return entries.map(([slug, title, summary, code]) =>
+    item(
+      category,
+      slug,
+      title,
+      CATEGORY_META[category].label,
+      summary,
+      category === "sections" ? "section" : category === "ui" ? "ui" : "component",
+      `"use client"\n${code}`,
+    ),
+  );
+}
+export const CATALOG: CatalogItem[] = [
+  ...library.map(([slug, title, sub, summary, kind, id, cta]) =>
+    item("library", slug, title, sub, summary, kind, visual(kind, id, [title, summary, cta]), id),
+  ),
+  ...modules("components", components),
+  ...modules("shadcn", registry),
+  ...shaders.map(([id, title, summary]) => ({
+    ...item("shaders", id, title, "Luz procedural", summary, "shader", visual("shader", id)),
+    glsl: SHADER_SOURCES[id],
+  })),
+  ...videos.map(([id, title, summary]) =>
+    item("videos", id, title, "Bucle de seis segundos", summary, "video", visual("video", id)),
+  ),
+  ...modules("sections", sections),
+  ...modules("ui", ui),
+];

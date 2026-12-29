@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command-trigger",
+  "type": "registry:ui",
+  "title": "Acceso rápido",
+  "description": "Abre el buscador con un botón o con el atajo de teclado.",
+  "author": "Alex II Lazo · Ryukami Labs",
+  "dependencies": [],
+  "devDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ryukami/command-trigger.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport {useEffect} from \"react\"\nexport function CommandTrigger({open}:{open:()=>void}){\n useEffect(()=>{\n function key(e:KeyboardEvent){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()===\"k\"){e.preventDefault();open()}}\n window.addEventListener(\"keydown\",key);return ()=>window.removeEventListener(\"keydown\",key)\n },[open])\n return <button type=\"button\" aria-keyshortcuts=\"Control+k Meta+k\" onClick={open}>Buscar <kbd>Ctrl + K</kbd></button>\n}"
+    }
+  ]
+}

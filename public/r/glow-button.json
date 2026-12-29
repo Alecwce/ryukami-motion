@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glow-button",
+  "type": "registry:ui",
+  "title": "Botón incandescente",
+  "description": "Destaca una acción con un halo y admite los atributos nativos.",
+  "author": "Alex II Lazo · Ryukami Labs",
+  "dependencies": [],
+  "devDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ryukami/glow-button.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nexport function GlowButton({className=\"\",...props}:React.ComponentProps<\"button\">){\n return <button type=\"button\" className={\"rounded-full bg-primary px-6 py-3 text-primary-foreground transition-shadow hover:shadow-[0_0_32px_#18ceda80] focus-visible:ring-2 disabled:opacity-50 \"+className} {...props}/>\n}"
+    }
+  ]
+}

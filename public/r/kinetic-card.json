@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kinetic-card",
+  "type": "registry:ui",
+  "title": "Tarjeta cinética",
+  "description": "Eleva una tarjeta enlazada al recibir foco o puntero.",
+  "author": "Alex II Lazo · Ryukami Labs",
+  "dependencies": [],
+  "devDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ryukami/kinetic-card.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nexport function KineticCard({href,title,detail}:{href:string;title:string;detail:string}){\n return <a href={href} className=\"block rounded-3xl border bg-card p-6 text-card-foreground shadow-sm motion-safe:transition-transform motion-safe:hover:-translate-y-2 motion-safe:focus-visible:-translate-y-2\"><strong className=\"text-xl\">{title}</strong><p className=\"mt-3 text-muted-foreground\">{detail}</p></a>\n}"
+    }
+  ]
+}

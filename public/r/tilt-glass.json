@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tilt-glass",
+  "type": "registry:ui",
+  "title": "Vidrio inclinado",
+  "description": "Inclina una tarjeta translúcida con perspectiva local.",
+  "author": "Alex II Lazo · Ryukami Labs",
+  "dependencies": [],
+  "devDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ryukami/tilt-glass.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nexport function TiltGlass({children}:{children:React.ReactNode}){\n return <div style={{padding:32,background:\"#ffffff18\",backdropFilter:\"blur(14px)\",transition:\"transform .2s\"}} onPointerMove={e=>{\n if(matchMedia(\"(prefers-reduced-motion: reduce)\").matches)return\n const r=e.currentTarget.getBoundingClientRect()\n e.currentTarget.style.transform=\"perspective(650px) rotateY(\"+((e.clientX-r.left)/r.width*16-8)+\"deg) rotateX(\"+(8-(e.clientY-r.top)/r.height*16)+\"deg)\"\n }} onPointerLeave={e=>{e.currentTarget.style.transform=\"\"}}>{children}</div>\n}"
+    }
+  ]
+}

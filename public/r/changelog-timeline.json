@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "changelog-timeline",
+  "type": "registry:ui",
+  "title": "Bitácora de versiones",
+  "description": "Organiza novedades por fecha con detalles desplegables.",
+  "author": "Alex II Lazo · Ryukami Labs",
+  "dependencies": [],
+  "devDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ryukami/changelog-timeline.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nexport function ChangelogTimeline({entries}:{entries:{version:string;date:string;notes:string}[]}){\n return <section><h2>Historial de cambios</h2>{entries.map(({version,date,notes})=><details key={version} style={{borderLeft:\"2px solid #16bacc\",padding:16}}><summary>{version} · <time dateTime={date}>{date}</time></summary><p>{notes}</p></details>)}</section>\n}"
+    }
+  ]
+}

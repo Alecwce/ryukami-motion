@@ -1,0 +1,947 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "ryukami-motion",
+  "homepage": "http://localhost:4175",
+  "items": [
+    {
+      "name": "torus-knot-kinetic",
+      "type": "registry:ui",
+      "title": "Nudo de cobre",
+      "description": "Presenta un estudio de diseño con una escultura entrelazada.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [
+        "three@0.188.0"
+      ],
+      "devDependencies": [
+        "@types/three@0.188.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/torus-knot-kinetic.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ryukami-sources.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ShaderCanvas.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ThreeStage.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "obsidian-crystal",
+      "type": "registry:ui",
+      "title": "Cámara de obsidiana",
+      "description": "Explora las caras de una gema iluminada desde tres ángulos.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [
+        "three@0.188.0"
+      ],
+      "devDependencies": [
+        "@types/three@0.188.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/obsidian-crystal.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ryukami-sources.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ShaderCanvas.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ThreeStage.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "starfield-warp",
+      "type": "registry:ui",
+      "title": "Tránsito sideral",
+      "description": "Abre una bitácora de vuelo con un viaje entre estrellas.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [
+        "three@0.188.0"
+      ],
+      "devDependencies": [
+        "@types/three@0.188.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/starfield-warp.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ryukami-sources.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ShaderCanvas.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ThreeStage.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "terrain-wave",
+      "type": "registry:ui",
+      "title": "Cordillera digital",
+      "description": "Descubre un atlas de relieves que cambian con el tiempo.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [
+        "three@0.188.0"
+      ],
+      "devDependencies": [
+        "@types/three@0.188.0"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/terrain-wave.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ryukami-sources.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ShaderCanvas.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ThreeStage.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "luz-boreal",
+      "type": "registry:ui",
+      "title": "Taller de luz",
+      "description": "Reserva una plaza en el laboratorio de color y movimiento.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/luz-boreal.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ryukami-sources.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ShaderCanvas.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "umbral",
+      "type": "registry:ui",
+      "title": "Umbral solar",
+      "description": "Anuncia el estreno de una exposición de arte generativo.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/umbral.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ryukami-sources.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ShaderCanvas.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "archivo-tinta",
+      "type": "registry:ui",
+      "title": "Archivo líquido",
+      "description": "Recorre una selección de impresiones experimentales.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/archivo-tinta.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ryukami-sources.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ShaderCanvas.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "edicion-cromo",
+      "type": "registry:ui",
+      "title": "Serie cromo",
+      "description": "Elige una lámina numerada de la colección espectral.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/edicion-cromo.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ryukami-sources.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ShaderCanvas.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "eco-sonoro",
+      "type": "registry:ui",
+      "title": "Eco sonoro",
+      "description": "Acompaña una sesión de escucha con cintas ondulantes.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/eco-sonoro.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ryukami-sources.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ShaderCanvas.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/MotionLoopCanvas.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radar",
+      "type": "registry:ui",
+      "title": "Radar nocturno",
+      "description": "Enmarca la programación de un festival con pulsos concéntricos.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/radar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ryukami-sources.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ShaderCanvas.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/MotionLoopCanvas.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "magnetic-button",
+      "type": "registry:ui",
+      "title": "Botón magnético",
+      "description": "Atrae el botón hacia el puntero y recupera su centro al salir.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/magnetic-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spotlight-bento",
+      "type": "registry:ui",
+      "title": "Panel de luz",
+      "description": "Ilumina el contenido bajo el cursor con un foco radial.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/spotlight-bento.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kinetic-marquee",
+      "type": "registry:ui",
+      "title": "Cinta continua",
+      "description": "Desliza una frase en bucle y detén el avance al pasar el cursor.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/kinetic-marquee.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scramble-text",
+      "type": "registry:ui",
+      "title": "Glifos en fuga",
+      "description": "Revela una frase letra por letra entre símbolos cambiantes.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/scramble-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tilt-glass",
+      "type": "registry:ui",
+      "title": "Vidrio inclinado",
+      "description": "Inclina una tarjeta translúcida con perspectiva local.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/tilt-glass.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "elastic-dock",
+      "type": "registry:ui",
+      "title": "Muelle elástico",
+      "description": "Amplía los enlaces próximos al elemento activo.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/elastic-dock.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command-trigger",
+      "type": "registry:ui",
+      "title": "Acceso rápido",
+      "description": "Abre el buscador con un botón o con el atajo de teclado.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/command-trigger.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kinetic-card",
+      "type": "registry:ui",
+      "title": "Tarjeta cinética",
+      "description": "Eleva una tarjeta enlazada al recibir foco o puntero.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/kinetic-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "glow-button",
+      "type": "registry:ui",
+      "title": "Botón incandescente",
+      "description": "Destaca una acción con un halo y admite los atributos nativos.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/glow-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bento-grid",
+      "type": "registry:ui",
+      "title": "Mosaico modular",
+      "description": "Distribuye tarjetas y reserva dos columnas para la primera.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/bento-grid.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "metric-counter",
+      "type": "registry:ui",
+      "title": "Contador gradual",
+      "description": "Anima una métrica entera con desaceleración cúbica.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/metric-counter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "shader-backdrop",
+      "type": "registry:ui",
+      "title": "Velo de luz",
+      "description": "Coloca ondas de obsidiana detrás de contenido legible.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/shader-backdrop.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ryukami-sources.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ShaderCanvas.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command-modal",
+      "type": "registry:ui",
+      "title": "Paleta de acciones",
+      "description": "Filtra acciones por nombre y ejecuta la seleccionada.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/command-modal.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "obsidian-waves",
+      "type": "registry:ui",
+      "title": "Vetas de obsidiana",
+      "description": "Superpone cinco crestas de luz sobre piedra oscura.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/obsidian-waves.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ryukami-sources.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ShaderCanvas.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "aurora-ribbon",
+      "type": "registry:ui",
+      "title": "Aurora plegada",
+      "description": "Modula el brillo de una cortina con filamentos verticales.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/aurora-ribbon.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ryukami-sources.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ShaderCanvas.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kinetic-grid",
+      "type": "registry:ui",
+      "title": "Malla sísmica",
+      "description": "Desplaza una cuadrícula con ondas de intensidad radial.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/kinetic-grid.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ryukami-sources.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ShaderCanvas.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "solar-flare",
+      "type": "registry:ui",
+      "title": "Corona solar",
+      "description": "Traza un halo irregular alrededor de un disco oscuro.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/solar-flare.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ryukami-sources.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ShaderCanvas.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chroma-plasma",
+      "type": "registry:ui",
+      "title": "Plasma cromático",
+      "description": "Combina interferencias circulares y bandas de color.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/chroma-plasma.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ryukami-sources.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ShaderCanvas.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ink-flow",
+      "type": "registry:ui",
+      "title": "Tinta al agua",
+      "description": "Deforma líneas de tinta con cuatro capas de turbulencia.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/ink-flow.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ryukami-sources.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ShaderCanvas.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pulse-rings",
+      "type": "registry:ui",
+      "title": "Anillos de eco",
+      "description": "Expande doce pulsos con atenuación gradual.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/pulse-rings.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ryukami-sources.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ShaderCanvas.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/MotionLoopCanvas.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "particle-stream",
+      "type": "registry:ui",
+      "title": "Corriente de chispas",
+      "description": "Guía partículas de tres tonos por una corriente sinuosa.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/particle-stream.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ryukami-sources.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ShaderCanvas.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/MotionLoopCanvas.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "warp-lines",
+      "type": "registry:ui",
+      "title": "Fuga radial",
+      "description": "Acelera trazos desde un punto de fuga central.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/warp-lines.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ryukami-sources.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ShaderCanvas.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/MotionLoopCanvas.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "matrix-grid",
+      "type": "registry:ui",
+      "title": "Matriz respirante",
+      "description": "Propaga un pulso de tamaño por una matriz de cuadrados.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/matrix-grid.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ryukami-sources.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ShaderCanvas.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/MotionLoopCanvas.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "orbital-nodes",
+      "type": "registry:ui",
+      "title": "Órbitas enlazadas",
+      "description": "Conecta veinticuatro satélites con un centro común.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/orbital-nodes.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ryukami-sources.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/ShaderCanvas.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ryukami/MotionLoopCanvas.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hero-kinetic",
+      "type": "registry:ui",
+      "title": "Portada en órbita",
+      "description": "Introduce un producto con un titular fluido y una llamada a la acción.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/hero-kinetic.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bento-features",
+      "type": "registry:ui",
+      "title": "Mapa de funciones",
+      "description": "Agrupa las capacidades del producto en tarjetas adaptables.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/bento-features.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pricing-matrix",
+      "type": "registry:ui",
+      "title": "Planes de estudio",
+      "description": "Compara cuotas mensuales y anuales con descuento.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/pricing-matrix.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "testimonials-rail",
+      "type": "registry:ui",
+      "title": "Voces del taller",
+      "description": "Desplaza testimonios con ajuste horizontal por tarjeta.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/testimonials-rail.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "changelog-timeline",
+      "type": "registry:ui",
+      "title": "Bitácora de versiones",
+      "description": "Organiza novedades por fecha con detalles desplegables.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/changelog-timeline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "accessible-dialog",
+      "type": "registry:ui",
+      "title": "Diálogo nativo",
+      "description": "Abre un diálogo con título asociado, cierre y gestión nativa del foco.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/accessible-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "animated-tabs",
+      "type": "registry:ui",
+      "title": "Pestañas deslizantes",
+      "description": "Alterna paneles con flechas, inicio y fin.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/animated-tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast-stack",
+      "type": "registry:ui",
+      "title": "Avisos apilados",
+      "description": "Anuncia mensajes y permite descartarlos de forma independiente.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/toast-stack.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stat-ticker",
+      "type": "registry:ui",
+      "title": "Indicador de tendencia",
+      "description": "Compara un valor con su referencia y trata el caso de base cero.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/stat-ticker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "code-copy-bar",
+      "type": "registry:ui",
+      "title": "Barra de copia",
+      "description": "Copia código y comunica el resultado al lector de pantalla.",
+      "author": "Alex II Lazo · Ryukami Labs",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ryukami/code-copy-bar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

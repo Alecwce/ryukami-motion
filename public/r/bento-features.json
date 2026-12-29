@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bento-features",
+  "type": "registry:ui",
+  "title": "Mapa de funciones",
+  "description": "Agrupa las capacidades del producto en tarjetas adaptables.",
+  "author": "Alex II Lazo · Ryukami Labs",
+  "dependencies": [],
+  "devDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ryukami/bento-features.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nexport function BentoFeatures({features}:{features:Record<string,string>}){\n return <section><h2>Herramientas de creación</h2><div style={{display:\"grid\",gridTemplateColumns:\"repeat(auto-fit,minmax(min(100%,16rem),1fr))\",gap:16}}>{Object.entries(features).map(([name,text],i)=><article key={name} style={{padding:24,borderRadius:22,background:i%2?\"#151727\":\"#153039\",color:\"white\"}}><small>0{i+1}</small><h3>{name}</h3><p>{text}</p></article>)}</div></section>\n}"
+    }
+  ]
+}

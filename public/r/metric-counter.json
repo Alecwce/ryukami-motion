@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "metric-counter",
+  "type": "registry:ui",
+  "title": "Contador gradual",
+  "description": "Anima una métrica entera con desaceleración cúbica.",
+  "author": "Alex II Lazo · Ryukami Labs",
+  "dependencies": [],
+  "devDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ryukami/metric-counter.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport {useEffect,useState} from \"react\"\nexport function MetricCounter({value}:{value:number}){\n const [n,set]=useState(value)\n useEffect(()=>{\n if(matchMedia(\"(prefers-reduced-motion: reduce)\").matches){set(value);return}\n const start=performance.now();let id=0\n function tick(now:number){const p=Math.min(1,(now-start)/900);set(Math.round(value*(1-(1-p)**3)));if(p<1)id=requestAnimationFrame(tick)}\n id=requestAnimationFrame(tick);return ()=>cancelAnimationFrame(id)\n },[value])\n return <span className=\"text-4xl font-bold tabular-nums\">{n.toLocaleString(\"es-PE\")}</span>\n}"
+    }
+  ]
+}

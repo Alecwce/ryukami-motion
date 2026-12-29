@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scramble-text",
+  "type": "registry:ui",
+  "title": "Glifos en fuga",
+  "description": "Revela una frase letra por letra entre símbolos cambiantes.",
+  "author": "Alex II Lazo · Ryukami Labs",
+  "dependencies": [],
+  "devDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ryukami/scramble-text.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport {useEffect,useState} from \"react\"\nexport function ScrambleText({text}:{text:string}){\n const [value,set]=useState(text)\n useEffect(()=>{\n if(matchMedia(\"(prefers-reduced-motion: reduce)\").matches){set(text);return}\n let n=0\n const id=setInterval(()=>{n++;set(text.slice(0,n)+text.slice(n).replace(/\\S/g,()=>\"◇○△\" [Math.floor(Math.random()*3)]));if(n>=text.length)clearInterval(id)},45)\n return ()=>clearInterval(id)\n },[text])\n return <span role=\"img\" aria-label={text}>{value}</span>\n}"
+    }
+  ]
+}

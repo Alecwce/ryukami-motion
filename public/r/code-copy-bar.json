@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-copy-bar",
+  "type": "registry:ui",
+  "title": "Barra de copia",
+  "description": "Copia código y comunica el resultado al lector de pantalla.",
+  "author": "Alex II Lazo · Ryukami Labs",
+  "dependencies": [],
+  "devDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ryukami/code-copy-bar.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nimport {useState} from \"react\"\nexport function CodeCopyBar({code}:{code:string}){\n const [status,set]=useState(\"\")\n return <div><button type=\"button\" onClick={async()=>{try{await navigator.clipboard.writeText(code);set(\"Código copiado\")}catch{set(\"Selecciona el texto y cópialo manualmente\")}}}>Copiar</button><span role=\"status\">{status}</span><pre style={{overflow:\"auto\"}}><code>{code}</code></pre></div>\n}"
+    }
+  ]
+}

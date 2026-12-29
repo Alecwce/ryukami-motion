@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kinetic-marquee",
+  "type": "registry:ui",
+  "title": "Cinta continua",
+  "description": "Desliza una frase en bucle y detén el avance al pasar el cursor.",
+  "author": "Alex II Lazo · Ryukami Labs",
+  "dependencies": [],
+  "devDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ryukami/kinetic-marquee.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nexport function KineticMarquee({text}:{text:string}){\n return <div style={{overflow:\"hidden\"}}><style>{'@keyframes rySlide{to{transform:translateX(-50%)}}@media(prefers-reduced-motion:no-preference){.rySlide{animation:rySlide 16s linear infinite}.rySlide:hover{animation-play-state:paused}}'}</style>\n <div className=\"rySlide\" style={{display:\"flex\",width:\"max-content\"}}><span style={{minWidth:\"100vw\"}}>{text}</span><span aria-hidden=\"true\" style={{minWidth:\"100vw\"}}>{text}</span></div></div>\n}"
+    }
+  ]
+}

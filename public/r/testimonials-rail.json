@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "testimonials-rail",
+  "type": "registry:ui",
+  "title": "Voces del taller",
+  "description": "Desplaza testimonios con ajuste horizontal por tarjeta.",
+  "author": "Alex II Lazo · Ryukami Labs",
+  "dependencies": [],
+  "devDependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ryukami/testimonials-rail.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\"\n\nexport function TestimonialsRail({quotes}:{quotes:Record<string,string>}){\n return <section><h2>Voces del taller</h2><div style={{display:\"flex\",overflowX:\"auto\",scrollSnapType:\"x mandatory\"}}>{Object.entries(quotes).map(([author,text])=><figure key={author} style={{flex:\"0 0 min(80%,28rem)\",scrollSnapAlign:\"start\",padding:24,borderInlineStart:\"3px solid #ff315f\"}}><blockquote>{text}</blockquote><figcaption>{author}</figcaption></figure>)}</div></section>\n}"
+    }
+  ]
+}
