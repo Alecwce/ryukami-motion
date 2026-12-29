@@ -53,16 +53,24 @@ export function MotionLoopCanvas({
   const local = useRef<HTMLCanvasElement>(null),
     ref = canvasRef ?? local;
   const playback = usePlayback(paused);
+  const rate = useRef(speed);
+  useEffect(() => {
+    rate.current = speed;
+  }, [speed]);
   useEffect(() => {
     const c = ref.current,
       g = c?.getContext("2d");
     if (!c || !g) return;
     const tau = 2 * Math.PI;
+    let previous = 0,
+      elapsed = 0;
     return animateCanvas(c, playback, (time) => {
+      elapsed += (time - previous) * rate.current;
+      previous = time;
       const w = c.width,
         h = c.height,
         s = Math.min(w, h),
-        phase = ((((time * speed) / 6) % 1) + 1) % 1,
+        phase = (((elapsed / 6) % 1) + 1) % 1,
         t = phase * tau;
       g.fillStyle = "#080913";
       g.fillRect(0, 0, w, h);
@@ -144,7 +152,7 @@ export function MotionLoopCanvas({
       }
       g.restore();
     });
-  }, [ref, loopId, speed, playback]);
+  }, [ref, loopId, playback]);
   return (
     <canvas
       ref={ref}

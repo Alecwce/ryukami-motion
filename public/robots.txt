@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ryukami-motion.pages.dev/sitemap.xml

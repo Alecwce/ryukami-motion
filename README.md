@@ -2,6 +2,14 @@
 
 Archivo interactivo de Ryukami Labs · Alex II Lazo. Incluye 44 piezas en siete categorías y un simulador MCP.
 
+Sitio público · [Ryukami Motion](https://ryukami-motion.pages.dev)
+
+## Demos y edición en vivo
+
+En [Library](https://ryukami-motion.pages.dev/library) cada pieza abre una de las diez demos inmersivas en `/demo/<slug>`, por ejemplo [Nudo de cobre](https://ryukami-motion.pages.dev/demo/torus-knot-kinetic). Las cuatro escenas 3D permiten cambiar de material. Usa ⌘K o Ctrl+K dentro de la demo para buscar otra pieza.
+
+En [Shaders](https://ryukami-motion.pages.dev/shaders), pulsa **Editar GLSL** para recompilar el fragmento en vivo. Si falla, el lienzo conserva el último programa válido y el editor muestra el diagnóstico de la GPU. Puedes restaurar el original o descargar tu versión como `.frag.glsl`.
+
 ## Desarrollo
 
 Usa Node.js 24 y pnpm. Desde la raíz del proyecto ejecuta
@@ -17,13 +25,13 @@ Las escenas usan WebGL. Con movimiento reducido, Lenis queda desactivado y los l
 
 ## Registro shadcn
 
-La vista shadcn destaca seis componentes. Las 44 piezas tienen una definición en /r/registry.json y archivos individuales. Con el servidor activo, ejecuta en el proyecto receptor inicializado para shadcn
+La vista shadcn destaca seis componentes. Las 44 piezas tienen una definición en /r/registry.json y archivos individuales. Ejecuta en el proyecto receptor inicializado para shadcn
 
 ```sh
-pnpm dlx shadcn@latest add http://127.0.0.1:4175/r/kinetic-card.json
+npx shadcn@latest add https://ryukami-motion.pages.dev/r/magnetic-button.json
 ```
 
-También puedes usar npx o bunx en lugar de pnpm dlx. El inspector genera comandos con el origen actual. Para compartir el registro, publica dist en la raíz de un dominio HTTPS y configura el alojamiento para servir index.html en las rutas SPA conservando los archivos de /r/.
+En el inspector elige Local (origen actual) o Producción y el ejecutor pnpm dlx, npx o bunx. Para compartir el registro, publica `dist/` en Cloudflare Pages en la raíz de un dominio HTTPS y configura el alojamiento para servir index.html en las rutas SPA conservando los archivos de /r/.
 
 ## MCP por stdio
 

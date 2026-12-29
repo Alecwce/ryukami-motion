@@ -1,16 +1,22 @@
 import { useId, useState } from "react";
 import type { CatalogItem } from "../data/catalog";
+import { CodeViewer } from "./CodeViewer";
 import { animated, ItemPreview } from "./ItemPreview";
 import { Choices, Cli, Code, Panel, PauseButton, usePause } from "./shared";
 export function PreviewModal({ item, close }: { item: CatalogItem; close: () => void }) {
   const id = useId(),
-    tabs = ["Preview", "Código", "AI Prompt", "shadcn CLI"];
+    tabs = ["Preview", "Código", ...(item.glsl ? ["GLSL"] : []), "AI Prompt", "shadcn CLI"];
   const [tab, set] = useState("Preview"),
     [device, change] = useState("Desktop"),
     play = usePause();
   return (
     <Panel kind="inspector" title={item.title} close={close}>
       <p>{item.summary}</p>
+      {item.category === "library" && (
+        <a className="btn" href={`/demo/${item.slug}`}>
+          Abrir demo completa ↗
+        </a>
+      )}
       <div className="row" role="tablist" aria-label="Inspector">
         {tabs.map((name, i) => (
           <button
@@ -51,11 +57,12 @@ export function PreviewModal({ item, close }: { item: CatalogItem; close: () => 
           </>
         ) : tab === "shadcn CLI" ? (
           <Cli slug={item.slug} />
+        ) : tab === "Código" ? (
+          <CodeViewer lang="tsx" filename={`${item.slug}.tsx`} code={item.code} />
+        ) : tab === "GLSL" && item.glsl ? (
+          <CodeViewer lang="glsl" filename={`${item.slug}.frag.glsl`} code={item.glsl} />
         ) : (
-          <>
-            <Code key={tab} text={tab === "Código" ? item.code : item.prompt} />
-            {tab === "Código" && item.glsl && <Code text={item.glsl} />}
-          </>
+          <Code text={item.prompt} />
         )}
       </div>
     </Panel>

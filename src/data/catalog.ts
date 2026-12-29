@@ -1,3 +1,9 @@
+/// <reference types="vite/client" />
+
+import videoSource from "../components/webgl/MotionLoopCanvas.tsx?raw";
+import shaderSource from "../components/webgl/ShaderCanvas.tsx?raw";
+import threeSource from "../components/webgl/ThreeStage.tsx?raw";
+
 // Ryukami Labs · Alex II Lazo
 export type CatalogCategory =
   "library" | "components" | "shadcn" | "shaders" | "videos" | "sections" | "ui";
@@ -114,9 +120,12 @@ function item(
     tags: [subcategory, tech, ...slug.split("-")],
     shadcnDeps: [],
     featured: ["obsidian-crystal", "aurora-ribbon", "kinetic-card"].includes(slug),
-    prompt: `Objetivo: integra «${title}» en la vista de ${subcategory}. ${summary}
-Implementación: usa el módulo ${slug} con React 19, TypeScript estricto y ${tech}. Mantén los textos en español y adapta la composición al ancho disponible.
-Verificación: comprueba ${previewType === "three" || previewType === "video" || previewType === "shader" ? "la pausa fuera de pantalla, el movimiento reducido y el desmontaje" : "la navegación por teclado, el foco visible y el contraste"} a 360 y 1440 píxeles.`,
+    prompt: `Objetivo: crea «${title}» para la sección «${subcategory}». ${summary} Escribe las instrucciones y los estados de la interfaz en español.
+Stack: React, TypeScript estricto y ${tech}. Conserva el identificador ${slug} y usa únicamente las dependencias del ejemplo.
+Arquitectura: ${previewType === "three" ? "Separa la cámara, la geometría y los materiales de ThreeStage. Comparte una sola escena al cambiar el acabado." : previewType === "shader" ? `Monta ShaderCanvas con el preset ${previewId}. Actualiza los uniformes sin recompilar y conserva el programa válido si falla el enlace.` : previewType === "video" ? `Usa MotionLoopCanvas con ${previewId}. Calcula la fase sobre seis segundos y sincroniza el tamaño físico con el contenedor.` : `Expón las propiedades tipadas de ${code.match(/export function (\w+)/)?.[1]}. Separa el estado del ejemplo de la API pública. Mantén los datos bajo control del consumidor.`}
+Física/Interacción: ${guidance[slug] ?? (previewType === "three" ? "Combina órbita amortiguada, rotación continua y avance vertical de cámara. Suelta la captura al cancelar el gesto." : previewType === "shader" ? "Normaliza el puntero en coordenadas locales. Varía la escala y el tono sin reiniciar el reloj." : "Modula la velocidad sin perder la periodicidad. Compara la posición de cada trazo al inicio y al final del ciclo.")}
+Accesibilidad: respeta prefers-reduced-motion desde el primer fotograma. Conserva el foco visible, nombres claros y contraste legible sobre el fondo en todos los estados.
+Criterios de verificación: prueba a 375 y 1440 px sin desbordamiento horizontal. ${["three", "video", "shader"].includes(previewType) ? "Alterna la pausa, oculta el lienzo y vuelve a mostrarlo. Desmonta dos veces y comprueba que no queden observadores ni fotogramas pendientes." : "Recorre las acciones con Tab y teclado, repite la interacción y verifica que dos instancias no compartan estado."} Compila sin errores en modo estricto.`,
   };
 }
 const library: [
@@ -219,6 +228,31 @@ const library: [
     "Consultar horarios",
   ],
 ];
+// El ejemplo copiable incluye el motor y solo los datos que necesita.
+function engine(kind: "three" | "shader" | "video", id: string) {
+  const common = shaderSource.slice(
+    shaderSource.indexOf("export const fondo"),
+    shaderSource.indexOf("export interface ShaderCanvasProps"),
+  );
+  const imports = 'import {useEffect,useRef} from "react"';
+  if (kind === "shader")
+    return `${imports}
+const SHADER_SOURCES = ${JSON.stringify({ [id]: SHADER_SOURCES[id as ShaderPreset] }, null, 2)}
+type ShaderPreset = keyof typeof SHADER_SOURCES
+${shaderSource.slice(shaderSource.indexOf("export const fondo"))}`;
+  const three = kind === "three";
+  const source = three ? threeSource : videoSource;
+  const ids = three
+    ? library.filter((row) => row[4] === "three").map((row) => row[5])
+    : [...videos.map((row) => row[0]), "waveform-ribbon"];
+  return `${source
+    .split("\n")
+    .filter((line) => /^import .* from "(react|three.*)";/.test(line))
+    .join("\n")}
+type ${three ? "ThreeSceneId" : "MotionLoopId"} = ${ids.map((value) => JSON.stringify(value)).join(" | ")}
+${common}
+${source.slice(source.indexOf("export "))}`;
+}
 function visual(kind: "three" | "shader" | "video", id: string, copy?: [string, string, string]) {
   const [name, prop] = {
     three: ["ThreeStage", "sceneId"],
@@ -227,7 +261,7 @@ function visual(kind: "three" | "shader" | "video", id: string, copy?: [string, 
   }[kind];
   const scene = `<${name} ${prop}="${id}" />`;
   return `"use client"
-import { ${name} } from "./${name}"
+
 export default function Vista(${copy ? "{ href }: { href: string }" : ""}){
  return ${
    copy
@@ -237,9 +271,11 @@ export default function Vista(${copy ? "{ href }: { href: string }" : ""}){
  <p style={{maxWidth:"36ch"}}>${copy[1]}</p>
  <a style={{display:"inline-block",background:"#9ff",color:"#101221",padding:"1rem",borderRadius:32}} href={href}>${copy[2]}</a>
  </header>`
-     : scene
+     : `<div style={{height:"min(75dvh,42rem)"}}>${scene}</div>`
  }
-}`;
+}
+
+${engine(kind, id)}`;
 }
 const shaders: [ShaderPreset, string, string][] = [
   ["obsidian-waves", "Vetas de obsidiana", "Superpone cinco crestas de luz sobre piedra oscura."],
@@ -282,6 +318,7 @@ export function MagneticButton({onClick}:{onClick:()=>void}){
     `
 export function SpotlightBento({children}:{children:React.ReactNode}){
  return <article style={{padding:32,borderRadius:24,color:"white",backgroundColor:"#10101a"}} onPointerMove={e=>{
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return
  const r=e.currentTarget.getBoundingClientRect()
  e.currentTarget.style.backgroundImage="radial-gradient(180px at "+(e.clientX-r.left)+"px "+(e.clientY-r.top)+"px,#195568,transparent)"
  }} onPointerLeave={e=>{e.currentTarget.style.backgroundImage=""}}>{children}</article>
@@ -335,7 +372,7 @@ export function TiltGlass({children}:{children:React.ReactNode}){
 import {useState} from "react"
 export function ElasticDock({links}:{links:Record<string,string>}){
  const [active,set]=useState(-5)
- return <nav onPointerLeave={()=>set(-5)} onBlur={()=>set(-5)} style={{display:"flex",gap:24,padding:24}}>{Object.entries(links).map(([label,url],i)=><a key={label} href={url} onFocus={()=>set(i)} onPointerEnter={()=>set(i)} style={{transition:"transform .3s cubic-bezier(.2,1.6,.4,1)",transform:"scale("+(1+Math.max(0,2-Math.abs(active-i))*.11)+")"}}>{label}</a>)}</nav>
+ return <nav onPointerLeave={()=>set(-5)} onBlur={()=>set(-5)} style={{display:"flex",gap:24,padding:24,flexWrap:"wrap"}}><style>{'@media(prefers-reduced-motion:no-preference){.ryDockLink{transition:transform .3s cubic-bezier(0.16, 1, 0.3, 1)}}@media(prefers-reduced-motion:reduce){.ryDockLink{transform:none!important}}'}</style>{Object.entries(links).map(([label,url],i)=><a key={label} href={url} onFocus={()=>set(i)} onPointerEnter={()=>set(i)} className="ryDockLink" style={{transform:"scale("+(1+Math.max(0,2-Math.abs(active-i))*.11)+")"}}>{label}</a>)}</nav>
 }`,
   ],
   [
@@ -538,6 +575,96 @@ export function CodeCopyBar({code}:{code:string}){
 }`,
   ],
 ];
+const guidance: Record<string, string> = {
+  "magnetic-button": "Comprueba que el botón regrese al centro al abandonar su área.",
+  "spotlight-bento": "Calcula el centro del halo respecto al panel y limpia el degradado al salir.",
+  "kinetic-marquee":
+    "Duplica la frase solo para la vista. Detén el desplazamiento al pasar el cursor.",
+  "scramble-text": "Cancela el intervalo al cambiar la frase y anuncia solo el resultado final.",
+  "tilt-glass": "Limita la inclinación a ocho grados por eje y restablece la perspectiva al salir.",
+  "elastic-dock":
+    "Escala los vecinos según su distancia al enlace enfocado y restaura la escala al perder foco.",
+  "command-trigger": "Escucha Ctrl o Meta junto a K y elimina el listener al desmontar.",
+  "kinetic-card": "Eleva la tarjeta con foco y puntero sin desplazar las tarjetas contiguas.",
+  "glow-button": "Distingue foco y hover. Impide envíos duplicados durante la acción.",
+  "bento-grid": "Reserva dos columnas para la primera tarjeta solo cuando haya espacio.",
+  "metric-counter":
+    "Interpola hasta el entero exacto en 900 ms y cancela el cuadro pendiente al recibir otro valor.",
+  "shader-backdrop": "Aísla el lienzo detrás del contenido y verifica que no intercepte los clics.",
+  "command-modal": "Filtra sin distinguir mayúsculas y limpia la consulta al cerrar con Escape.",
+  "hero-kinetic":
+    "Anima el titular una vez y conserva el destino del enlace con el movimiento reducido.",
+  "bento-features": "Ajusta las columnas al espacio disponible incluso con descripciones extensas.",
+  "pricing-matrix": "Alterna la cuota y confirma que el precio anual equivale a diez meses.",
+  "testimonials-rail": "Ajusta cada tarjeta al inicio del carril al terminar el desplazamiento.",
+  "changelog-timeline": "Expande cada versión de forma independiente y usa fechas ISO.",
+  "accessible-dialog": "Abre con showModal, cierra con Escape y verifica el retorno del foco.",
+  "animated-tabs": "Sincroniza selección y foco con flechas, Inicio y Fin. Prueba una lista vacía.",
+  "toast-stack": "Descarta por identificador y conserva el resto de avisos.",
+  "stat-ticker":
+    "Calcula el cambio respecto al valor absoluto de la base y evita dividir por cero.",
+  "code-copy-bar":
+    "Comunica tanto el éxito del portapapeles como la alternativa manual al denegar permisos.",
+};
+const examples: Record<string, string> = {
+  "magnetic-button": '<MagneticButton onClick={()=>set("Colección abierta")}/>',
+  "spotlight-bento":
+    '<SpotlightBento><button onClick={()=>set("Luz guardada")}>Guardar luz</button></SpotlightBento>',
+  "kinetic-marquee":
+    '<KineticMarquee text={value||"Carteles • Tipografía • Movimiento"}/><button onClick={()=>set("Ediciones del taller")}>Cambiar frase</button>',
+  "scramble-text":
+    '<ScrambleText text={value||"Archivo"}/><button onClick={()=>set("Archivo abierto")}>Revelar</button>',
+  "tilt-glass":
+    '<TiltGlass><button onClick={()=>set("Guardado")}>Guardar tarjeta</button></TiltGlass>',
+  "elastic-dock": '<ElasticDock links={{Inicio:"#inicio",Obra:"#obra",Equipo:"#equipo"}}/>',
+  "command-trigger":
+    '<CommandTrigger open={()=>set("Buscar")}/>{value&&<input aria-label="Buscar" type="search"/>}',
+  "kinetic-card": '<KineticCard href="#obra" title="Estudio de tinta" detail="Ver obra"/>',
+  "glow-button":
+    '<GlowButton disabled={!!value} onClick={()=>set("Publicado")}>Publicar</GlowButton>',
+  "bento-grid":
+    '<BentoGrid><button onClick={()=>set("Serie elegida")}>Serie principal</button><p>Ediciones</p></BentoGrid>',
+  "metric-counter":
+    '<MetricCounter value={Number(value||1200)}/><button onClick={()=>set("2400")}>Duplicar meta</button>',
+  "shader-backdrop":
+    '<ShaderBackdrop><button onClick={()=>set("Inscripción abierta")}>Participar</button></ShaderBackdrop>',
+  "command-modal":
+    '<CommandModal actions={{Guardar:()=>set("Guardado"),Cerrar:()=>set("Cerrado")}}/>',
+  "hero-kinetic": '<HeroKinetic href="#obra"/>',
+  "bento-features": '<BentoFeatures features={{Luz:"Modula el brillo",Forma:"Ajusta la curva"}}/>',
+  "pricing-matrix":
+    '<PricingMatrix choose={(plan,annual)=>set(plan+(annual?" anual":" mensual"))}/>',
+  "testimonials-rail":
+    '<TestimonialsRail quotes={{Ana:"La luz guía la mirada.",Luis:"Cada gesto cuenta."}}/>',
+  "changelog-timeline":
+    '<ChangelogTimeline entries={[{version:"2.0",date:"2026-12-01",notes:"Nuevos materiales"}]}/>',
+  "accessible-dialog":
+    '<AccessibleDialog title="Revisar edición"><button onClick={()=>set("Aprobada")}>Aprobar</button></AccessibleDialog>',
+  "animated-tabs": '<AnimatedTabs tabs={{Obra:"Serie lunar",Ficha:"Tinta sobre papel"}}/>',
+  "toast-stack":
+    '<ToastStack messages={value?{}:{uno:"Archivo listo"}} dismiss={()=>set("Descartado")}/>',
+  "stat-ticker":
+    '<StatTicker label="Visitas" value={420} base={value?0:300}/><button onClick={()=>set("Sin base")}>Quitar referencia</button>',
+  "code-copy-bar": '<CodeCopyBar code="const velocidad = 0.8"/>',
+};
+function interactive(slug: string, title: string, code: string) {
+  const scope = `ry-${slug}`;
+  const backdrop = slug === "shader-backdrop";
+  return `"use client"
+import {useState as useExampleState} from "react"
+${code.replace('import {ShaderCanvas} from "./ShaderCanvas"', "")}
+export default function Ejemplo(){
+ const [value,set]=useExampleState("")
+ const [revision,restart]=useExampleState(0)
+ return <section className="${scope}" aria-label="${title}">
+ <style>{" .${scope}{display:grid;gap:1rem;max-width:100%;overflow-wrap:anywhere} .${scope} :focus-visible{outline:3px solid #18ceda;outline-offset:3px} @media(prefers-reduced-motion:reduce){.${scope} *{animation:none!important;transition:none!important;transform:none!important}}"}</style>
+ <div key={revision}>${examples[slug]}</div>
+ <output aria-live="polite">{value}</output>
+ <button type="button" onClick={()=>{set("");restart(n=>n+1)}}>Restablecer</button>
+ </section>
+}
+${backdrop ? engine("shader", "obsidian-waves") : ""}`;
+}
 function modules(category: "components" | "sections" | "ui" | "shadcn", entries: Entry[]) {
   return entries.map(([slug, title, summary, code]) =>
     item(
@@ -547,7 +674,7 @@ function modules(category: "components" | "sections" | "ui" | "shadcn", entries:
       CATEGORY_META[category].label,
       summary,
       category === "sections" ? "section" : category === "ui" ? "ui" : "component",
-      `"use client"\n${code}`,
+      interactive(slug, title, code),
     ),
   );
 }

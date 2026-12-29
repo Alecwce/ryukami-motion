@@ -1,6 +1,7 @@
 import { Copy, Pause, Play, X } from "lucide-react";
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { CodeViewer } from "./CodeViewer";
 export function useReduced() {
   const [reduce, set] = useState(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
   useEffect(() => {
@@ -119,19 +120,16 @@ export function Choices({
   );
 }
 export function Cli({ slug }: { slug: string }) {
-  const [runner, set] = useState("pnpm");
-  const text =
-    (runner === "pnpm" ? "pnpm dlx" : runner) +
-    " shadcn@latest add " +
-    location.origin +
-    "/r/" +
-    slug +
-    ".json";
+  const [runner, set] = useState("pnpm dlx");
+  const [source, setSource] = useState("Local");
+  const origin = source === "Local" ? location.origin : "https://ryukami-motion.pages.dev";
+  const url = `${origin}/r/${slug}.json`;
   return (
     <>
-      <Choices options={["pnpm", "npx", "bunx"]} value={runner} set={set} />
-      <Code key={text} text={text} />
-      <a className="link" href={`/r/${slug}.json`} target="_blank" rel="noreferrer">
+      <Choices options={["Local", "Producción"]} value={source} set={setSource} />
+      <Choices options={["pnpm dlx", "npx", "bunx"]} value={runner} set={set} />
+      <CodeViewer lang="bash" code={`${runner} shadcn@latest add ${url}`} />
+      <a className="link" href={url} target="_blank" rel="noreferrer">
         Ver JSON ↗
       </a>
     </>

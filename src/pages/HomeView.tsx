@@ -10,9 +10,10 @@ import {
   Terminal,
   Waves,
 } from "lucide-react";
+import { Suspense } from "react";
+import { LazyThreeStage } from "../components/ItemPreview";
 import { path, routes } from "../components/Navbar";
 import { Code, PauseButton, usePause } from "../components/shared";
-import { ThreeStage } from "../components/webgl/ThreeStage";
 import { CATALOG } from "../data/catalog";
 import { Card, type Inspect } from "./Gallery";
 export function HomeView({ inspect }: Inspect) {
@@ -22,7 +23,9 @@ export function HomeView({ inspect }: Inspect) {
       <section className="hero">
         <div className="wrap">
           <div className="art">
-            <ThreeStage sceneId="torus-knot-kinetic" {...play} />
+            <Suspense fallback="Cargando escena…">
+              <LazyThreeStage sceneId="torus-knot-kinetic" {...play} />
+            </Suspense>
             <small>FIG. 01 &nbsp; / &nbsp; NUDO DE COBRE</small>
             <PauseButton {...play} />
           </div>

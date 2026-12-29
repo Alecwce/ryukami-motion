@@ -1,10 +1,12 @@
 import { useRef, useState } from "react";
+import { downloadFile } from "../components/CodeViewer";
 import { animated, ItemPreview, type Ratio } from "../components/ItemPreview";
-import { Choices, Cli, Code, PauseButton, usePause } from "../components/shared";
+import { Choices, Cli, PauseButton, usePause } from "../components/shared";
 import { exportWebm } from "../components/webgl/MotionLoopCanvas";
+import type { ThreeMaterial } from "../components/webgl/ThreeStage";
 import { CATALOG, CATEGORY_META, type CatalogCategory, type CatalogItem } from "../data/catalog";
-export type Inspect = { inspect: (i: CatalogItem) => void };
-export function Card({ item, inspect }: { item: CatalogItem } & Inspect) {
+export type Inspect = { onOpenDemo?: (slug: string) => void; inspect: (i: CatalogItem) => void };
+export function Card({ item, inspect, onOpenDemo }: { item: CatalogItem } & Inspect) {
   const play = usePause(),
     box = useRef<HTMLDivElement>(null);
   const [speed, setSpeed] = useState(1),
@@ -12,7 +14,10 @@ export function Card({ item, inspect }: { item: CatalogItem } & Inspect) {
     [hue, setHue] = useState(0),
     [ratio, setRatio] = useState("16:9"),
     [device, setDevice] = useState("Desktop"),
-    [tab, setTab] = useState("Preview"),
+    [editing, setEditing] = useState(false),
+    [fragment, setFragment] = useState(item.glsl ?? ""),
+    [error, setError] = useState<string | null | undefined>(),
+    [material, setMaterial] = useState<ThreeMaterial>("obsidian"),
     [status, set] = useState("");
   const busy = status === "Grabando…";
   async function save() {
@@ -50,31 +55,73 @@ export function Card({ item, inspect }: { item: CatalogItem } & Inspect) {
   return (
     <article className="card">
       <div ref={box}>
-        {tab === "GLSL" ? (
-          <Code text={item.glsl ?? ""} />
-        ) : (
-          <ItemPreview
-            item={item}
-            {...play}
-            speed={speed}
-            scale={scale}
-            hue={hue}
-            ratio={ratio as Ratio}
-            mobile={device === "Mobile"}
-          />
-        )}
+        <ItemPreview
+          item={item}
+          material={material}
+          customFragment={item.glsl ? (fragment.trim() ? fragment : "// GLSL") : undefined}
+          onCompileError={setError}
+          {...play}
+          speed={speed}
+          scale={scale}
+          hue={hue}
+          ratio={ratio as Ratio}
+          mobile={device === "Mobile"}
+        />
       </div>
       <div className="body">
         <div className="row between">
           <h3>{item.title}</h3>
-          {animated(item) && tab === "Preview" && <PauseButton {...play} />}
+          {animated(item) && <PauseButton {...play} />}
         </div>
         <p>{item.summary}</p>
         {item.category === "sections" && (
           <Choices options={["Desktop", "Mobile"]} value={device} set={setDevice} />
         )}
         {item.category === "shadcn" && <Cli slug={item.slug} />}
-        {item.glsl && <Choices options={["Preview", "GLSL"]} value={tab} set={setTab} />}
+        {item.previewType === "three" && (
+          <label className="row">
+            Material
+            <select value={material} onChange={(e) => setMaterial(e.target.value as ThreeMaterial)}>
+              <option value="obsidian">Obsidiana</option>
+              <option value="glass">Vidrio</option>
+              <option value="chrome">Cromo</option>
+              <option value="wireframe">Wireframe</option>
+            </select>
+          </label>
+        )}
+        {item.glsl && (
+          <>
+            <button type="button" aria-expanded={editing} onClick={() => setEditing(!editing)}>
+              {editing ? "Cerrar editor" : "Editar GLSL"}
+            </button>
+            {editing && (
+              <>
+                <textarea
+                  className="fragment"
+                  data-lenis-prevent=""
+                  spellCheck={false}
+                  aria-label={`GLSL de ${item.title}`}
+                  value={fragment}
+                  onChange={(e) => setFragment(e.target.value)}
+                />
+                <output className="compile" data-error={!!error}>
+                  {error === undefined ? "Compilando…" : (error ?? "Compilado en GPU")}
+                </output>
+                <div className="row">
+                  <button type="button" onClick={() => setFragment(item.glsl ?? "")}>
+                    Restaurar
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => downloadFile(fragment, `${item.slug}.frag.glsl`)}
+                  >
+                    Descargar .frag.glsl
+                  </button>
+                </div>
+              </>
+            )}
+          </>
+        )}
         {(item.glsl || video) && (
           <fieldset disabled={busy} className="row">
             {slider("Velocidad", speed, setSpeed, 3)}
@@ -91,6 +138,11 @@ export function Card({ item, inspect }: { item: CatalogItem } & Inspect) {
           <button type="button" onClick={() => inspect(item)}>
             Inspeccionar ↗
           </button>
+          {item.category === "library" && onOpenDemo && (
+            <button type="button" onClick={() => onOpenDemo(item.slug)}>
+              Abrir demo ↗
+            </button>
+          )}
           {video && (
             <button type="button" disabled={busy || play.paused} onClick={save}>
               Exportar .webm
@@ -108,6 +160,7 @@ export function Card({ item, inspect }: { item: CatalogItem } & Inspect) {
 }
 export function Gallery({
   category,
+  onOpenDemo,
   inspect,
   title,
 }: { category: CatalogCategory; title: string } & Inspect) {
@@ -132,7 +185,7 @@ export function Gallery({
         {items
           .filter((i) => filter === "Todo" || i.subcategory === filter)
           .map((i) => (
-            <Card key={i.slug} item={i} inspect={inspect} />
+            <Card key={i.slug} item={i} inspect={inspect} onOpenDemo={onOpenDemo} />
           ))}
       </div>
     </div>

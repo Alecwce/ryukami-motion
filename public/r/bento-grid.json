@@ -12,7 +12,7 @@
     {
       "path": "registry/ryukami/bento-grid.tsx",
       "type": "registry:ui",
-      "content": "\"use client\"\n\nimport {Children} from \"react\"\nexport function BentoGrid({children}:{children:React.ReactNode}){\n return <div className=\"grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3\">{Children.map(children,child=><div className=\"rounded-2xl border bg-card p-5 sm:first:col-span-2\">{child}</div>)}</div>\n}"
+      "content": "\"use client\"\nimport {useState as useExampleState} from \"react\"\n\nimport {Children} from \"react\"\nexport function BentoGrid({children}:{children:React.ReactNode}){\n return <div className=\"grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3\">{Children.map(children,child=><div className=\"rounded-2xl border bg-card p-5 sm:first:col-span-2\">{child}</div>)}</div>\n}\nexport default function Ejemplo(){\n const [value,set]=useExampleState(\"\")\n const [revision,restart]=useExampleState(0)\n return <section className=\"ry-bento-grid\" aria-label=\"Mosaico modular\">\n <style>{\" .ry-bento-grid{display:grid;gap:1rem;max-width:100%;overflow-wrap:anywhere} .ry-bento-grid :focus-visible{outline:3px solid #18ceda;outline-offset:3px} @media(prefers-reduced-motion:reduce){.ry-bento-grid *{animation:none!important;transition:none!important;transform:none!important}}\"}</style>\n <div key={revision}><BentoGrid><button onClick={()=>set(\"Serie elegida\")}>Serie principal</button><p>Ediciones</p></BentoGrid></div>\n <output aria-live=\"polite\">{value}</output>\n <button type=\"button\" onClick={()=>{set(\"\");restart(n=>n+1)}}>Restablecer</button>\n </section>\n}\n"
     }
   ]
 }

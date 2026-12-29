@@ -92,6 +92,8 @@ export function animateCanvas(
 }
 export interface ShaderCanvasProps {
   preset: ShaderPreset;
+  customFragment?: string;
+  onCompileError?: (err: string | null) => void;
   speed?: number;
   scale?: number;
   hue?: number;
@@ -101,6 +103,8 @@ export interface ShaderCanvasProps {
 }
 export function ShaderCanvas({
   preset,
+  customFragment,
+  onCompileError,
   speed = 1,
   scale = 1,
   hue = 0,
@@ -110,73 +114,94 @@ export function ShaderCanvas({
 }: ShaderCanvasProps) {
   const ref = useRef<HTMLCanvasElement>(null);
   const playback = usePlayback(paused);
+  const params = useRef({ speed, scale, hue, onCompileError });
+  const compile = useRef<((source: string) => string | null) | null>(null);
+  useEffect(() => {
+    const prev = params.current;
+    params.current = { speed, scale, hue, onCompileError };
+    if (prev.speed !== speed || prev.scale !== scale || prev.hue !== hue)
+      playback.current.refresh?.();
+  }, [speed, scale, hue, onCompileError, playback]);
   useEffect(() => {
     const c = ref.current;
     if (!c) return;
-    const modern = c.getContext("webgl2");
-    const gl = modern ?? c.getContext("webgl");
-    if (!gl) return;
-    const activate = gl.useProgram.bind(gl);
-    const program = gl.createProgram(),
-      buffer = gl.createBuffer();
-    const shaders: WebGLShader[] = [];
-    let stop: (() => void) | undefined;
-    function clean() {
-      stop?.();
-      activate(null);
-      gl?.deleteBuffer(buffer);
-      gl?.deleteProgram(program);
-      for (const s of shaders) gl?.deleteShader(s);
-    }
-    try {
-      if (!program || !buffer) throw Error("Sin memoria gráfica");
-      const vertex =
-        (modern ? "#version 300 es\nin" : "attribute") +
-        " vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
-      const fragment = modern
-        ? "#version 300 es\nout mediump vec4 colorFinal;\n" +
-          SHADER_SOURCES[preset].replaceAll("gl_FragColor", "colorFinal")
-        : SHADER_SOURCES[preset];
-      for (const [kind, source] of [
-        [gl.VERTEX_SHADER, vertex],
-        [gl.FRAGMENT_SHADER, fragment],
-      ] as const) {
-        const s = gl.createShader(kind);
-        if (!s) throw Error("Sin sombreador");
-        shaders.push(s);
-        gl.shaderSource(s, source);
-        gl.compileShader(s);
-        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS))
-          throw Error(gl.getShaderInfoLog(s) ?? "Error GLSL");
-        gl.attachShader(program, s);
-      }
-      gl.linkProgram(program);
-      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error("Enlace GLSL");
-      activate(program);
-      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-      const a = gl.getAttribLocation(program, "p");
-      gl.enableVertexAttribArray(a);
-      gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-      const [t, r, m, v, z, h] = ["time", "resolution", "mouse", "speed", "scale", "hue"].map((k) =>
-        gl.getUniformLocation(program, `u_${k}`),
-      );
-      gl.uniform1f(v, speed);
-      gl.uniform1f(z, scale);
-      gl.uniform1f(h, hue);
-      stop = animateCanvas(c, playback, (time, x, y) => {
-        gl.viewport(0, 0, c.width, c.height);
-        gl.uniform1f(t, time);
-        gl.uniform2f(r, c.width, c.height);
-        gl.uniform2f(m, x, y);
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
-      });
-    } catch {
-      clean();
+    const gl = c.getContext("webgl2") ?? c.getContext("webgl");
+    const buffer = gl?.createBuffer();
+    if (!gl || !buffer) {
+      params.current.onCompileError?.("WebGL no está disponible");
       return;
     }
-    return clean;
-  }, [preset, speed, scale, hue, playback]);
+    const activate = gl.useProgram.bind(gl);
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    let active: WebGLProgram | null = null;
+    let render: ((time: number, x: number, y: number) => void) | undefined;
+    compile.current = (source) => {
+      const program = gl.createProgram();
+      if (!program) return "Sin memoria gráfica";
+      const vertex =
+        (/^\s*#version\s+300\s+es/.test(source) ? "#version 300 es\nin" : "attribute") +
+        " vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+      try {
+        for (const [kind, src] of [
+          [gl.VERTEX_SHADER, vertex],
+          [gl.FRAGMENT_SHADER, source],
+        ] as const) {
+          const shader = gl.createShader(kind);
+          if (!shader) return "Sin memoria para el sombreador";
+          try {
+            gl.shaderSource(shader, src);
+            gl.compileShader(shader);
+            if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS))
+              return gl.getShaderInfoLog(shader) ?? "Error GLSL";
+            gl.attachShader(program, shader);
+          } finally {
+            gl.deleteShader(shader);
+          }
+        }
+        gl.bindAttribLocation(program, 0, "p");
+        gl.linkProgram(program);
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS))
+          return gl.getProgramInfoLog(program) ?? "Error de enlace GLSL";
+        const [t, r, m, v, z, h] = ["time", "resolution", "mouse", "speed", "scale", "hue"].map(
+          (k) => gl.getUniformLocation(program, `u_${k}`),
+        );
+        activate(program);
+        gl.enableVertexAttribArray(0);
+        gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+        if (active) gl.deleteProgram(active);
+        active = program;
+        render = (time, x, y) => {
+          gl.viewport(0, 0, c.width, c.height);
+          gl.uniform1f(t, time);
+          gl.uniform2f(r, c.width, c.height);
+          gl.uniform2f(m, x, y);
+          gl.uniform1f(v, params.current.speed);
+          gl.uniform1f(z, params.current.scale);
+          gl.uniform1f(h, params.current.hue);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+        };
+        playback.current.refresh?.();
+        return null;
+      } finally {
+        if (active !== program) gl.deleteProgram(program);
+      }
+    };
+    const stop = animateCanvas(c, playback, (time, x, y) => render?.(time, x, y));
+    return () => {
+      stop();
+      compile.current = null;
+      activate(null);
+      gl.deleteProgram(active);
+      gl.deleteBuffer(buffer);
+    };
+  }, [playback]);
+  useEffect(() => {
+    if (!compile.current) return;
+    const source = customFragment?.trim() ? customFragment : SHADER_SOURCES[preset];
+    const error = compile.current(source);
+    params.current.onCompileError?.(error);
+  }, [preset, customFragment]);
   return (
     <canvas
       ref={ref}

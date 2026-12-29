@@ -1,10 +1,14 @@
+import { lazy, Suspense } from "react";
 import type { CatalogItem, MotionLoopId, ShaderPreset, ThreeSceneId } from "../data/catalog";
 import { renderLiveComponent } from "./live/LiveComponents";
 import { renderLiveSection } from "./live/LiveSections";
 import { renderLiveUi } from "./live/LiveUiPrimitives";
 import { MotionLoopCanvas } from "./webgl/MotionLoopCanvas";
 import { ShaderCanvas } from "./webgl/ShaderCanvas";
-import { ThreeStage } from "./webgl/ThreeStage";
+import type { ThreeMaterial } from "./webgl/ThreeStage";
+export const LazyThreeStage = lazy(() =>
+  import("./webgl/ThreeStage").then((m) => ({ default: m.ThreeStage })),
+);
 export type Ratio = "16:9" | "9:16";
 export function animated(i: CatalogItem) {
   return ["shader", "three", "video"].includes(i.previewType) || i.slug === "shader-backdrop";
@@ -18,6 +22,9 @@ export function ItemPreview({
   hue,
   ratio,
   mobile,
+  material,
+  customFragment,
+  onCompileError,
 }: {
   item: CatalogItem;
   paused: boolean;
@@ -27,13 +34,20 @@ export function ItemPreview({
   hue?: number;
   ratio?: Ratio;
   mobile?: boolean;
+  material?: ThreeMaterial;
+  customFragment?: string;
+  onCompileError?: (err: string | null) => void;
 }) {
   const { previewId: id, previewType: type } = item;
   const content =
     type === "three" ? (
-      <ThreeStage sceneId={id as ThreeSceneId} paused={paused} />
+      <Suspense fallback="Cargando escena…">
+        <LazyThreeStage sceneId={id as ThreeSceneId} paused={paused} material={material} />
+      </Suspense>
     ) : type === "shader" || id === "shader-backdrop" ? (
       <ShaderCanvas
+        customFragment={customFragment}
+        onCompileError={onCompileError}
         paused={paused}
         preset={id === "shader-backdrop" ? "obsidian-waves" : (id as ShaderPreset)}
         speed={speed}

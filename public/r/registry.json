@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "ryukami-motion",
-  "homepage": "http://localhost:4175",
+  "homepage": "https://ryukami-motion.pages.dev",
   "items": [
     {
       "name": "torus-knot-kinetic",
@@ -19,18 +19,6 @@
       "files": [
         {
           "path": "registry/ryukami/torus-knot-kinetic.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ryukami-sources.ts",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ShaderCanvas.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ThreeStage.tsx",
           "type": "registry:ui"
         }
       ]
@@ -52,18 +40,6 @@
         {
           "path": "registry/ryukami/obsidian-crystal.tsx",
           "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ryukami-sources.ts",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ShaderCanvas.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ThreeStage.tsx",
-          "type": "registry:ui"
         }
       ]
     },
@@ -83,18 +59,6 @@
       "files": [
         {
           "path": "registry/ryukami/starfield-warp.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ryukami-sources.ts",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ShaderCanvas.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ThreeStage.tsx",
           "type": "registry:ui"
         }
       ]
@@ -116,18 +80,6 @@
         {
           "path": "registry/ryukami/terrain-wave.tsx",
           "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ryukami-sources.ts",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ShaderCanvas.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ThreeStage.tsx",
-          "type": "registry:ui"
         }
       ]
     },
@@ -143,14 +95,6 @@
       "files": [
         {
           "path": "registry/ryukami/luz-boreal.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ryukami-sources.ts",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ShaderCanvas.tsx",
           "type": "registry:ui"
         }
       ]
@@ -168,14 +112,6 @@
         {
           "path": "registry/ryukami/umbral.tsx",
           "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ryukami-sources.ts",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ShaderCanvas.tsx",
-          "type": "registry:ui"
         }
       ]
     },
@@ -191,14 +127,6 @@
       "files": [
         {
           "path": "registry/ryukami/archivo-tinta.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ryukami-sources.ts",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ShaderCanvas.tsx",
           "type": "registry:ui"
         }
       ]
@@ -216,14 +144,6 @@
         {
           "path": "registry/ryukami/edicion-cromo.tsx",
           "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ryukami-sources.ts",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ShaderCanvas.tsx",
-          "type": "registry:ui"
         }
       ]
     },
@@ -240,18 +160,6 @@
         {
           "path": "registry/ryukami/eco-sonoro.tsx",
           "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ryukami-sources.ts",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ShaderCanvas.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/MotionLoopCanvas.tsx",
-          "type": "registry:ui"
         }
       ]
     },
@@ -267,18 +175,6 @@
       "files": [
         {
           "path": "registry/ryukami/radar.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ryukami-sources.ts",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ShaderCanvas.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/MotionLoopCanvas.tsx",
           "type": "registry:ui"
         }
       ]
@@ -472,14 +368,6 @@
         {
           "path": "registry/ryukami/shader-backdrop.tsx",
           "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ryukami-sources.ts",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ShaderCanvas.tsx",
-          "type": "registry:ui"
         }
       ]
     },
@@ -512,14 +400,6 @@
         {
           "path": "registry/ryukami/obsidian-waves.tsx",
           "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ryukami-sources.ts",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ShaderCanvas.tsx",
-          "type": "registry:ui"
         }
       ]
     },
@@ -535,14 +415,6 @@
       "files": [
         {
           "path": "registry/ryukami/aurora-ribbon.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ryukami-sources.ts",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ShaderCanvas.tsx",
           "type": "registry:ui"
         }
       ]
@@ -560,14 +432,6 @@
         {
           "path": "registry/ryukami/kinetic-grid.tsx",
           "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ryukami-sources.ts",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ShaderCanvas.tsx",
-          "type": "registry:ui"
         }
       ]
     },
@@ -583,14 +447,6 @@
       "files": [
         {
           "path": "registry/ryukami/solar-flare.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ryukami-sources.ts",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ShaderCanvas.tsx",
           "type": "registry:ui"
         }
       ]
@@ -608,14 +464,6 @@
         {
           "path": "registry/ryukami/chroma-plasma.tsx",
           "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ryukami-sources.ts",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ShaderCanvas.tsx",
-          "type": "registry:ui"
         }
       ]
     },
@@ -631,14 +479,6 @@
       "files": [
         {
           "path": "registry/ryukami/ink-flow.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ryukami-sources.ts",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ShaderCanvas.tsx",
           "type": "registry:ui"
         }
       ]
@@ -656,18 +496,6 @@
         {
           "path": "registry/ryukami/pulse-rings.tsx",
           "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ryukami-sources.ts",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ShaderCanvas.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/MotionLoopCanvas.tsx",
-          "type": "registry:ui"
         }
       ]
     },
@@ -683,18 +511,6 @@
       "files": [
         {
           "path": "registry/ryukami/particle-stream.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ryukami-sources.ts",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ShaderCanvas.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/MotionLoopCanvas.tsx",
           "type": "registry:ui"
         }
       ]
@@ -712,18 +528,6 @@
         {
           "path": "registry/ryukami/warp-lines.tsx",
           "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ryukami-sources.ts",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ShaderCanvas.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/MotionLoopCanvas.tsx",
-          "type": "registry:ui"
         }
       ]
     },
@@ -740,18 +544,6 @@
         {
           "path": "registry/ryukami/matrix-grid.tsx",
           "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ryukami-sources.ts",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ShaderCanvas.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/MotionLoopCanvas.tsx",
-          "type": "registry:ui"
         }
       ]
     },
@@ -767,18 +559,6 @@
       "files": [
         {
           "path": "registry/ryukami/orbital-nodes.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ryukami-sources.ts",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/ShaderCanvas.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/ryukami/MotionLoopCanvas.tsx",
           "type": "registry:ui"
         }
       ]

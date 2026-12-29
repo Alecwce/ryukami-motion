@@ -12,7 +12,7 @@
     {
       "path": "registry/ryukami/glow-button.tsx",
       "type": "registry:ui",
-      "content": "\"use client\"\n\nexport function GlowButton({className=\"\",...props}:React.ComponentProps<\"button\">){\n return <button type=\"button\" className={\"rounded-full bg-primary px-6 py-3 text-primary-foreground transition-shadow hover:shadow-[0_0_32px_#18ceda80] focus-visible:ring-2 disabled:opacity-50 \"+className} {...props}/>\n}"
+      "content": "\"use client\"\nimport {useState as useExampleState} from \"react\"\n\nexport function GlowButton({className=\"\",...props}:React.ComponentProps<\"button\">){\n return <button type=\"button\" className={\"rounded-full bg-primary px-6 py-3 text-primary-foreground transition-shadow hover:shadow-[0_0_32px_#18ceda80] focus-visible:ring-2 disabled:opacity-50 \"+className} {...props}/>\n}\nexport default function Ejemplo(){\n const [value,set]=useExampleState(\"\")\n const [revision,restart]=useExampleState(0)\n return <section className=\"ry-glow-button\" aria-label=\"Botón incandescente\">\n <style>{\" .ry-glow-button{display:grid;gap:1rem;max-width:100%;overflow-wrap:anywhere} .ry-glow-button :focus-visible{outline:3px solid #18ceda;outline-offset:3px} @media(prefers-reduced-motion:reduce){.ry-glow-button *{animation:none!important;transition:none!important;transform:none!important}}\"}</style>\n <div key={revision}><GlowButton disabled={!!value} onClick={()=>set(\"Publicado\")}>Publicar</GlowButton></div>\n <output aria-live=\"polite\">{value}</output>\n <button type=\"button\" onClick={()=>{set(\"\");restart(n=>n+1)}}>Restablecer</button>\n </section>\n}\n"
     }
   ]
 }
